@@ -7,5 +7,3 @@ const feed=document.querySelector('#github-feed');if(feed){fetch('https://api.gi
 
 const contact=document.querySelector('#contact-dialog');document.querySelectorAll('[data-contact-open]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();contact?.showModal()}));document.querySelector('.contact-close')?.addEventListener('click',()=>contact.close());contact?.addEventListener('click',e=>{if(e.target===contact){const r=contact.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)contact.close()}});
 
-// Optional brief entrance motion; content is never hidden without JavaScript.
-try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !document.body.classList.contains('motion-paused') && !sessionStorage.getItem('gn-studio-entered')) {sessionStorage.setItem('gn-studio-entered','1');document.body.classList.add('studio-motion');} } catch {}

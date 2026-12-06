@@ -6,7 +6,9 @@
     "dev": "astro dev --host 127.0.0.1",
     "build": "astro build",
     "preview": "astro preview --host 127.0.0.1",
-    "check": "node scripts/verify.mjs"
+    "check": "node scripts/verify.mjs",
+    "prebuild": "node scripts/optimize-images.mjs",
+    "check:responsive": "node scripts/check-responsive.mjs"
   },
   "dependencies": {
     "astro": "^5.13.0",

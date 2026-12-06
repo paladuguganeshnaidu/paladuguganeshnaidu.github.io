@@ -2,4 +2,4 @@
 import ProjectCover from './ProjectCover.astro';
 const {project,index=0}=Astro.props;
 ---
-<a class="studio-project-row" href={'/works/'+project.slug+'/'}><ProjectCover project={project}/><div class="studio-project-copy"><span class="studio-label">({String(index+1).padStart(2,'0')}) / {project.status}</span><h3>{project.title}</h3><p>{project.type}</p><p class="studio-muted">{project.desc}</p><span class="studio-arrow">Explore project ↗</span></div></a>
+<a class="studio-project-row" href={'/works/'+project.slug+'/'}><ProjectCover project={project}/><div class="studio-project-copy"><span class="studio-label">{project.type}</span><h3>{project.title}</h3><p class="studio-muted">{project.desc}</p><div class="project-meta-line"><span>{project.status}</span><span class="studio-arrow">Case study ↗</span></div></div></a>
