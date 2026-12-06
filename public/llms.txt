@@ -1,0 +1,16 @@
+# Paladugu Ganesh Naidu
+
+> Computer science undergraduate, independent AI systems developer, creator and lead developer of TuxNest.
+
+Updated 2026-12-06. Product status and historical results are qualified on the linked pages.
+
+- [About](https://paladuguganeshnaidu.tech/about/)
+- [Products](https://paladuguganeshnaidu.tech/products/)
+- [Experience](https://paladuguganeshnaidu.tech/experience/)
+- [TuxNest](https://paladuguganeshnaidu.tech/tuxnest/)
+- [Benchmarks](https://paladuguganeshnaidu.tech/benchmarks/)
+- [Architecture](https://paladuguganeshnaidu.tech/architecture/)
+- [Engineering notes](https://paladuguganeshnaidu.tech/engineering/)
+- [Resume](https://paladuguganeshnaidu.tech/resume/)
+- [GitHub](https://github.com/paladuguganeshnaidu)
+- [LinkedIn](https://www.linkedin.com/in/paladuguganeshnaidu/)

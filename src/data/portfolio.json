@@ -1,0 +1,101 @@
+{
+  "updated": "2026-12-06",
+  "products": [
+    {
+      "title": "TuxNest Desktop",
+      "type": "Agentic AI · Desktop",
+      "status": "Active development",
+      "desc": "A standalone AI workspace exploring task planning, model routing, tool execution, permissions, review and recovery across local and remote compute.",
+      "url": "https://github.com/paladuguganeshnaidu/tuxnestdesktop-releases",
+      "label": "Public releases"
+    },
+    {
+      "title": "TuxNest for VS Code",
+      "type": "Developer tools · Hybrid inference",
+      "status": "Active development",
+      "desc": "Repository understanding, Ask / Plan / Agent workflows, reviewable edits, approved commands and local or remote model integration.",
+      "url": "https://github.com/paladuguganeshnaidu/tuxnest",
+      "label": "Source"
+    },
+    {
+      "title": "TuxNest Linux",
+      "type": "Local-first AI · Linux",
+      "status": "In development",
+      "desc": "Linux-focused agentic workspace direction, designed around user-controlled models, compute and reviewable execution.",
+      "url": "https://tuxnestlinux.pages.dev/",
+      "label": "Product site"
+    },
+    {
+      "title": "GNCore",
+      "type": "Python package · Developer skills",
+      "status": "Published",
+      "desc": "Adaptive developer skills and focused workflows for software, neural networks, model operations and systems. Version 7.0.0 is presented on the product site.",
+      "url": "https://gncore.pages.dev/",
+      "label": "Product site"
+    },
+    {
+      "title": "NCET VerifyFlow",
+      "type": "Applied AI · Institutional workflow",
+      "status": "Prototype / active development",
+      "desc": "A submission and approval application exploring document evaluation, faculty workflows, notifications and role-based access. AI evaluation and production readiness require validation.",
+      "url": "https://github.com/paladuguganeshnaidu/ncet",
+      "label": "Source"
+    },
+    {
+      "title": "Hybrid RAG API",
+      "type": "LLM systems · Backend",
+      "status": "Project",
+      "desc": "FastAPI and Ollama experiments in retrieval, local inference, memory and modular APIs.",
+      "url": "https://github.com/paladuguganeshnaidu/GENAI-API",
+      "label": "Source"
+    },
+    {
+      "title": "CloudCostAI",
+      "type": "Applied ML · Regression",
+      "status": "Project",
+      "desc": "Cloud cost prediction with an applied ML workflow and Flask interface.",
+      "url": "https://github.com/paladuguganeshnaidu/CloudCostAi",
+      "label": "Source"
+    },
+    {
+      "title": "LoanApprovalAI",
+      "type": "Applied ML · Classification",
+      "status": "Project",
+      "desc": "Classification experiment with preprocessing, training and inference.",
+      "url": "https://github.com/paladuguganeshnaidu/LoanApprovalAI",
+      "label": "Source"
+    },
+    {
+      "title": "3D ULPIN Mapping System",
+      "type": "Research prototype · GIS",
+      "status": "Research blueprint",
+      "desc": "Backward-compatible volumetric land identification and 3D cadastre exploration; collaborative research, not a published peer-reviewed claim.",
+      "url": "/research/",
+      "label": "Research"
+    },
+    {
+      "title": "PaperOrchestra adaptation",
+      "type": "Research tooling · Experiment",
+      "status": "Experiment",
+      "desc": "Exploring an NVIDIA API adaptation of Google Research’s PaperOrchestra; upstream work is credited to its authors.",
+      "url": "https://github.com/paladuguganeshnaidu/paper-orchestra",
+      "label": "Fork"
+    }
+  ],
+  "skills": [
+    "Python",
+    "SQL",
+    "Linux",
+    "Git",
+    "FastAPI",
+    "scikit-learn",
+    "PyTorch (learning)",
+    "LLM integration",
+    "RAG",
+    "MCP",
+    "Agent orchestration",
+    "Docker",
+    "Cloud deployment",
+    "Security-aware development"
+  ]
+}
