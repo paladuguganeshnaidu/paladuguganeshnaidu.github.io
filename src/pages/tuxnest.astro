@@ -1,5 +1,62 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import portfolio from '../data/portfolio.json';
+
+const features=[
+  ['Ask · Plan · Agent','Ask for read-only repository understanding, Plan changes before mutation, and use Agent for reviewed edits, approved commands and verification.'],
+  ['Local-first model control','Connect to local Ollama, an explicitly configured compatible endpoint, or an Ollama runtime hosted on your own remote GPU through SSH.'],
+  ['Reviewed edits & recovery','Inspect proposed multi-file diffs, check snapshots before applying changes, and use recorded recovery data to undo accepted changes when available.'],
+  ['Approval-based execution','Keep edits, commands, internet access and sensitive or destructive actions behind explicit policy and review.'],
+  ['Evidence-based verification','Distinguish saved-file readback, real command results, tests and browser checks from model-generated statements.'],
+  ['Model management & diagnostics','Discover and manage models, check runtime health, run self-tests, and review diagnostics before scaling a task.']
+];
 ---
-<Layout title="TuxNest Ecosystem | Paladugu Ganesh Naidu" description="TuxNest Desktop, VS Code and Linux product directions created and led by Ganesh Naidu." path="/tuxnest/"><section class="wrap page-hero"><div class="eyebrow">INDEPENDENT PRODUCT / CREATOR & LEAD DEVELOPER</div><h1>Your models.<br/><em>Your workspace.</em></h1><p class="lead">TuxNest is an independent local-first AI ecosystem created and led by Paladugu Ganesh Naidu. Its product directions span desktop AI, VS Code and Linux-focused development, with reviewable actions and user-controlled model destinations.</p><div class="actions"><a class="button dark" href="https://tuxnest.pages.dev/">Official site ↗</a><a class="button" href="/architecture/">Conceptual architecture ↗</a></div></section><section class="wrap section"><div class="editorial-products">{portfolio.products.slice(0,3).map(p=><article class="editorial-card"><div class="meta">{p.status}</div><h3>{p.title}</h3><p>{p.desc}</p><a class="text-link" href={p.url}>{p.label} ↗</a></article>)}</div></section><section class="wrap section"><div class="callout"><h2>Created by <em>Ganesh Naidu.</em></h2><p>Product direction, architecture, implementation, testing and iterative improvement. Linux contributor credits are documented on the product site.</p><a class="text-link" href="https://tuxnestlinux.pages.dev/developers/">Linux developer credits ↗</a><p>Permissions and review are product-level controls; they are not a guarantee of OS-level sandbox isolation. Model destinations depend on user configuration.</p></div></section></Layout>
+<Layout title="TuxNest | Created, Owned & Developed by Paladugu Ganesh Naidu" description="TuxNest is an independent local-first AI ecosystem created and led by Paladugu Ganesh Naidu, spanning Desktop, VS Code and Linux development." path="/tuxnest/">
+<script type="application/ld+json" set:html={JSON.stringify({
+  '@context':'https://schema.org',
+  '@type':'SoftwareApplication',
+  '@id':'https://tuxnest.pages.dev/#software',
+  name:'TuxNest',
+  url:'https://tuxnest.pages.dev/',
+  applicationCategory:'DeveloperApplication',
+  
+  description:'Independent AI developer tooling with desktop, VS Code and in-development Linux product directions.',
+  codeRepository:'https://github.com/paladuguganeshnaidu/tuxnest',
+  creator:{'@type':'Person','@id':'https://paladuguganeshnaidu.tech/#ganesh','name':'Paladugu Ganesh Naidu','url':'https://paladuguganeshnaidu.tech/','sameAs':['https://github.com/paladuguganeshnaidu','https://www.linkedin.com/in/paladuguganeshnaidu']},
+  author:{'@id':'https://paladuguganeshnaidu.tech/#ganesh'},
+  maintainer:{'@id':'https://paladuguganeshnaidu.tech/#ganesh'}
+})}/>
+<section class="wrap page-hero">
+  <div class="eyebrow">PRODUCT / CREATED AND DEVELOPED BY GANESH NAIDU</div>
+  <h1>Meet <em>TuxNest.</em><br/>Your models. Your code. Visible evidence.</h1>
+  <p class="lead">TuxNest is my independent local-first AI ecosystem spanning Desktop, VS Code and a Linux workspace in development. I created it and lead its ongoing development. Individual capabilities and release status vary by product.</p>
+  <div class="actions">
+    <a class="button dark" href="https://tuxnest.pages.dev/">Visit the official TuxNest site ↗</a>
+    <a class="button" href="https://github.com/paladuguganeshnaidu/tuxnest">View source repository ↗</a>
+    <a class="text-link" href="https://tuxnest.pages.dev/download/">Install &amp; setup guide ↗</a>
+  </div>
+</section>
+<section class="wrap section">
+  <div class="callout">
+    <div class="eyebrow">FOUNDER / MAKER CREDIT</div>
+    <h2>Built by <em>Paladugu Ganesh Naidu.</em></h2>
+    <p>Creator · Owner · Lead Developer</p>
+    <p>I drive TuxNest’s product direction and engineering across Desktop, VS Code and Linux development: local/remote model connections, reviewable execution, permissions, diagnostics and verification workflows. The product website and source repository are linked above so visitors can verify the project and inspect the code directly.</p>
+    <div class="actions">
+      <a class="button dark" href="https://github.com/paladuguganeshnaidu/tuxnest">Inspect the code ↗</a>
+      <a class="button" href="https://www.linkedin.com/in/paladuguganeshnaidu">Professional profile ↗</a>
+    </div>
+  </div>
+</section>
+<section class="wrap section">
+  <div class="section-head"><div><div class="eyebrow">CAPABILITIES / VS CODE</div><h2>From intent to reviewed, verified work.</h2></div><p class="lead">The goal is not just model chat; it is a visible engineering workflow.</p></div>
+  <div class="grid">{features.map(([title,desc])=><article class="card" data-reveal><div class="meta">TUXNEST</div><h2>{title}</h2><p>{desc}</p></article>)}</div>
+</section>
+<section class="wrap section"><div class="section-head"><div><div class="eyebrow">PRODUCT DIRECTIONS</div><h2>One ecosystem. <em>Three workspaces.</em></h2></div></div><div class="grid"><article class="card"><div class="meta">Active development</div><h3>TuxNest Desktop</h3><p>Standalone AI workspace exploring agent execution, routing, tools and recovery.</p><a class="text-link" href="https://github.com/paladuguganeshnaidu/tuxnestdesktop-releases">Public releases ↗</a></article><article class="card"><div class="meta">Active development</div><h3>TuxNest for VS Code</h3><p>Repository-aware workflows, reviewed edits and hybrid inference.</p><a class="text-link" href="https://github.com/paladuguganeshnaidu/tuxnest">Source ↗</a></article><article class="card"><div class="meta">In development</div><h3>TuxNest Linux</h3><p>Linux-focused local AI workspace direction.</p><a class="text-link" href="https://tuxnestlinux.pages.dev/">Product ↗</a><p><a class="text-link" href="https://tuxnestlinux.pages.dev/developers/">Developer credits ↗</a></p></article></div></section><section class="wrap section">
+  <div class="callout">
+    <h2>Local-first. <em>Explicit destinations.</em></h2>
+    <p>Local inference uses the runtime you configure. Remote SSH mode sends prompts and included context to your selected host; API mode sends them to your configured endpoint. TuxNest does not operate a hosted inference service.</p>
+    <p>Terminal commands use your existing account permissions. Reviewed proposals and approvals support safer workflows, but they are not an operating-system sandbox.</p>
+    <a class="text-link" href="https://tuxnest.pages.dev/">Read the official product overview ↗</a>
+  </div>
+</section>
+</Layout>
