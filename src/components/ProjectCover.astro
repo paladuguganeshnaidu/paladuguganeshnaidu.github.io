@@ -1,4 +1,0 @@
----
-const {project,priority=false}=Astro.props;
----
-<div class="project-cover compact-cover"><img src={'/images/work/'+project.slug+'.svg'} width="1200" height="750" alt={project.title+' – conceptual engineering artwork'} loading={priority?'eager':'lazy'} decoding="async" fetchpriority={priority?'high':'auto'}/></div>

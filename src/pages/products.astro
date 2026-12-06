@@ -1,7 +1,0 @@
----
-import Layout from '../layouts/Layout.astro';
-import portfolio from '../data/portfolio.json';
-import ProjectRow from '../components/ProjectRow.astro';
-import ProjectCover from '../components/ProjectCover.astro';
----
-<Layout title="Products | Paladugu Ganesh Naidu" description="Independent AI product directions and developer tooling by Ganesh Naidu." path="/products/"><section class="wrap page-hero"><div class="eyebrow">PRODUCTS / DECEMBER 2026</div><h1>Tools with purpose<span class="studio-period">.</span></h1><p class="lead">Independent products and experiments, with explicit development status.</p></section><section class="wrap studio-section">{portfolio.products.slice(0,6).map((project,i)=><ProjectRow project={project} index={i}/>)}</section><section class="wrap studio-section"><a class="button dark" href="/works/">All case studies ↗</a></section></Layout>
