@@ -1,0 +1,6 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import portfolio from '../../data/portfolio.json';
+import ProjectRow from '../../components/ProjectRow.astro';
+---
+<Layout title="Selected Work & Case Studies | Paladugu Ganesh Naidu" description="Explore AI systems, independent products, applied ML, security projects and research case studies by Ganesh Naidu." path="/works/"><section class="wrap page-hero"><div class="eyebrow">WORK / CASE STUDIES</div><h1>Things I’ve built<span class="studio-period">.</span></h1><p class="lead">Independent products, experiments and collaborative research. Each project includes scope, source and limitations.</p></section><section class="wrap studio-section">{portfolio.products.slice(0,6).map((project,i)=><ProjectRow project={project} index={i}/>)}</section><section class="wrap studio-section"><div class="studio-heading"><span class="studio-label">ARCHIVE</span><h2>Everything else along the way.</h2></div><div class="studio-archive">{portfolio.products.slice(6).map((project,i)=><a href={'/works/'+project.slug+'/'}><span>0{i+7}</span><strong>{project.title}</strong><span>{project.type}</span><span>↗</span></a>)}</div><div class="actions"><a class="button" href="/work/">Original project archive ↗</a></div></section></Layout>

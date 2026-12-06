@@ -1,0 +1,11 @@
+---
+const {project}=Astro.props;
+const visuals={desktop:['#d7edff','#102f50','WORKSPACE'],code:['#d9e7d8','#203b2c','CONTEXT'],linux:['#f0d9ad','#4a3514','LOCAL'],skills:['#dcd4f6','#33236a','SKILLS'],verify:['#f5d5d0','#632b22','REVIEW'],rag:['#c4e4db','#123f38','RETRIEVAL'],ml:['#f0e8c4','#3e390e','MODEL'],geo:['#d9d6cb','#333e35','VOLUME'],research:['#e7d9e6','#533451','RESEARCH'],security:['#d6e0ee','#253b55','EVIDENCE']};
+const [paper,ink,label]=visuals[project.visual]||visuals.code;
+---
+<div class="project-cover" style={`--paper:${paper};--ink:${ink}`} aria-hidden="true">
+ <div class="cover-top"><span>GN / SELECTED WORK</span><span>{label} ↗</span></div>
+ <div class="cover-grid"></div>
+ {project.visual==='desktop'||project.visual==='code'?<div class="cover-window"><div class="window-top">● ● ● <span>{project.visual==='code'?'REPOSITORY':'WORKSPACE'}</span></div><div class="window-body"><div class="window-rail"><i></i><i></i><i></i><i></i></div><div class="window-main"><strong>{project.visual==='code'?'Understand. Plan. Review.':'Intent → Action'}</strong><div class="window-line"></div><div class="window-line short"></div><div class="window-code">context → tools → evidence</div><div class="window-line"></div></div></div></div>:project.visual==='skills'?<div class="cover-skill"><div class="skill-tile">01<small>ROUTE</small></div><div class="skill-tile">02<small>EXPORT</small></div><div class="skill-tile">03<small>VERIFY</small></div><div class="skill-count">374<span>workflows</span></div></div>:project.visual==='geo'?<div class="cover-volume"><i></i><i></i><i></i><i></i></div>:project.visual==='ml'?<div class="cover-chart">{[32,56,42,73,62,88].map((n)=><i style={`height:${n}%`}></i>)}</div>:<div class="cover-flow"><div class="flow-node">01<span>INPUT</span></div><div class="flow-arrow">→</div><div class="flow-node">02<span>{label}</span></div><div class="flow-arrow">→</div><div class="flow-node">03<span>OUTPUT</span></div></div>}
+ <div class="cover-bottom"><strong>{project.title}</strong><span>Concept graphic / not a screenshot</span></div>
+</div>

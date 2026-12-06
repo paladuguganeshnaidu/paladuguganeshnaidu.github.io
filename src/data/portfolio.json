@@ -7,7 +7,17 @@
       "status": "Active development",
       "desc": "A standalone AI workspace exploring task planning, model routing, tool execution, permissions, review and recovery across local and remote compute.",
       "url": "https://github.com/paladuguganeshnaidu/tuxnestdesktop-releases",
-      "label": "Public releases"
+      "label": "Public releases",
+      "slug": "tuxnest-desktop",
+      "visual": "desktop",
+      "headline": "Agent execution with visible controls",
+      "problem": "A coding or desktop assistant needs more than text generation. It must track a task, invoke tools intentionally, expose evidence and recover when execution fails.",
+      "scope": [
+        "Ask, Plan and Agent workflow directions",
+        "Model routing, tool orchestration and permission boundaries",
+        "Regression and recovery testing"
+      ],
+      "evidence": "Current public releases and development status are documented in the release repository. Performance claims require reproducible tests."
     },
     {
       "title": "TuxNest for VS Code",
@@ -15,7 +25,17 @@
       "status": "Active development",
       "desc": "Repository understanding, Ask / Plan / Agent workflows, reviewable edits, approved commands and local or remote model integration.",
       "url": "https://github.com/paladuguganeshnaidu/tuxnest",
-      "label": "Source"
+      "label": "Source",
+      "slug": "tuxnest-vscode",
+      "visual": "code",
+      "headline": "Context, edits and review inside the editor",
+      "problem": "The challenge is to connect an LLM to a repository while keeping edits and commands reviewable.",
+      "scope": [
+        "Repository context and planning",
+        "Local Ollama and configured remote endpoints",
+        "Proposed edits, approvals and verification"
+      ],
+      "evidence": "See source and official documentation for supported versions and limitations."
     },
     {
       "title": "TuxNest Linux",
@@ -23,7 +43,17 @@
       "status": "In development",
       "desc": "Linux-focused agentic workspace direction, designed around user-controlled models, compute and reviewable execution.",
       "url": "https://tuxnestlinux.pages.dev/",
-      "label": "Product site"
+      "label": "Product site",
+      "slug": "tuxnest-linux",
+      "visual": "linux",
+      "headline": "A local-first Linux workspace",
+      "problem": "An in-development direction for a Linux-oriented AI workspace with user-controlled execution and compute.",
+      "scope": [
+        "Linux-focused workflow design",
+        "Local model and remote compute integration goals",
+        "Contributor credits and transparent development status"
+      ],
+      "evidence": "In development; not a claim of a released operating system. Contributor: Shivamani."
     },
     {
       "title": "GNCore",
@@ -31,7 +61,17 @@
       "status": "Published",
       "desc": "Adaptive developer skills and focused workflows for software, neural networks, model operations and systems. Version 7.0.0 is presented on the product site.",
       "url": "https://gncore.pages.dev/",
-      "label": "Product site"
+      "label": "Product site",
+      "slug": "gncore",
+      "visual": "skills",
+      "headline": "Focused skills, measurable workflows",
+      "problem": "Reusable task playbooks help an assistant select relevant context and follow a bounded workflow instead of relying on one enormous prompt.",
+      "scope": [
+        "30 developer categories and 374 focused workflows as presented on the v7.0.0 site",
+        "90 evaluation scenarios",
+        "Historical revised pilot: 168/173 VS Code checks and 147/173 Antigravity checks"
+      ],
+      "evidence": "Historical pilot results are scoped to reviewed non-UI checks; UI measurements remain open."
     },
     {
       "title": "NCET VerifyFlow",
@@ -39,7 +79,17 @@
       "status": "Prototype / active development",
       "desc": "A submission and approval application exploring document evaluation, faculty workflows, notifications and role-based access. AI evaluation and production readiness require validation.",
       "url": "https://github.com/paladuguganeshnaidu/ncet",
-      "label": "Source"
+      "label": "Source",
+      "slug": "ncet-verifyflow",
+      "visual": "verify",
+      "headline": "Review workflows for institutional submissions",
+      "problem": "A prototype exploring how faculty submissions can move from assignment through evaluation, review and approval.",
+      "scope": [
+        "Role-based access and submission tracking",
+        "Document evaluation and approval workflow direction",
+        "Notifications and human oversight"
+      ],
+      "evidence": "Prototype / active development. AI scoring accuracy and production readiness require validation."
     },
     {
       "title": "Hybrid RAG API",
@@ -47,7 +97,17 @@
       "status": "Project",
       "desc": "FastAPI and Ollama experiments in retrieval, local inference, memory and modular APIs.",
       "url": "https://github.com/paladuguganeshnaidu/GENAI-API",
-      "label": "Source"
+      "label": "Source",
+      "slug": "hybrid-rag-api",
+      "visual": "rag",
+      "headline": "Connecting retrieval and local inference",
+      "problem": "A practical backend exploration of retrieval and model inference with modular endpoints.",
+      "scope": [
+        "FastAPI interface",
+        "Ollama model integration",
+        "Retrieval and memory experiments"
+      ],
+      "evidence": "Inspect the repository for implemented components; retrieval quality and latency are not independently benchmarked here."
     },
     {
       "title": "CloudCostAI",
@@ -55,7 +115,17 @@
       "status": "Project",
       "desc": "Cloud cost prediction with an applied ML workflow and Flask interface.",
       "url": "https://github.com/paladuguganeshnaidu/CloudCostAi",
-      "label": "Source"
+      "label": "Source",
+      "slug": "cloudcostai",
+      "visual": "ml",
+      "headline": "Predicting cloud costs",
+      "problem": "An applied regression project connecting model predictions to a Flask interface.",
+      "scope": [
+        "Data preparation and model training",
+        "Prediction workflow",
+        "Evaluation with regression metrics"
+      ],
+      "evidence": "Results depend on the dataset and split. See the source for reproducibility."
     },
     {
       "title": "LoanApprovalAI",
@@ -63,7 +133,17 @@
       "status": "Project",
       "desc": "Classification experiment with preprocessing, training and inference.",
       "url": "https://github.com/paladuguganeshnaidu/LoanApprovalAI",
-      "label": "Source"
+      "label": "Source",
+      "slug": "loanapprovalai",
+      "visual": "ml",
+      "headline": "Learning classification through an end-to-end project",
+      "problem": "A classification experiment for understanding preprocessing, model training and inference.",
+      "scope": [
+        "Feature preparation",
+        "Classification and evaluation",
+        "Practical prediction flow"
+      ],
+      "evidence": "Educational experiment; not a production lending decision system."
     },
     {
       "title": "3D ULPIN Mapping System",
@@ -71,7 +151,17 @@
       "status": "Research blueprint",
       "desc": "Backward-compatible volumetric land identification and 3D cadastre exploration; collaborative research, not a published peer-reviewed claim.",
       "url": "/research/",
-      "label": "Research"
+      "label": "Research",
+      "slug": "3d-ulpin",
+      "visual": "geo",
+      "headline": "From two-dimensional parcels to volumetric objects",
+      "problem": "Collaborative research exploring how India’s existing parcel identification framework could attach three-dimensional spatial objects.",
+      "scope": [
+        "Volumetric identity concept",
+        "Geospatial data and validation workflow",
+        "Prototype and research blueprint"
+      ],
+      "evidence": "Collaborative research blueprint, not a claim of peer-reviewed publication."
     },
     {
       "title": "PaperOrchestra adaptation",
@@ -79,7 +169,71 @@
       "status": "Experiment",
       "desc": "Exploring an NVIDIA API adaptation of Google Research’s PaperOrchestra; upstream work is credited to its authors.",
       "url": "https://github.com/paladuguganeshnaidu/paper-orchestra",
-      "label": "Fork"
+      "label": "Fork",
+      "slug": "paper-orchestra",
+      "visual": "research",
+      "headline": "Adapting an existing research workflow",
+      "problem": "An experiment adapting Google Research’s PaperOrchestra to a personally configured NVIDIA API workflow.",
+      "scope": [
+        "Upstream attribution",
+        "Model-provider adaptation exploration",
+        "Containerized local execution direction"
+      ],
+      "evidence": "Upstream work belongs to its authors. Adaptation is experimental."
+    },
+    {
+      "title": "NmapAnalyzer",
+      "slug": "nmapanalyzer",
+      "visual": "security",
+      "type": "Security · Systems",
+      "status": "Project",
+      "desc": "C-based network scanning and structured analysis with MySQL.",
+      "url": "https://github.com/paladuguganeshnaidu/nmapanalyzer",
+      "label": "Source",
+      "headline": "Structured network scan evidence",
+      "problem": "A learning project for recording and inspecting network scan results.",
+      "scope": [
+        "C programming",
+        "MySQL storage",
+        "Structured reporting"
+      ],
+      "evidence": "For authorized network analysis and educational use."
+    },
+    {
+      "title": "ReconX",
+      "slug": "reconx",
+      "visual": "security",
+      "type": "Security · Automation",
+      "status": "Project",
+      "desc": "Web reconnaissance automation using common enumeration tools.",
+      "url": "https://github.com/paladuguganeshnaidu/ReconX",
+      "label": "Source",
+      "headline": "Reproducible reconnaissance workflows",
+      "problem": "A learning project exploring automation around authorized reconnaissance.",
+      "scope": [
+        "Enumeration tooling",
+        "Workflow automation",
+        "Result inspection"
+      ],
+      "evidence": "Use only on authorized targets."
+    },
+    {
+      "title": "Autonomous Red Team Project",
+      "slug": "red-team",
+      "visual": "security",
+      "type": "Security · Local AI",
+      "status": "Experiment",
+      "desc": "Local-LLM security automation exploration.",
+      "url": "https://github.com/paladuguganeshnaidu/Autonomous-Red-Team-Project",
+      "label": "Source",
+      "headline": "Exploring orchestration in security labs",
+      "problem": "An experimental project investigating local-model tool orchestration in authorized security environments.",
+      "scope": [
+        "Local-model experiments",
+        "Tool coordination",
+        "Security-aware workflow design"
+      ],
+      "evidence": "Educational experiment; not a production autonomous security system."
     }
   ],
   "skills": [
