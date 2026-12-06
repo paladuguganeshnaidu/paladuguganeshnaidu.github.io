@@ -7,3 +7,6 @@ const feed=document.querySelector('#github-feed');if(feed){fetch('https://api.gi
 
 const contact=document.querySelector('#contact-dialog');document.querySelectorAll('[data-contact-open]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();contact?.showModal()}));document.querySelector('.contact-close')?.addEventListener('click',()=>contact.close());contact?.addEventListener('click',e=>{if(e.target===contact){const r=contact.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)contact.close()}});
 
+
+// Client-side filtering; all projects remain visible and crawlable without scripts.
+const filters=document.querySelectorAll('[data-work-filter]');filters.forEach(button=>button.addEventListener('click',()=>{const selected=button.dataset.workFilter;filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));document.querySelectorAll('[data-work-category]').forEach(card=>{card.hidden=selected!=='all'&&card.dataset.workCategory!==selected})}));
