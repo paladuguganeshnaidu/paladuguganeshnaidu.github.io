@@ -1,0 +1,287 @@
+---
+import Icon from './Icon.astro';
+import { github } from '../data/profile';
+const projects = [
+  {
+    name: 'TuxNest',
+    category: 'AI developer tools',
+    url: '/tuxnest/',
+    art: 'tux',
+    text: 'My local-first coding agent for VS Code and Windows Desktop. Run models locally or connect VS Code to your own remote GPU.',
+  },
+  {
+    name: 'Hybrid RAG API',
+    category: 'Generative AI',
+    url: github + '/GENAI-API',
+    art: 'rag',
+    text: 'A modular API that brings document retrieval and conversation memory to local Ollama models.',
+  },
+  {
+    name: '3D ULPIN',
+    category: 'Geospatial research',
+    url: '/research/',
+    art: 'land',
+    text: 'A team research project exploring how India’s land parcel identifiers could extend to buildings with multiple floors.',
+  },
+  {
+    name: 'CloudCostAI',
+    category: 'Applied ML',
+    url: github + '/CloudCostAi',
+    art: 'cloud',
+    text: 'A Flask app that turns cloud usage data into cost estimates with machine learning.',
+  },
+];
+---
+
+<section class="wrap section" id="selected-work">
+  <div class="section-head">
+    <h2>
+      Selected work<em>.</em>
+    </h2>
+    <a class="link" href="/work/">
+      All projects <Icon name="upRight" size={17} />
+    </a>
+  </div>
+  <div class="gallery">
+    {projects.map(({ name, category, url, text, art }) => (
+      <a href={url} class="feature" data-reveal>
+        <div class:list={['art', art]} aria-hidden="true">
+          {art === 'tux' && (
+            <div class="logo">
+              <img src="/images/tuxnest.webp" alt="" width="300" height="300" loading="lazy" />
+              <b>TuxNest</b>
+            </div>
+          )}
+          {art === 'rag' && (
+            <div class="stack">
+              {[0, 1, 2].map((i) => (
+                <i style={'--z:' + i}>
+                  <span></span>
+                </i>
+              ))}
+            </div>
+          )}
+          {art === 'land' && (
+            <svg viewBox="0 0 600 280">
+              {Array.from({ length: 44 }, (_, i) => {
+                const points = Array.from({ length: 49 }, (_, j) => {
+                  const x = j / 4.8 - 5,
+                    z = (i - 22) / 5;
+                  const y =
+                    48 * Math.sin(x * 0.9 + z * 0.68) * Math.cos(z * 0.5) -
+                    90 * Math.exp(-((x - 1) ** 2 + (z + 1) ** 2) * 0.44);
+                  return (
+                    (300 + 44 * x + 16 * z).toFixed(0) + ',' + (143 + z * 15 - x * 5 + y * 0.8).toFixed(0)
+                  );
+                });
+                return (
+                  <polyline
+                    points={points.join(' ')}
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    fill="none"
+                    opacity={0.45 + i * 0.012}
+                  />
+                );
+              })}
+            </svg>
+          )}
+          {art === 'cloud' && (
+            <div class="bars">
+              {[32, 46, 38, 62, 76, 60, 92, 115, 103, 146, 174].map((h) => (
+                <i style={'--height:' + h + 'px'}></i>
+              ))}
+            </div>
+          )}
+        </div>
+        <div class="details">
+          <div class="meta">{category}</div>
+          <h3>
+            {name}
+            <Icon name="upRight" size={21} />
+          </h3>
+          <p>{text}</p>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>
+<style>
+  .gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .feature {
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--panel);
+    transition: border-color 0.3s;
+  }
+  .feature:hover {
+    border-color: #538cf3;
+    color: white;
+  }
+  .feature:nth-child(even) {
+    animation-delay: 100ms;
+  }
+  .art {
+    height: clamp(200px, 20vw, 310px);
+    display: grid;
+    place-items: center;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 48% 100%, var(--light), var(--base) 77%);
+  }
+  .art:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(#ffffff12 1px, transparent 1px), linear-gradient(90deg, #ffffff12 1px, transparent 1px);
+    background-size: 34px 34px;
+    mask-image: linear-gradient(110deg, transparent, #000 40%, #000 75%, transparent);
+    z-index: -1;
+  }
+  .art > * {
+    transition: scale 0.6s cubic-bezier(0.25, 0.85, 0.35, 1);
+  }
+  .feature:hover .art > * {
+    scale: 1.09;
+  }
+  .details {
+    padding: 30px;
+  }
+  .meta {
+    font-size: 10px;
+    margin-bottom: 10px;
+  }
+  h3 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 30px;
+  }
+  p {
+    margin-top: 12px;
+    max-width: 50ch;
+  }
+  .tux {
+    --base: #071d4c;
+    --light: #206cff;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(32px, 3.7vw, 55px);
+    letter-spacing: -0.07em;
+  }
+  .logo img {
+    width: 3em;
+    filter: drop-shadow(0 0 15px #9fcbff75);
+    margin-left: -0.5em;
+  }
+  .rag {
+    --base: #1a1038;
+    --light: #682dd9;
+    perspective: 900px;
+  }
+  .stack {
+    width: 27%;
+    aspect-ratio: 1;
+    transform-style: preserve-3d;
+    transform: rotateX(59deg) rotateZ(-42deg);
+  }
+  .stack i {
+    position: absolute;
+    inset: 0;
+    border-radius: 20%;
+    background: linear-gradient(120deg, #f2c4ff9e, #9639de80 72%, #d6a2ff);
+    border: 2px solid #ecd2ff;
+    box-shadow:
+      -4px 5px 0 #b87aff,
+      0 0 36px #ab62ff66;
+    display: grid;
+    place-items: center;
+    transform: translateZ(calc((var(--z) - 1) * 44px));
+    transition: transform 0.45s;
+  }
+  .stack span {
+    width: 54%;
+    height: 50%;
+    background: repeating-linear-gradient(#ffffffa6 0 5px, transparent 6px 19px);
+    border-radius: 6px;
+  }
+  .feature:hover i {
+    transform: translateZ(calc((var(--z) - 1) * 56px));
+  }
+  .land {
+    --base: #052428;
+    --light: #09676b;
+    color: #5efbf0;
+  }
+  .land svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 3px 7px #20fad4aa);
+  }
+  .cloud {
+    --base: #1e1222;
+    --light: #923853;
+  }
+  .bars {
+    width: 52%;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    transform: skewY(-6deg);
+  }
+  .bars i {
+    height: var(--height);
+    width: 6%;
+    border-radius: 5px;
+    background: linear-gradient(#ffe19e, #f7716b 40%, #ff644212);
+    box-shadow: inset 2px 0 #fff6;
+  }
+  @supports (animation-timeline: view()) {
+    .art > * {
+      animation: float linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    @keyframes float {
+      from {
+        translate: 0 18px;
+      }
+      to {
+        translate: 0 -18px;
+      }
+    }
+  }
+  @media (max-width: 800px) {
+    .gallery {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .details {
+      padding: 22px;
+    }
+    .section-head {
+      gap: 12px;
+    }
+    h2 {
+      font-size: clamp(24px, 7vw, 36px);
+    }
+    .link {
+      font-size: 13px;
+      gap: 5px;
+    }
+    .stack {
+      max-width: 130px;
+    }
+  }
+</style>

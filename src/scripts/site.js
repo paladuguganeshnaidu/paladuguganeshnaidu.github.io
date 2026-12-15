@@ -1,8 +1,83 @@
-const toggle=document.querySelector('.menu'),nav=document.querySelector('#navigation');toggle?.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');nav?.classList.toggle('open',open)});document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggle?.setAttribute('aria-expanded','false');nav?.classList.remove('open')}});
-let stored=false;try{stored=localStorage.getItem('motion-paused')==='true'}catch{}const motion=document.querySelector('#motion-toggle');function setMotion(paused){document.body.classList.toggle('motion-paused',paused);motion?.setAttribute('aria-pressed',String(paused));if(motion)motion.textContent=paused?'Resume motion':'Pause motion';try{localStorage.setItem('motion-paused',String(paused))}catch{}document.dispatchEvent(new Event('motionchange'))}setMotion(stored);motion?.addEventListener('click',()=>setMotion(!document.body.classList.contains('motion-paused')));
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!stored){document.body.classList.add('js-motion');const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el))}
-const steps=document.querySelectorAll('[data-infra-step]');if(steps.length){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('active',e.isIntersecting)),{rootMargin:'-15% 0px -20% 0px'});steps.forEach(s=>io.observe(s))}
-document.querySelectorAll('[data-year]').forEach(el=>el.textContent=String(new Date().getFullYear()));document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});document.querySelectorAll('[data-type]').forEach(p=>p.hidden=b.dataset.filter!=='all'&&p.dataset.type!==b.dataset.filter)}));
-const feed=document.querySelector('#github-feed');if(feed){fetch('https://api.github.com/users/paladuguganeshnaidu/events/public?per_page=5').then(r=>{if(!r.ok)throw Error();return r.json()}).then(items=>{feed.replaceChildren();if(!items.length)throw Error();items.slice(0,5).forEach(item=>{const row=document.createElement('div');row.className='activity-item';const a=document.createElement('a');a.href='https://github.com/'+item.repo.name;a.textContent=item.repo.name+' · '+item.type.replace('Event','')+' ↗';row.append(a);feed.append(row)})}).catch(()=>{feed.innerHTML='<p>Follow the latest builds <a href="https://github.com/paladuguganeshnaidu">on GitHub ↗</a>.</p>'})}
+const toggle = document.querySelector('.menu');
+const nav = document.querySelector('#navigation');
+function menu(open) {
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  nav.classList.toggle('open', open);
+}
+toggle.addEventListener('click', () => menu(!nav.classList.contains('open')));
+document.addEventListener('click', (e) => {
+  if (!toggle.contains(e.target)) menu(false);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && nav.classList.contains('open')) {
+    menu(false);
+    toggle.focus();
+  }
+});
 
-const contact=document.querySelector('#contact-dialog');document.querySelectorAll('[data-contact-open]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();contact?.showModal()}));document.querySelector('.contact-close')?.addEventListener('click',()=>contact.close());contact?.addEventListener('click',e=>{if(e.target===contact){const r=contact.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)contact.close()}});
+const motion = document.querySelector('#motion-toggle');
+const pause = document.querySelector('[data-pause]');
+let stopped = navigator.connection?.saveData || false;
+try {
+  stopped ||= localStorage.getItem('motion-paused') === 'true';
+} catch {}
+function applyMotion() {
+  document.body.classList.toggle('motion-paused', stopped);
+  motion.setAttribute('aria-pressed', String(stopped));
+  motion.textContent = stopped ? 'Resume motion' : 'Pause motion';
+  pause?.setAttribute('aria-pressed', String(stopped));
+  pause?.setAttribute('aria-label', stopped ? 'Resume animation' : 'Pause animation');
+  document.dispatchEvent(new Event('motionchange'));
+}
+applyMotion();
+for (const control of [motion, pause])
+  control?.addEventListener('click', () => {
+    stopped = !stopped;
+    try {
+      localStorage.setItem('motion-paused', String(stopped));
+    } catch {}
+    applyMotion();
+  });
+
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  document.body.classList.add('js-motion');
+  const reveal = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries)
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          reveal.unobserve(entry.target);
+        }
+    },
+    { threshold: 0.04 },
+  );
+  for (const el of document.querySelectorAll('[data-reveal],.card,.event,.phase,.milestone'))
+    reveal.observe(el);
+}
+
+const filters = document.querySelectorAll('[data-filter]');
+for (const button of filters) {
+  button.setAttribute('aria-pressed', String(button.classList.contains('active')));
+  button.addEventListener('click', () => {
+    for (const b of filters) {
+      b.classList.toggle('active', b === button);
+      b.setAttribute('aria-pressed', String(b === button));
+    }
+    for (const project of document.querySelectorAll('[data-type]')) {
+      project.hidden = button.dataset.filter !== 'all' && project.dataset.type !== button.dataset.filter;
+    }
+  });
+}
+const contact = document.querySelector('#contact-dialog');
+for (const a of document.querySelectorAll('[data-contact-open]'))
+  a.addEventListener('click', (e) => {
+    if (!contact.showModal) return;
+    e.preventDefault();
+    contact.showModal();
+  });
+contact.addEventListener('click', (e) => {
+  if (e.target !== contact) return;
+  const r = contact.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) contact.close();
+});

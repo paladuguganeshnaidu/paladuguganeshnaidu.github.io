@@ -1,0 +1,145 @@
+---
+import repos from '../data/repos.json';
+import { github } from '../data/profile';
+import { displayDate } from '../data/github';
+import Icon from './Icon.astro';
+const { latest = false } = Astro.props;
+const shown = latest ? repos.slice(0, 5) : repos;
+---
+
+<section class="section repositories" data-latest={String(latest)} id="repositories">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">GitHub activity</div>
+        <h2>
+          {latest ? 'Recent pushes' : 'Public repositories'}
+          <em>.</em>
+        </h2>
+      </div>
+      <a class="link" href={latest ? '/work/#repositories' : github + '?tab=repositories'}>
+        {latest ? 'All repositories' : 'Open GitHub'}
+        <Icon name="upRight" size={17} />
+      </a>
+    </div>
+    <div class="controls">
+      {!latest && (
+        <label hidden>
+          <Icon name="search" size={17} />
+          <input type="search" aria-label="Search repositories" placeholder="Search by name or language" />
+        </label>
+      )}
+      <small>
+        <span class="count">{shown.length}</span> projects · <span class="source">Saved GitHub data</span>
+      </small>
+    </div>
+    <div class="repo-list">
+      {shown.map((r) => (
+        <a href={github + '/' + r.name}>
+          <Icon name="repo" />
+          <strong>{r.name}</strong>
+          <span>{r.language}</span>
+          <time datetime={r.pushed}>{displayDate(r.pushed)}</time>
+          <Icon name="upRight" size={16} />
+        </a>
+      ))}
+    </div>
+    <p role="status" hidden>
+      No matching repositories. Try another name or language.
+    </p>
+  </div>
+</section>
+<script>
+  import '../scripts/repositories.js';
+</script>
+<style>
+  .repositories {
+    border-block: 1px solid var(--line);
+    background: linear-gradient(110deg, #0b1427, #080b13);
+  }
+  .controls,
+  label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .controls {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  label {
+    padding: 10px 16px;
+    background: #080e1b;
+    border: 1px solid #ffffff40;
+    border-radius: 14px;
+    width: min(100%, 400px);
+  }
+  label:focus-within {
+    border-color: var(--accent);
+  }
+  input {
+    background: none;
+    border: none;
+    outline: none;
+    min-width: 0;
+    width: 100%;
+    color: white;
+  }
+  input::placeholder {
+    color: var(--muted);
+  }
+  .source.fresh:before {
+    content: '';
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #53deb0;
+    box-shadow: 0 0 10px #53deb066;
+    border-radius: 50%;
+    margin: 0 7px 1px 4px;
+  }
+  .repo-list a {
+    display: grid;
+    grid-template-columns: auto 1fr 20% minmax(110px, 15%) auto;
+    align-items: center;
+    border-top: 1px solid var(--line);
+    gap: 18px;
+    padding: 20px 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .repo-list strong {
+    font-weight: 500;
+    font-size: 18px;
+    color: var(--text);
+    overflow-wrap: anywhere;
+    letter-spacing: -0.02em;
+  }
+  .repo-list a:hover strong,
+  .repo-list a:hover {
+    color: var(--accent);
+  }
+  .repo-list a:focus-visible {
+    outline-offset: 0;
+  }
+  @media (max-width: 650px) {
+    .repo-list a {
+      grid-template-columns: auto 1fr auto auto;
+      gap: 6px 12px;
+      font-size: 12px;
+    }
+    .repo-list strong {
+      grid-column: 2/4;
+      font-size: 16px;
+    }
+    .repo-list span {
+      grid-column: 2;
+    }
+    .repo-list :global(svg:last-child) {
+      grid-column: 4;
+      grid-row: 1;
+    }
+  }
+</style>

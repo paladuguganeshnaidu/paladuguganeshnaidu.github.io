@@ -1,42 +1,32 @@
-# Ganesh Naidu — AI engineering portfolio
+# Paladugu Ganesh Naidu — engineering portfolio
 
-Astro generates crawlable static HTML. The homepage displays the supplied original portrait file in a simple photo frame; the optional interactive Three.js constellation lives on /space/. The design uses sage, lavender, peach and soft blue. No server or hosted AI service is required.
+Astro builds the static portfolio for [paladuguganeshnaidu.tech](https://paladuguganeshnaidu.tech/). GitHub Pages publishes the `dist` folder on pushes to `main`. The root HTML files belong to the original static site. Make changes in `src` and `public`.
 
-## Local development
+## Run and verify
 
-Use Node.js 22 or later.
+Use Node 22.12 or newer and the committed lockfile.
 
-- npm ci
-- npm run dev
-- npm run build
-- npm run check
-- npm run preview
+```sh
+npm ci
+npm run dev
+npm run build
+npm run check
+npm run test:browser
+npm run preview
+```
 
-## Content and routes
+The browser test uses Chrome by default. Set `CHROMIUM_PATH` to use a Chromium binary. It checks desktop and mobile layouts, menu and contact controls, motion preferences, filters, both TuxNest compute options, the public repository feed, legacy URLs, the interactive journey and the roadmap. Initial home response bodies have a 250,000 byte test budget before scrolling.
 
-The previous project, lab, journey, research, certification and profile content is preserved in src/data/pages.json. Legacy .html addresses redirect to clean routes and retain query strings and fragments. /roadmap/ contains all 28 original phases (0–27), statuses, projects and depth guidance. /tuxnest/ is the portfolio's product page for TuxNest, created, owned and developed by Paladugu Ganesh Naidu. The official product website is https://tuxnest.pages.dev/ and the current source repository is https://github.com/paladuguganeshnaidu/tuxnest. The former /lomvren/ address redirects to /tuxnest/. /resume/ embeds and links the original provided PDF; its bytes are preserved.
+## Editing
 
-Professional updates come from the supplied Profile.pdf: ClinchWorks, ToriiMinds, Red Hat Student Ambassador and the historical Google Student Ambassador role. The source snapshot is retained in src/data/legacy.json and src/data/roadmap-source.html. Edit pages.json and roadmap.json for ongoing content changes.
+- `src/data/profile.js` holds the identity and public links. The owner’s portrait in `public/images/profile/` has a lightweight WebP copy. The clip path in `Orbit.astro` follows this particular portrait.
+- `src/components/Work.astro` contains selected work and its artwork. The penguin comes from the [official TuxNest icon](https://tuxnest.pages.dev/assets/media/tuxnest-icon-transparent.png). The founder’s positioning appears in the homepage and product page copy. The product page distinguishes the extension, Desktop candidate and planned guided setup.
+- `src/data/pages.json` contains the archive, experience, credentials and research. `src/data/roadmap.json` holds 28 phases. `src/data/milestones.json` drives the 3D journey. The original PDF lives under `public/resume/`.
+- `src/data/repos.json` contains only public repository names, primary languages and push timestamps. Run `npm run sync:repos` to refresh it. When a proxy is required, Node 24 supports `NODE_USE_ENV_PROXY=1 npm run sync:repos`. The Pages workflow attempts a fresh snapshot before building and keeps the checked-in version if GitHub is unavailable.
+- The homepage and lab show the five most recently pushed public projects. The work page lists the full snapshot in HTML with optional browser search. The browser checks GitHub near the section and then approximately every five minutes while the section is visible. GitHub updates can be delayed or rate limited. No token or sign-in is needed.
 
-## Animation and accessibility
+## Rendering and discovery
 
-The optional Three.js journey constellation is separated onto /space/ and uses capped pixel density and frame rate, respects reduced motion, and suspends when the tab is hidden. The homepage itself does not mount the 3D AI scene. Pause preference persists locally. CSS infrastructure layers assemble with scroll. Navigation, project filters and roadmap disclosures are keyboard accessible. Core content works without JavaScript.
+The hero projects orbital motion onto SVG layers around the portrait. Canvas draws the background at capped resolution and frame rate. Motion respects reduced-motion settings and a local pause preference. The animation loop stops outside the viewport or in hidden tabs. Three.js loads only on `/space/`. The Inter font is served locally through Fontsource.
 
-## Search and hosting
-
-Canonical URLs, descriptions, social metadata, Person/WebSite/WebPage structured data, robots.txt and sitemap.xml support the existing custom domain. Person and SoftwareApplication structured data explicitly associate TuxNest with its creator, Paladugu Ganesh Naidu. Search engine crawling is supported; actual indexing is decided by search engines.
-
-GitHub Pages deployment uses .github/workflows/deploy.yml and publishes dist. The repository Pages build source must be GitHub Actions. CNAME preserves paladuguganeshnaidu.tech. The existing static audit workflow builds and verifies the generated site.
-
-## Original hardware imagery
-
-NVIDIA RTX 5090: https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/
-NVIDIA DGX Spark: https://www.nvidia.com/en-us/products/workstations/dgx-spark/
-
-Original product images are attributed on the homepage. Hardware is illustrative; no endorsement, ownership of depicted equipment, or performance benchmark is implied. The TuxNest interface card is a clearly labeled workflow illustration, not a claim that the drawing is a pixel-perfect capture of the shipped interface.
-
-The pre-existing /Ai-GenAi-Engineer/ address is served by a separate GitHub Pages project repository. The integrated portfolio roadmap uses /roadmap/ to avoid that routing conflict.
-
-## Journey space and contact
-
-/space/ contains an interactive Three.js constellation with selectable milestones, full journey content and links to all 28 roadmap phases. src/data/milestones.json is the experience source. The new portrait is supplied by the owner. Contact controls open a native accessible dialog with email and LinkedIn choices. TuxNest links point to the official product website and current GitHub source repository.
+Update `public/sitemap.xml` when adding canonical pages. The static checks compare it to rendered routes, parse JSON-LD and check links, preserved content and the public archive. Keep the custom domain in the Astro config, CNAME, legacy redirect files and robots.txt consistent. The old `/lomvren/` and duplicate roadmap route point to their canonical destinations. Search providers control indexing and ranking.
