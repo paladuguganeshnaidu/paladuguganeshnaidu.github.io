@@ -79,22 +79,26 @@ import { github, linkedin, email } from '../data/profile';
   }
   .stage {
     display: grid;
-    grid-template-columns: 55% 45%;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
     align-items: center;
     padding-block: clamp(74px, 6.65vw, 108px) clamp(76px, 6.7vw, 114px);
+  }
+  .intro-copy {
+    min-width: 0;
   }
   .eyebrow {
     margin-bottom: 28px;
   }
   h1 {
-    font-size: clamp(64px, 7.55vw, 118px);
-    letter-spacing: -0.052em;
-    line-height: 1.025;
+    font-size: clamp(64px, 8vw, 128px);
+    letter-spacing: -0.04em;
+    line-height: 1.06;
     margin-left: -0.04em;
   }
   h1 span {
     display: block;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: break-word;
   }
   h1 em {
     color: #a27530;
@@ -110,9 +114,11 @@ import { github, linkedin, email } from '../data/profile';
     list-style: none;
     padding: 0;
     margin: 10px 0 23px;
-    font-size: clamp(15px, 1.28vw, 19px);
+    font-size: var(--text-base);
     letter-spacing: -0.026em;
-    font-weight: 500;
+    font-weight: 700;
+    flex-wrap: wrap;
+    row-gap: 8px;
     color: #37332a;
   }
   .roles li + li:before {
@@ -125,13 +131,13 @@ import { github, linkedin, email } from '../data/profile';
   }
   .tagline {
     max-width: 23em;
-    font-size: clamp(18px, 1.46vw, 22px);
+    font-size: var(--text-lg);
     line-height: 1.56;
     letter-spacing: -0.021em;
     color: #504a40;
   }
   .tagline a {
-    font-weight: 540;
+    font-weight: 700;
     color: #815818;
   }
   .tagline a:hover {
@@ -139,10 +145,11 @@ import { github, linkedin, email } from '../data/profile';
     text-underline-offset: 4px;
   }
   .tagline span {
-    white-space: nowrap;
+    white-space: normal;
   }
   .socials {
     gap: 22px;
+    flex-wrap: wrap;
     margin-top: 32px;
     color: #454138;
   }
@@ -152,7 +159,7 @@ import { github, linkedin, email } from '../data/profile';
     min-height: 32px;
   }
   .socials span {
-    font-size: 14px;
+    font-size: var(--text-sm);
     gap: 7px;
     color: #625e56;
     border-left: 1px solid #d9cfbb;
@@ -213,22 +220,23 @@ import { github, linkedin, email } from '../data/profile';
     }
     .eyebrow {
       margin-bottom: 23px;
-      font-size: 10px;
+      font-size: var(--text-xs);
+      gap: 10px;
     }
     .eyebrow:after {
       content: '';
-      width: 20px;
+      width: 12px;
       height: 1px;
       background: var(--gold);
     }
     .eyebrow:before {
-      width: 20px;
+      width: 12px;
     }
     h1 {
-      font-size: clamp(49px, 14vw, 84px);
+      font-size: clamp(56px, 15.5vw, 96px);
     }
     .roles {
-      font-size: clamp(11px, 3.36vw, 16px);
+      font-size: var(--text-base);
       margin: 16px 0;
     }
     .roles li + li:before {
@@ -237,7 +245,7 @@ import { github, linkedin, email } from '../data/profile';
       margin-inline: 0.6em;
     }
     .tagline {
-      font-size: clamp(16px, 4.24vw, 20px);
+      font-size: var(--text-lg);
       max-width: 23em;
       margin: auto;
     }
@@ -246,17 +254,18 @@ import { github, linkedin, email } from '../data/profile';
       gap: 18px;
     }
     .socials span {
-      font-size: 13px;
-      padding-left: 17px;
+      font-size: var(--text-sm);
+      flex-basis: 100%;
+      justify-content: center;
+      border-left: 0;
+      padding-left: 0;
     }
   }
   @media (max-width: 400px) {
     .button {
-      font-size: 13px;
       padding-inline: 13px;
     }
     .eyebrow {
-      font-size: 9px;
       gap: 9px;
     }
   }

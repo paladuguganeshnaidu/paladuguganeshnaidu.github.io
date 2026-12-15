@@ -6,13 +6,15 @@
 }
 @font-face {
   font-family: Newsreader;
-  src: url('@fontsource/newsreader/files/newsreader-latin-400-normal.woff2') format('woff2');
+  src: url('@fontsource/newsreader/files/newsreader-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
   font-display: swap;
 }
 @font-face {
   font-family: Newsreader;
   font-style: italic;
-  src: url('@fontsource/newsreader/files/newsreader-latin-400-italic.woff2') format('woff2');
+  src: url('@fontsource/newsreader/files/newsreader-latin-700-italic.woff2') format('woff2');
+  font-weight: 700;
   font-display: swap;
 }
 :root {
@@ -29,6 +31,12 @@
   --muted: #5d5b54;
   --accent: #855d22;
   --line: #e6e0d4;
+  --header-height: 84px;
+  --text-xs: 0.9375rem;
+  --text-sm: 1.0625rem;
+  --text-base: clamp(1.125rem, 1.08rem + 0.25vw, 1.25rem);
+  --text-lg: clamp(1.25rem, 1.1rem + 0.55vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.25rem + 0.8vw, 1.875rem);
   font-family: Inter, Arial, 'DejaVu Sans', 'Segoe UI Symbol', sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -50,6 +58,8 @@ figure {
 }
 body {
   background: linear-gradient(165deg, #fffaf0, transparent 420px);
+  font-size: var(--text-base);
+  font-weight: 700;
 }
 button,
 input {
@@ -110,20 +120,23 @@ h1,
 h2,
 h3 {
   font-family: var(--display);
-  line-height: 1.04;
-  letter-spacing: -0.043em;
-  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-weight: 700;
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(44px, 5.8vw, 86px);
+  font-size: clamp(3rem, 6.1vw, 6rem);
 }
 h2 {
-  font-size: clamp(36px, 3.8vw, 56px);
+  font-size: clamp(2.5rem, 4.3vw, 4rem);
 }
 h3 {
-  font-size: clamp(25px, 2.12vw, 34px);
-  letter-spacing: -0.04em;
+  font-size: clamp(1.75rem, 2.5vw, 2.5rem);
+  letter-spacing: -0.03em;
+}
+small {
+  font-size: var(--text-sm);
 }
 p,
 .muted {
@@ -142,9 +155,9 @@ em {
 .issuer,
 .section-label {
   color: var(--accent);
-  font-size: 11px;
-  letter-spacing: 0.17em;
-  font-weight: 600;
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  font-weight: 700;
   text-transform: uppercase;
   margin-bottom: 20px;
   line-height: 1.5;
@@ -162,14 +175,14 @@ em {
   flex-shrink: 0;
 }
 .lead {
-  font-size: clamp(17px, 1.35vw, 21px);
+  font-size: var(--text-lg);
   max-width: 720px;
   line-height: 1.7;
   margin-top: 24px;
   letter-spacing: -0.02em;
 }
 .small {
-  font-size: 14px;
+  font-size: var(--text-sm);
   margin-top: 18px;
 }
 .actions,
@@ -195,9 +208,9 @@ em {
   min-height: 51px;
   padding: 12px 25px;
   justify-content: center;
-  font-size: 15px;
+  font-size: var(--text-sm);
   letter-spacing: -0.02em;
-  font-weight: 530;
+  font-weight: 700;
   background: transparent;
   transition:
     transform 0.25s,
@@ -225,8 +238,8 @@ em {
 }
 .link,
 .text-link {
-  font-size: 15px;
-  font-weight: 500;
+  font-size: var(--text-sm);
+  font-weight: 700;
 }
 .site-header {
   position: sticky;
@@ -255,24 +268,25 @@ em {
   gap: 24px;
 }
 .nav {
-  height: 84px;
+  height: var(--header-height);
   position: relative;
 }
 .brand {
   display: flex;
-  font: 400 40px/1 var(--display);
+  flex-shrink: 0;
+  font: 700 48px/1 var(--display);
   padding-top: 7px;
   letter-spacing: -0.095em;
 }
 .nav nav {
-  gap: 38px;
+  gap: 28px;
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 14px;
+  font-size: var(--text-sm);
   letter-spacing: -0.015em;
   color: #48453f;
-  font-weight: 480;
+  font-weight: 700;
 }
 .nav nav a {
   position: relative;
@@ -300,12 +314,12 @@ em {
   color: var(--brass);
 }
 .nav-contact {
-  min-height: 43px;
+  min-height: 48px;
   background: var(--text);
   border-color: var(--text);
   color: white;
   padding: 9px 20px;
-  font-size: 14px;
+  font-size: var(--text-sm);
   gap: 14px;
 }
 .menu {
@@ -338,7 +352,7 @@ footer {
 .footer-links,
 .footer-bottom {
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--text-sm);
   flex-wrap: wrap;
   gap: 16px 27px;
   padding-bottom: 36px;
@@ -346,7 +360,7 @@ footer {
 .footer-bottom {
   border-top: 1px solid var(--line);
   padding: 24px 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 dialog {
   width: min(445px, 92%);
@@ -378,6 +392,7 @@ dialog::backdrop {
 .contact-option small {
   display: block;
   color: var(--muted);
+  font-size: var(--text-sm);
 }
 dialog h2 {
   margin-bottom: 28px;
@@ -386,29 +401,18 @@ dialog h2 {
   .wrap {
     width: 90%;
   }
-  .nav nav {
-    gap: 26px;
-  }
-}
-@media (max-width: 800px) {
-  :root {
-    scroll-padding-top: 66px;
-  }
   .nav {
-    height: 66px;
     gap: 18px;
-  }
-  .brand {
-    width: 46px;
   }
   .nav-contact {
     margin-left: auto;
-    font-size: 13px;
-    min-height: 37px;
-    padding: 7px 16px;
   }
   .menu {
     display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 36px;
     padding: 8px 4px;
   }
   .menu[aria-expanded='false'] svg + svg,
@@ -426,10 +430,27 @@ dialog h2 {
     align-items: flex-start;
     flex-direction: column;
     gap: 24px;
-    font-size: 17px;
+    font-size: var(--text-base);
   }
   .nav nav.open {
     display: flex;
+  }
+}
+@media (max-width: 800px) {
+  :root {
+    --header-height: 66px;
+    scroll-padding-top: 66px;
+  }
+  .nav {
+    gap: 12px;
+  }
+  .brand {
+    font-size: 40px;
+  }
+  .nav-contact {
+    min-height: 44px;
+    padding: 8px 12px;
+    gap: 10px;
   }
   .section {
     padding-block: 54px;
@@ -440,7 +461,6 @@ dialog h2 {
     gap: 16px;
   }
   .eyebrow {
-    font-size: 10px;
     margin-bottom: 16px;
   }
   .actions {
@@ -449,8 +469,7 @@ dialog h2 {
   }
   .button,
   .btn {
-    font-size: 14px;
-    min-height: 46px;
+    min-height: 48px;
     padding: 10px 18px;
     gap: 9px;
   }
@@ -464,7 +483,6 @@ dialog h2 {
 @media (max-width: 360px) {
   .button,
   .btn {
-    font-size: 13px;
     padding-inline: 13px;
   }
 }
@@ -518,7 +536,7 @@ html:has(.motion-paused) {
     display: none !important;
   }
 }
-@media (max-width: 800px) {
+@media (max-width: 1100px) {
   @media (scripting: none) {
     .site-header {
       position: relative;
@@ -538,7 +556,7 @@ html:has(.motion-paused) {
       padding: 0;
       border: none;
       gap: 14px;
-      font-size: 14px;
+      font-size: var(--text-sm);
       background: none;
     }
   }

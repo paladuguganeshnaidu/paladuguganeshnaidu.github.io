@@ -66,6 +66,9 @@ const shown = latest ? repos.slice(0, 5) : repos;
     color: var(--muted);
     margin-bottom: 20px;
   }
+  .controls small {
+    font-size: var(--text-sm);
+  }
   label {
     padding: 10px 16px;
     background: #fffefb;
@@ -99,20 +102,25 @@ const shown = latest ? repos.slice(0, 5) : repos;
   }
   .repo-list a {
     display: grid;
-    grid-template-columns: auto 1fr 20% minmax(110px, 15%) auto;
+    grid-template-columns: auto minmax(0, 1fr) minmax(100px, 20%) minmax(140px, 17%) auto;
     align-items: center;
     border-top: 1px solid var(--line);
     gap: 18px;
     padding: 20px 0;
     color: var(--muted);
-    font-size: 14px;
+    font-size: var(--text-sm);
   }
   .repo-list strong {
-    font-weight: 500;
-    font-size: 18px;
+    font-weight: 700;
+    font-size: var(--text-lg);
     color: var(--text);
     overflow-wrap: anywhere;
     letter-spacing: -0.02em;
+  }
+  .repo-list span,
+  .repo-list time {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .repo-list a:hover strong,
   .repo-list a:hover {
@@ -123,19 +131,24 @@ const shown = latest ? repos.slice(0, 5) : repos;
   }
   @media (max-width: 650px) {
     .repo-list a {
-      grid-template-columns: auto 1fr auto auto;
-      gap: 6px 12px;
-      font-size: 12px;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 8px 12px;
+      font-size: var(--text-sm);
     }
     .repo-list strong {
-      grid-column: 2/4;
-      font-size: 16px;
+      grid-column: 2;
+      font-size: var(--text-lg);
     }
     .repo-list span {
       grid-column: 2;
+      grid-row: 2;
+    }
+    .repo-list time {
+      grid-column: 2;
+      grid-row: 3;
     }
     .repo-list :global(svg:last-child) {
-      grid-column: 4;
+      grid-column: 3;
       grid-row: 1;
     }
   }

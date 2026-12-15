@@ -112,7 +112,7 @@ const projects = [
   }
   .gallery {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px;
   }
   .feature {
@@ -156,16 +156,18 @@ const projects = [
   }
   .details {
     padding: 30px;
+    overflow-wrap: anywhere;
   }
   .meta {
-    font-size: 10px;
+    font-size: var(--text-xs);
     margin-bottom: 10px;
   }
   h3 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 30px;
+    gap: 12px;
+    font-size: clamp(32px, 2.6vw, 42px);
   }
   p {
     margin-top: 12px;
@@ -279,12 +281,9 @@ const projects = [
     .section-head {
       gap: 12px;
     }
-    h2 {
-      font-size: clamp(24px, 7vw, 36px);
-    }
     .link {
-      font-size: 13px;
-      gap: 5px;
+      font-size: var(--text-sm);
+      gap: 8px;
     }
     .stack {
       max-width: 130px;

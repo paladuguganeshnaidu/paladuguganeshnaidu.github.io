@@ -98,11 +98,12 @@ const { summary = false } = Astro.props;
   }
   .years {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 22px;
   }
   .years a {
     position: relative;
+    overflow-wrap: break-word;
     padding: 34px 30px 64px;
     background: #f6efde;
     border: 1px solid #90773f1c;
@@ -128,24 +129,24 @@ const { summary = false } = Astro.props;
   }
   .years h3 {
     margin: 26px 0 14px;
-    font-size: clamp(28px, 2.35vw, 38px);
+    font-size: clamp(32px, 2.6vw, 42px);
   }
   .years p {
-    font-size: 15px;
+    font-size: var(--text-base);
   }
   .meta {
-    font-size: 10px;
+    font-size: var(--text-xs);
     letter-spacing: 0.12em;
   }
   .journal {
     display: grid;
-    grid-template-columns: 24% 1fr;
+    grid-template-columns: minmax(0, 24%) minmax(0, 1fr);
     gap: 9%;
     padding-block: 45px;
   }
   .journal nav {
     position: sticky;
-    top: 130px;
+    top: calc(var(--header-height) + 28px);
     align-self: start;
   }
   .journal nav a {
@@ -156,15 +157,17 @@ const { summary = false } = Astro.props;
     color: var(--muted);
     border-top: 1px solid var(--line);
     padding: 18px 0;
-    font-size: 16px;
+    font-size: var(--text-base);
+    flex-wrap: wrap;
   }
   .journal nav a:is(:hover, [aria-current='location']) {
     color: var(--accent);
-    font-weight: 600;
+    font-weight: 700;
     border-color: var(--gold);
   }
   .journal small {
-    font-size: 12px;
+    font-size: var(--text-xs);
+    overflow-wrap: anywhere;
   }
   .chapter {
     padding-bottom: 72px;
@@ -200,8 +203,8 @@ const { summary = false } = Astro.props;
   }
   .date {
     color: var(--accent);
-    font-size: 14px;
-    font-weight: 520;
+    font-size: var(--text-sm);
+    font-weight: 700;
   }
   .sources {
     display: flex;
@@ -219,20 +222,22 @@ const { summary = false } = Astro.props;
       padding-block: 15px;
     }
     .journal nav {
-      top: 84px;
-      display: flex;
-      justify-content: space-between;
+      top: var(--header-height);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
       background: var(--bg);
       z-index: 3;
     }
     .journal nav a {
       display: grid;
-      font-size: 14px;
-      gap: 0;
+      font-size: var(--text-sm);
+      align-content: start;
+      gap: 2px;
       padding: 12px 0;
     }
     .journal small {
-      font-size: 11px;
+      font-size: var(--text-xs);
     }
     .chapter {
       scroll-margin-top: 88px;
@@ -262,16 +267,8 @@ const { summary = false } = Astro.props;
       gap: 8px;
     }
     .section-head a {
-      font-size: 13px;
+      font-size: var(--text-sm);
       gap: 4px;
-    }
-    .section-head h2 {
-      font-size: 31px;
-    }
-  }
-  @media (max-width: 800px) {
-    .journal nav {
-      top: 66px;
     }
   }
 </style>

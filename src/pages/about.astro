@@ -138,15 +138,15 @@ const roles = [
   .bio,
   .education {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     align-items: center;
     gap: 7%;
   }
   .bio h1 {
-    font-size: clamp(48px, 6.1vw, 96px);
+    font-size: clamp(52px, 6.6vw, 104px);
   }
   .bio .lead {
-    font-size: clamp(16px, 1.2vw, 19px);
+    font-size: var(--text-lg);
   }
   .education,
   #contact {
@@ -161,6 +161,8 @@ const roles = [
   dl div {
     display: flex;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 16px;
     padding: 10px 0;
     border-bottom: 1px solid var(--line);
   }

@@ -67,7 +67,7 @@ import Icon from './Icon.astro';
 <style>
   .compute {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
     gap: 5%;
     padding-top: 32px;
@@ -76,14 +76,17 @@ import Icon from './Icon.astro';
   p {
     max-width: 49ch;
     margin: 22px 0;
-    font-size: 17px;
+    font-size: var(--text-base);
   }
   p[id] {
     min-height: 5em;
-    font-size: 15px;
+    font-size: var(--text-base);
   }
   .modes {
     display: inline-flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+    gap: 4px;
     border: 1px solid var(--line);
     padding: 5px;
     border-radius: 28px;
@@ -92,7 +95,7 @@ import Icon from './Icon.astro';
   .modes a {
     padding: 9px 18px;
     border-radius: 24px;
-    font-size: 14px;
+    font-size: var(--text-sm);
   }
   .modes a[aria-current='true'] {
     background: var(--accent);
@@ -139,7 +142,7 @@ import Icon from './Icon.astro';
     margin-right: auto;
     font-size: clamp(15px, 1.55vw, 24px);
     letter-spacing: -0.045em;
-    font-weight: 600;
+    font-weight: 700;
   }
   .plate i {
     width: 7px;
@@ -206,7 +209,7 @@ import Icon from './Icon.astro';
       width: min(63%, 250px);
     }
     .modes a {
-      font-size: 13px;
+      font-size: var(--text-sm);
       padding: 8px 13px;
     }
   }
