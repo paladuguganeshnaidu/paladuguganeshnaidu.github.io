@@ -4,20 +4,37 @@
   font-weight: 100 900;
   font-display: swap;
 }
+@font-face {
+  font-family: Newsreader;
+  src: url('@fontsource/newsreader/files/newsreader-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Newsreader;
+  font-style: italic;
+  src: url('@fontsource/newsreader/files/newsreader-latin-400-italic.woff2') format('woff2');
+  font-display: swap;
+}
 :root {
-  color-scheme: dark;
-  --bg: #060810;
-  --panel: #0c111e;
-  --text: #f6f8ff;
-  --muted: #a8b3c9;
-  --accent: #659fff;
-  --line: #ffffff20;
-  font-family: Inter, Arial, sans-serif;
+  color-scheme: light;
+  --display: Newsreader, Georgia, 'DejaVu Sans', 'Segoe UI Symbol', serif;
+  --brass: #956620;
+  --gold: #b48941;
+  --pale: #f2f0e7;
+  --sage: #eef1f0;
+  --blush: #faeeea;
+  --bg: #fdfcf8;
+  --panel: #fffefb;
+  --text: #21201c;
+  --muted: #5d5b54;
+  --accent: #855d22;
+  --line: #e6e0d4;
+  font-family: Inter, Arial, 'DejaVu Sans', 'Segoe UI Symbol', sans-serif;
   color: var(--text);
   background: var(--bg);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  scroll-padding-top: 78px;
+  scroll-padding-top: 104px;
   scroll-behavior: smooth;
 }
 * {
@@ -32,7 +49,7 @@ figure {
   margin: 0;
 }
 body {
-  background: radial-gradient(ellipse 70% 590px at 95% 0%, #0b1a39, transparent);
+  background: linear-gradient(165deg, #fffaf0, transparent 420px);
 }
 button,
 input {
@@ -58,7 +75,7 @@ em {
 }
 .link:hover,
 .text-link:hover {
-  color: white;
+  color: var(--text);
 }
 img {
   max-width: 100%;
@@ -75,7 +92,7 @@ svg {
   outline-offset: 5px;
 }
 ::selection {
-  background: #2456aa;
+  background: #8a6228;
   color: white;
 }
 .skip {
@@ -92,9 +109,10 @@ svg {
 h1,
 h2,
 h3 {
-  line-height: 1.07;
-  letter-spacing: -0.055em;
-  font-weight: 600;
+  font-family: var(--display);
+  line-height: 1.04;
+  letter-spacing: -0.043em;
+  font-weight: 400;
   text-wrap: balance;
 }
 h1 {
@@ -104,7 +122,7 @@ h2 {
   font-size: clamp(36px, 3.8vw, 56px);
 }
 h3 {
-  font-size: clamp(22px, 1.9vw, 29px);
+  font-size: clamp(25px, 2.12vw, 34px);
   letter-spacing: -0.04em;
 }
 p,
@@ -112,10 +130,11 @@ p,
   color: var(--muted);
 }
 em {
-  font-style: normal;
+  font-style: italic;
+  color: var(--brass);
 }
 .wrap {
-  width: min(1280px, 86%);
+  width: min(1240px, 84%);
   margin-inline: auto;
 }
 .eyebrow,
@@ -123,8 +142,8 @@ em {
 .issuer,
 .section-label {
   color: var(--accent);
-  font-size: 12px;
-  letter-spacing: 0.15em;
+  font-size: 11px;
+  letter-spacing: 0.17em;
   font-weight: 600;
   text-transform: uppercase;
   margin-bottom: 20px;
@@ -138,8 +157,8 @@ em {
 .eyebrow:before {
   content: '';
   width: 36px;
-  height: 2px;
-  background: #478aff;
+  height: 1px;
+  background: var(--gold);
   flex-shrink: 0;
 }
 .lead {
@@ -171,15 +190,15 @@ em {
 .button,
 .btn,
 .nav-contact {
-  border: 1px solid #ffffff40;
-  border-radius: 99px;
+  border: 1px solid #c8b795;
+  border-radius: 8px;
   min-height: 51px;
   padding: 12px 25px;
   justify-content: center;
   font-size: 15px;
   letter-spacing: -0.02em;
   font-weight: 530;
-  background: #ffffff03;
+  background: transparent;
   transition:
     transform 0.25s,
     background 0.25s,
@@ -187,22 +206,22 @@ em {
 }
 .dark,
 .btn.primary {
-  background: linear-gradient(105deg, #2662f4, #397ffd);
-  border-color: #5790ff;
-  box-shadow: 0 5px 27px #1051ec34;
+  background: linear-gradient(110deg, #956722, #896020);
+  border-color: #876223;
+  box-shadow: 0 5px 27px #81541419;
   color: white;
 }
 .button:hover,
 .btn:hover,
 .nav-contact:hover {
   color: white;
-  border-color: #6aa6ff;
-  background: #16294a;
+  border-color: #654313;
+  background: #654313;
   transform: translateY(-3px);
 }
 .dark:hover,
 .btn.primary:hover {
-  background: #407fff;
+  background: #694918;
 }
 .link,
 .text-link {
@@ -212,9 +231,9 @@ em {
 .site-header {
   position: sticky;
   top: 0;
-  background: #05070ef2;
+  background: #fdfcf8f5;
   backdrop-filter: blur(18px);
-  border-bottom: 1px solid #ffffff15;
+  border-bottom: 1px solid var(--line);
   z-index: 30;
 }
 .nav,
@@ -236,11 +255,14 @@ em {
   gap: 24px;
 }
 .nav {
-  height: 82px;
+  height: 84px;
   position: relative;
 }
 .brand {
   display: flex;
+  font: 400 40px/1 var(--display);
+  padding-top: 7px;
+  letter-spacing: -0.095em;
 }
 .nav nav {
   gap: 38px;
@@ -249,7 +271,7 @@ em {
   transform: translateX(-50%);
   font-size: 14px;
   letter-spacing: -0.015em;
-  color: #b7c0d2;
+  color: #48453f;
   font-weight: 480;
 }
 .nav nav a {
@@ -257,7 +279,7 @@ em {
 }
 .nav a[aria-current='page'],
 .nav nav a:hover {
-  color: #fff;
+  color: var(--accent);
 }
 .nav nav a:after {
   content: '';
@@ -267,15 +289,21 @@ em {
   bottom: -9px;
   height: 2px;
   border-radius: 3px;
-  background: #4c8aff;
+  background: var(--gold);
   transform: scaleX(0);
   transition: transform 0.25s;
 }
 .nav nav a:is([aria-current], :hover):after {
   transform: scaleX(1);
 }
+.brand span {
+  color: var(--brass);
+}
 .nav-contact {
-  min-height: 42px;
+  min-height: 43px;
+  background: var(--text);
+  border-color: var(--text);
+  color: white;
   padding: 9px 20px;
   font-size: 14px;
   gap: 14px;
@@ -289,7 +317,7 @@ em {
   left: 0;
   width: 100%;
   height: 2px;
-  background: #428bff;
+  background: var(--gold);
   transform: scaleX(0);
   transform-origin: left;
 }
@@ -323,13 +351,13 @@ footer {
 dialog {
   width: min(445px, 92%);
   padding: 32px;
-  background: #0d1322;
-  color: white;
-  border: 1px solid #364156;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
   border-radius: 24px;
 }
 dialog::backdrop {
-  background: #02040bd1;
+  background: #2f291891;
   backdrop-filter: blur(8px);
 }
 .contact-close {
@@ -391,7 +419,7 @@ dialog h2 {
     display: none;
     top: 100%;
     border: 1px solid var(--line);
-    background: #0a1020;
+    background: var(--panel);
     padding: 20px 28px;
     width: 100%;
     border-radius: 16px;
@@ -452,13 +480,17 @@ dialog h2 {
       }
     }
   }
-  .js-motion [data-reveal].visible {
+  .js-motion :is([data-reveal], .card, .event, .phase, .milestone, .page-hero h1, .section-head h2).visible {
     animation: arrive 0.8s cubic-bezier(0.22, 0.75, 0.25, 1) backwards;
   }
   @keyframes arrive {
+    to {
+      clip-path: inset(-15% -10% -15% -10%);
+    }
     from {
+      clip-path: inset(0 0 52% 0);
       opacity: 0;
-      transform: perspective(900px) translateY(46px) rotateX(-5deg);
+      transform: translateY(22px);
     }
   }
 }

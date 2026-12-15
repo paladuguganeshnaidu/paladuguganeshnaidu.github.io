@@ -1,0 +1,91 @@
+<div class="hero-profile-panel">
+  <svg width="0" height="0" class="silhouette" aria-hidden="true">
+    <defs>
+      <clipPath id="portrait" clipPathUnits="objectBoundingBox">
+        <path
+          transform="scale(.001464129 .0009765625)"
+          d="M0 1024V987L21 876Q20 827 39 788L51 748 70 716Q98 689 124 681L204 632Q222 598 262 553L251 477Q222 454 210 418Q188 425 187 389Q172 350 182 325Q166 312 174 288Q169 268 176 229Q171 218 180 202Q180 179 219 148C238 136 248 119 269 108Q288 94 325 106Q355 80 383 85C428 92 457 130 473 175Q483 201 479 222Q495 279 489 323L485 331Q488 368 472 393Q474 413 452 411L435 442 431 457 431 501 435 516Q457 512 463 518L493 578Q531 598 545 603L589 626Q659 657 683 700V1024Z"
+        />
+      </clipPath>
+    </defs>
+  </svg>
+  <figure class="hero-profile-frame">
+    <img
+      src="/images/profile/portrait.webp"
+      alt="Paladugu Ganesh Naidu"
+      width="683"
+      height="1024"
+      fetchpriority="high"
+      decoding="sync"
+    />
+  </figure>
+</div>
+<style>
+  .hero-profile-panel {
+    justify-self: center;
+    position: relative;
+    width: min(77%, 415px);
+    aspect-ratio: 0.828;
+    border-radius: 50% 50% 5px 5px / 41.4% 41.4% 5px 5px;
+    background: linear-gradient(117deg, #e9d8b5, #fff1d4 48%, #e2c797);
+    box-shadow: 0 22px 48px -32px #68461959;
+  }
+  .silhouette {
+    position: absolute;
+  }
+  .hero-profile-panel:before {
+    content: '';
+    position: absolute;
+    inset: -14px;
+    border-radius: inherit;
+    border: 1px solid #c3a265;
+  }
+  .hero-profile-frame {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    background: radial-gradient(circle at 44% 37%, #fff6e2, #ecdbbe 53%, #c9ae86);
+  }
+  img {
+    width: 100%;
+    display: block;
+    position: absolute;
+    top: 0;
+    clip-path: url(#portrait);
+    filter: saturate(0.82) contrast(0.99);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-profile-frame {
+      animation: unveil 1.05s cubic-bezier(0.2, 0.65, 0.26, 1) backwards;
+    }
+    @keyframes unveil {
+      from {
+        clip-path: inset(0 0 95% 0 round 50%);
+      }
+      to {
+        clip-path: inset(0);
+      }
+    }
+    @supports (animation-timeline: scroll()) {
+      img {
+        animation: drift linear both;
+        animation-timeline: scroll();
+        animation-range: 0 700px;
+      }
+      @keyframes drift {
+        to {
+          transform: scale(1.06) translateY(4%);
+        }
+      }
+    }
+  }
+  @media (max-width: 800px) {
+    .hero-profile-panel {
+      width: min(74%, 340px);
+    }
+    .hero-profile-panel:before {
+      inset: -10px;
+    }
+  }
+</style>

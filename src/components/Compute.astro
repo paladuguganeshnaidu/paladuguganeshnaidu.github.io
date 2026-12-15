@@ -70,6 +70,7 @@ import Icon from './Icon.astro';
     grid-template-columns: 1fr 1fr;
     align-items: center;
     gap: 5%;
+    padding-top: 32px;
     border-bottom: 1px solid var(--line);
   }
   p {
@@ -94,7 +95,7 @@ import Icon from './Icon.astro';
     font-size: 14px;
   }
   .modes a[aria-current='true'] {
-    background: #245cee;
+    background: var(--accent);
     color: white;
   }
   .diagram {
@@ -102,7 +103,7 @@ import Icon from './Icon.astro';
     display: grid;
     place-items: center;
     min-height: 450px;
-    background: radial-gradient(ellipse, #104cb963, transparent 67%);
+    background: radial-gradient(ellipse, #e8d4a957, transparent 67%);
   }
   .layers {
     width: min(60%, 335px);
@@ -116,14 +117,14 @@ import Icon from './Icon.astro';
     inset: 0;
     transform: translateZ(calc(84px * var(--level)));
     border-radius: 22px;
-    border: 2px solid #72aeff;
+    border: 2px solid #c29e5c;
     background:
-      linear-gradient(135deg, #1648a1c9, #041437fa),
-      repeating-linear-gradient(#67acff 0 1px, transparent 1px 21px);
+      linear-gradient(135deg, #fffdf4ed, #f3dfb9ed),
+      repeating-linear-gradient(#c6a26e 0 1px, transparent 1px 21px);
     box-shadow:
-      0 0 26px #1967ff6e,
-      inset 0 0 28px #387aff94,
-      0 8px #062069;
+      0 0 26px #bd9d6024,
+      inset 0 0 28px #fffdfbc2,
+      0 8px #c6a973;
     transition:
       background 0.4s,
       border 0.4s,
@@ -143,17 +144,17 @@ import Icon from './Icon.astro';
   .plate i {
     width: 7px;
     height: 7px;
-    background: #a7dfff;
+    background: #ae8b4e;
     border-radius: 50%;
-    box-shadow: 0 0 12px #58e1ff;
+    box-shadow: 0 0 12px #c5a367;
     margin-bottom: 11px;
   }
   .remote .plate:last-child {
-    background: #4d1bbf;
-    border-color: #d1b5ff;
+    background: #d7e6d8;
+    border-color: #9eb39e;
     box-shadow:
-      0 12px #5214a8,
-      0 0 72px #7634ffb8;
+      0 12px #8ca68c,
+      0 0 72px #a8bd9a60;
   }
   @supports (animation-timeline: view()) {
     .diagram {

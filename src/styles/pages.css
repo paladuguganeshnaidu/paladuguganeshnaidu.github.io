@@ -32,8 +32,7 @@
 .focus-grid,
 .phase-grid,
 .author-block,
-.home-hero,
-.space-explorer {
+.home-hero {
   display: grid;
   gap: 22px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -60,7 +59,7 @@
 .mini-box {
   border: 1px solid var(--line);
   background: var(--panel);
-  border-radius: 20px;
+  border-radius: 13px;
   padding: clamp(22px, 2vw, 34px);
   overflow-wrap: anywhere;
 }
@@ -81,7 +80,7 @@
 .phase-body h2,
 .projects h3,
 .space-roadmap h3 {
-  font-size: 26px;
+  font-size: 28px;
 }
 .card p,
 .projects p {
@@ -133,9 +132,9 @@
 .badge,
 .space-roadmap small {
   font-size: 13px;
-  color: #c1d6fc;
+  color: #594929;
   padding: 6px 12px;
-  background: #172440;
+  background: var(--pale);
   border-radius: 50px;
 }
 .filters {
@@ -149,11 +148,11 @@
 }
 .filter:hover,
 .filter.active {
-  background: #225bea;
+  background: var(--accent);
   color: white;
 }
 .callout {
-  background: radial-gradient(ellipse at right bottom, #13377d, transparent 80%), #0d1526;
+  background: radial-gradient(ellipse at right bottom, #f6e8cf, transparent 80%), #faf9f2;
   padding: clamp(24px, 5vw, 74px);
 }
 .callout h2,
@@ -166,7 +165,7 @@
 .space-selection p {
   max-width: 70ch;
   margin: 14px 0;
-  color: #c5cfdf;
+  color: var(--muted);
 }
 .cert-logo,
 .tool-card img {
@@ -275,7 +274,7 @@ td {
 .milestone:hover,
 .space-roadmap a:hover {
   border-color: var(--accent);
-  background: #0e1a31;
+  background: #fffaf0;
 }
 .phase summary {
   display: grid;
@@ -301,7 +300,7 @@ summary::-webkit-details-marker {
 }
 .phase-body {
   padding: 0 32px 28px;
-  color: #ced7eb;
+  color: #48443d;
 }
 .phase-body li {
   margin-bottom: 8px;
@@ -310,54 +309,21 @@ summary::-webkit-details-marker {
   padding-left: 20px;
 }
 .phase-body h4 {
-  color: white;
+  color: var(--text);
   margin-top: 0;
 }
 .phase-grid {
   align-items: start;
 }
 .phase.completed .badge {
-  color: #81fcd3;
-  background: #0d3730;
+  color: #295d48;
+  background: #def2e4;
 }
 .roadmap-extra .reveal {
   margin-bottom: 68px;
 }
 .section-title {
   margin-top: 16px;
-}
-.space-explorer {
-  grid-template-columns: 1.65fr 1fr;
-  align-items: center;
-}
-.space-canvas {
-  position: relative;
-  height: 540px;
-  border: 1px solid var(--line);
-  background: radial-gradient(ellipse, #163572, #060b19);
-  border-radius: 24px;
-  overflow: hidden;
-}
-.space-canvas canvas {
-  display: block;
-}
-.space-ready .space-fallback {
-  display: none;
-}
-.space-hint,
-.space-fallback {
-  position: absolute;
-  bottom: 16px;
-  left: 0;
-  width: 100%;
-  text-align: center;
-  font-size: 13px;
-  pointer-events: none;
-}
-.space-fallback {
-  bottom: 50%;
-  padding-inline: 12px;
-  color: var(--text);
 }
 .milestone {
   text-align: left;
@@ -397,7 +363,6 @@ summary::-webkit-details-marker {
   margin-bottom: 70px;
 }
 @media (max-width: 800px) {
-  .space-explorer,
   .grid2,
   .phase-grid,
   .profile-showcase,
@@ -421,9 +386,7 @@ summary::-webkit-details-marker {
   .breadcrumbs {
     margin-bottom: 32px;
   }
-  .space-canvas {
-    height: 390px;
-  }
+
   .phase summary {
     grid-template-columns: 1fr auto;
     padding: 20px;
@@ -448,9 +411,7 @@ summary::-webkit-details-marker {
     font-size: 13px;
     padding: 7px 14px;
   }
-  .space-hint {
-    font-size: 11px;
-  }
+
   .flow-line {
     font-size: 13px;
   }

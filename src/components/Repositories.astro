@@ -12,10 +12,7 @@ const shown = latest ? repos.slice(0, 5) : repos;
     <div class="section-head">
       <div>
         <div class="eyebrow">GitHub activity</div>
-        <h2>
-          {latest ? 'Recent pushes' : 'Public repositories'}
-          <em>.</em>
-        </h2>
+        <h2>{latest ? 'Recent pushes' : 'Public repositories'}</h2>
       </div>
       <a class="link" href={latest ? '/work/#repositories' : github + '?tab=repositories'}>
         {latest ? 'All repositories' : 'Open GitHub'}
@@ -55,7 +52,7 @@ const shown = latest ? repos.slice(0, 5) : repos;
 <style>
   .repositories {
     border-block: 1px solid var(--line);
-    background: linear-gradient(110deg, #0b1427, #080b13);
+    background: linear-gradient(110deg, #faf9f2, var(--sage));
   }
   .controls,
   label {
@@ -71,8 +68,8 @@ const shown = latest ? repos.slice(0, 5) : repos;
   }
   label {
     padding: 10px 16px;
-    background: #080e1b;
-    border: 1px solid #ffffff40;
+    background: #fffefb;
+    border: 1px solid #c4b89f;
     border-radius: 14px;
     width: min(100%, 400px);
   }
@@ -85,7 +82,7 @@ const shown = latest ? repos.slice(0, 5) : repos;
     outline: none;
     min-width: 0;
     width: 100%;
-    color: white;
+    color: var(--text);
   }
   input::placeholder {
     color: var(--muted);
@@ -95,8 +92,8 @@ const shown = latest ? repos.slice(0, 5) : repos;
     display: inline-block;
     width: 7px;
     height: 7px;
-    background: #53deb0;
-    box-shadow: 0 0 10px #53deb066;
+    background: #39745b;
+    box-shadow: 0 0 10px #39745b66;
     border-radius: 50%;
     margin: 0 7px 1px 4px;
   }

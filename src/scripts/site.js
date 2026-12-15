@@ -17,7 +17,6 @@ document.addEventListener('keydown', (e) => {
 });
 
 const motion = document.querySelector('#motion-toggle');
-const pause = document.querySelector('[data-pause]');
 let stopped = navigator.connection?.saveData || false;
 try {
   stopped ||= localStorage.getItem('motion-paused') === 'true';
@@ -26,19 +25,15 @@ function applyMotion() {
   document.body.classList.toggle('motion-paused', stopped);
   motion.setAttribute('aria-pressed', String(stopped));
   motion.textContent = stopped ? 'Resume motion' : 'Pause motion';
-  pause?.setAttribute('aria-pressed', String(stopped));
-  pause?.setAttribute('aria-label', stopped ? 'Resume animation' : 'Pause animation');
-  document.dispatchEvent(new Event('motionchange'));
 }
 applyMotion();
-for (const control of [motion, pause])
-  control?.addEventListener('click', () => {
-    stopped = !stopped;
-    try {
-      localStorage.setItem('motion-paused', String(stopped));
-    } catch {}
-    applyMotion();
-  });
+motion.addEventListener('click', () => {
+  stopped = !stopped;
+  try {
+    localStorage.setItem('motion-paused', String(stopped));
+  } catch {}
+  applyMotion();
+});
 
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
   document.body.classList.add('js-motion');
@@ -52,7 +47,9 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
     },
     { threshold: 0.04 },
   );
-  for (const el of document.querySelectorAll('[data-reveal],.card,.event,.phase,.milestone'))
+  for (const el of document.querySelectorAll(
+    '[data-reveal],.card,.event,.phase,.milestone,.page-hero h1,.section-head h2',
+  ))
     reveal.observe(el);
 }
 

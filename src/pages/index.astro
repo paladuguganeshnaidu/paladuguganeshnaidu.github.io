@@ -1,25 +1,29 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Orbit from '../components/Orbit.astro';
+import Portrait from '../components/Portrait.astro';
+import Engraving from '../components/Engraving.astro';
 import Icon from '../components/Icon.astro';
 import Compute from '../components/Compute.astro';
 import Work from '../components/Work.astro';
 import Repositories from '../components/Repositories.astro';
+import Journey from '../components/Journey.astro';
 import { github, linkedin, email } from '../data/profile';
 ---
 
 <Layout
-  title="Paladugu Ganesh Naidu | AI Systems Engineer & TuxNest Founder"
-  description="Explore projects by Paladugu Ganesh Naidu, founder, creator and maintainer of TuxNest. Local-first AI agents, remote GPU inference, machine learning and 3D research."
+  title="Paladugu Ganesh Naidu | AI Systems Engineer & Founder of TuxNest"
+  description="Paladugu Ganesh Naidu on building TuxNest, “India’s first plug and play hybrid AI agent with remote GPU.” Explore his B.Tech journey, research and work."
 >
   <section class="intro">
-    <canvas aria-hidden="true"></canvas>
+    <Engraving />
     <div class="wrap stage">
       <div class="intro-copy">
-        <div class="eyebrow">AI Systems Engineer</div>
+        <div class="eyebrow">AI Systems &amp; Full-Stack Engineer</div>
         <h1>
-          Paladugu <br />
-          Ganesh Naidu<em>.</em>
+          <span>Paladugu</span>{' '}
+          <span>
+            Ganesh <em>Naidu</em>
+          </span>
         </h1>
         <ul class="roles">
           {['Founder', 'Creator', 'Developer', 'Maintainer'].map((role) => (
@@ -28,22 +32,21 @@ import { github, linkedin, email } from '../data/profile';
         </ul>
         <p class="tagline">
           I am proud to build{' '}
-          <strong>
-            India’s first plug and play <span>hybrid AI agent</span>
-          </strong>{' '}
-          with <strong>remote GPU</strong>.
+          <a href="/tuxnest/">
+            India’s first plug and play <span>hybrid AI agent</span> with remote GPU.
+          </a>
         </p>
         <div class="actions">
           <a class="button dark" href="#selected-work">
-            Explore work <Icon name="down" size={18} />
+            Explore my work <Icon name="down" size={17} />
           </a>
-          <a class="button" href="/resume/Paladugu-Ganesh-Naidu-Resume.pdf" download>
-            <Icon name="download" size={18} /> Resume
+          <a class="button" href="/resume/">
+            View résumé <Icon name="upRight" size={16} />
           </a>
         </div>
         <div class="socials">
           <a href={github} aria-label="GitHub">
-            <Icon name="github" size={22} />
+            <Icon name="github" size={21} />
           </a>
           <a href={linkedin} aria-label="LinkedIn">
             <Icon name="linkedin" size={20} />
@@ -52,334 +55,209 @@ import { github, linkedin, email } from '../data/profile';
             <Icon name="mail" size={22} />
           </a>
           <span>
-            <Icon name="pin" size={16} /> Karnataka, India
+            <Icon name="pin" size={16} /> Bengaluru, India
           </span>
         </div>
       </div>
-      <Orbit />
-      <div class="stage-base">
-        <a class="scroll" href="#selected-work">
-          <span></span>Scroll to explore
-        </a>
-        <button data-pause aria-label="Pause animation" aria-pressed="false">
-          <Icon name="pause" size={15} />
-          <Icon name="play" size={15} />
-        </button>
-      </div>
+      <Portrait />
     </div>
   </section>
+  <Journey summary />
   <Work />
-  <Repositories latest />
   <Compute />
-  <section class="wrap section chapters" data-reveal>
-    <div>
-      <div class="eyebrow">Beyond the code</div>
-      <h2>
-        My journey<em>.</em>
-      </h2>
-      <p>
-        From studying computer science at NCET to building AI systems at ClinchWorks, I’ve learned by working
-        on real problems.
-      </p>
-    </div>
-    <div>
-      {[
-        ['Experience in 3D', '/space/'],
-        ['AI engineering roadmap', '/roadmap/'],
-        ['Certifications', '/certifications/'],
-        ['About me', '/about/'],
-      ].map(([title, url]) => (
-        <a href={url}>
-          {title} <Icon name="upRight" />
-        </a>
-      ))}
-    </div>
-  </section>
-  <script>
-    import '../scripts/orbit.js';
-  </script>
+  <Repositories latest />
 </Layout>
 <style>
   .intro {
-    position: relative;
-    isolation: isolate;
     overflow: hidden;
+    isolation: isolate;
+    position: relative;
     background:
-      radial-gradient(ellipse 48% 68% at 77% 49%, #0c2c6780, transparent),
-      radial-gradient(ellipse 60% 38% at 80% 81%, #001848, transparent), #05070e;
+      radial-gradient(ellipse 42% 80% at 83% 56%, #f4e6c7a8, transparent),
+      linear-gradient(105deg, #fffefa, #fcf8ed);
     border-bottom: 1px solid var(--line);
   }
-  canvas {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    inset: 0;
-    mask-image: linear-gradient(#000 60%, #0008 78%, #000 86%, transparent 99%);
-    z-index: -1;
-  }
   .stage {
-    position: relative;
-    min-height: clamp(660px, 52vw, 815px);
     display: grid;
+    grid-template-columns: 55% 45%;
     align-items: center;
-    padding-block: 72px 116px;
+    padding-block: clamp(74px, 6.65vw, 108px) clamp(76px, 6.7vw, 114px);
   }
-  .intro-copy {
-    position: relative;
-    z-index: 1;
-    width: fit-content;
+  .eyebrow {
+    margin-bottom: 28px;
   }
   h1 {
-    font-size: clamp(64px, 6.7vw, 105px);
-    font-weight: 635;
-    line-height: 1.005;
-    letter-spacing: -0.058em;
-    margin-left: -0.055em;
+    font-size: clamp(64px, 7.55vw, 118px);
+    letter-spacing: -0.052em;
+    line-height: 1.025;
+    margin-left: -0.04em;
+  }
+  h1 span {
+    display: block;
+    white-space: nowrap;
   }
   h1 em {
-    color: #468bff;
+    color: #a27530;
   }
   .roles,
   .roles li,
   .socials,
-  .socials span,
-  .stage-base,
-  .scroll,
-  .scroll span {
+  .socials span {
     display: flex;
     align-items: center;
   }
   .roles {
-    padding: 0;
-    margin: 26px 0;
     list-style: none;
-    font-size: clamp(15px, 1.25vw, 20px);
-    font-weight: 465;
-    letter-spacing: -0.025em;
-    color: #dbe2f1;
+    padding: 0;
+    margin: 10px 0 23px;
+    font-size: clamp(15px, 1.28vw, 19px);
+    letter-spacing: -0.026em;
+    font-weight: 500;
+    color: #37332a;
   }
   .roles li + li:before {
     content: '';
     width: 4px;
     height: 4px;
+    background: var(--gold);
     border-radius: 50%;
-    background: var(--accent);
-    margin: 0 0.82em;
+    margin-inline: 0.85em;
   }
   .tagline {
-    font-size: clamp(19px, 1.52vw, 24px);
-    line-height: 1.55;
     max-width: 23em;
-    letter-spacing: -0.023em;
-    color: #c1cada;
+    font-size: clamp(18px, 1.46vw, 22px);
+    line-height: 1.56;
+    letter-spacing: -0.021em;
+    color: #504a40;
+  }
+  .tagline a {
+    font-weight: 540;
+    color: #815818;
+  }
+  .tagline a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
   .tagline span {
     white-space: nowrap;
   }
-  .tagline strong {
-    font-weight: 550;
-    color: #75acff;
-  }
   .socials {
-    gap: 23px;
-    margin-top: 36px;
-    color: #bbc3d3;
+    gap: 22px;
+    margin-top: 32px;
+    color: #454138;
   }
   .socials a {
     display: flex;
     align-items: center;
-    justify-content: center;
     min-height: 32px;
   }
   .socials span {
     font-size: 14px;
-    gap: 8px;
-    border-left: 1px solid #363b49;
-    padding-left: 23px;
-    color: #abb5c8;
+    gap: 7px;
+    color: #625e56;
+    border-left: 1px solid #d9cfbb;
+    padding-left: 22px;
   }
-  .stage-base {
-    position: absolute;
-    bottom: 26px;
-    left: 0;
-    right: 0;
-    justify-content: center;
-    color: #aeb8ce;
-  }
-  .scroll {
-    gap: 11px;
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
-    font-weight: 550;
-  }
-  .scroll span {
-    width: 16px;
-    height: 24px;
-    border: 1.5px solid #8290aa;
-    border-radius: 12px;
-    justify-content: center;
-  }
-  .scroll span:after {
-    content: '';
-    height: 5px;
-    width: 2px;
-    background: #d2e4ff;
-    border-radius: 2px;
-    animation: wheel 2.2s infinite;
-  }
-  [data-pause] {
-    position: absolute;
-    right: 0;
-    border-radius: 50%;
-    border: 1px solid #ffffff38;
-    width: 38px;
-    height: 38px;
-    display: grid;
-    place-items: center;
-    background: #080d1f77;
-  }
-  [data-pause]:hover {
-    border-color: var(--accent);
-    color: white;
-  }
-  [data-pause][aria-pressed='false'] :global(svg + svg),
-  [data-pause][aria-pressed='true'] :global(svg:first-child) {
-    display: none;
-  }
-  @keyframes wheel {
-    0%,
-    100% {
-      transform: translateY(-4px);
+  @media (prefers-reduced-motion: no-preference) {
+    .intro-copy > *:not(h1),
+    h1 span {
+      animation: opening 0.85s cubic-bezier(0.18, 0.68, 0.17, 1) backwards;
     }
-    55% {
-      transform: translateY(3px);
-      opacity: 0.4;
+    h1 span + span {
+      animation-delay: 90ms;
     }
-  }
-  .chapters {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10%;
-  }
-  .chapters p {
-    max-width: 460px;
-    margin-top: 20px;
-    font-size: 18px;
-  }
-  .chapters a {
-    display: flex;
-    justify-content: space-between;
-    padding: 18px 0;
-    border-bottom: 1px solid var(--line);
-    font-size: 19px;
-    letter-spacing: -0.03em;
-  }
-  .chapters a :global(svg) {
-    color: var(--accent);
+    .intro-copy .roles,
+    .intro-copy .tagline {
+      animation-delay: 0.15s;
+    }
+    .intro-copy .actions,
+    .intro-copy .socials {
+      animation-delay: 0.24s;
+    }
+    @keyframes opening {
+      from {
+        clip-path: inset(-25% -15% 100%);
+        transform: translateY(0.35em);
+        opacity: 0.22;
+      }
+      to {
+        clip-path: inset(-25% -15% -40%);
+        opacity: 1;
+      }
+    }
   }
   @media (max-width: 1000px) {
     .tagline {
       max-width: 21em;
     }
-    .stage {
-      min-height: 600px;
-    }
     .roles {
-      margin: 20px 0;
+      margin-block: 14px 20px;
     }
   }
   @media (max-width: 800px) {
-    .intro {
-      background: radial-gradient(ellipse 80% 37% at 50% 72%, #092961, transparent), #05070e;
-    }
     .stage {
-      padding: 52px 0 36px;
-      text-align: center;
-      justify-items: center;
       grid-template-columns: 100%;
+      justify-items: center;
+      text-align: center;
+      gap: 52px;
+      padding-block: 54px;
     }
     .intro-copy {
       width: 100%;
     }
-    h1 {
-      font-size: clamp(42px, 12.25vw, 76px);
-    }
-    .tagline {
-      font-size: clamp(16px, 4.2vw, 20px);
-      margin: auto;
-      max-width: 23em;
-    }
-    .roles {
-      font-size: clamp(12px, 3.36vw, 17px);
-      margin: 18px 0;
-      white-space: nowrap;
-    }
-    .roles li + li:before {
-      margin: 0 0.57em;
-      width: 3px;
-      height: 3px;
-    }
-    .actions,
-    .socials,
+    .eyebrow,
     .roles,
-    .eyebrow {
+    .socials,
+    .actions {
       justify-content: center;
     }
+    .eyebrow {
+      margin-bottom: 23px;
+      font-size: 10px;
+    }
+    .eyebrow:after {
+      content: '';
+      width: 20px;
+      height: 1px;
+      background: var(--gold);
+    }
+    .eyebrow:before {
+      width: 20px;
+    }
+    h1 {
+      font-size: clamp(49px, 14vw, 84px);
+    }
+    .roles {
+      font-size: clamp(11px, 3.36vw, 16px);
+      margin: 16px 0;
+    }
+    .roles li + li:before {
+      width: 3px;
+      height: 3px;
+      margin-inline: 0.6em;
+    }
+    .tagline {
+      font-size: clamp(16px, 4.24vw, 20px);
+      max-width: 23em;
+      margin: auto;
+    }
     .socials {
-      margin-top: 22px;
+      margin-top: 20px;
       gap: 18px;
     }
     .socials span {
-      font-size: 12px;
-      padding-left: 15px;
-    }
-    .stage-base {
-      bottom: 20px;
-    }
-    .chapters {
-      grid-template-columns: 1fr;
-      gap: 24px;
+      font-size: 13px;
+      padding-left: 17px;
     }
   }
-  @media (max-width: 370px) {
-    .roles {
-      font-size: 11px;
+  @media (max-width: 400px) {
+    .button {
+      font-size: 13px;
+      padding-inline: 13px;
     }
-    .socials {
-      gap: 14px;
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .intro-copy > * {
-      animation: open 0.65s cubic-bezier(0.2, 0.78, 0.2, 1) backwards;
-    }
-    .intro-copy .roles,
-    .intro-copy .tagline {
-      animation-delay: 80ms;
-    }
-    .intro-copy .actions,
-    .intro-copy .socials {
-      animation-delay: 150ms;
-    }
-    @keyframes open {
-      from {
-        transform: translateY(14px);
-        opacity: 0.2;
-      }
-    }
-    @supports (animation-timeline: scroll()) {
-      .intro-copy {
-        animation: departure linear both;
-        animation-timeline: scroll();
-        animation-range: 0 580px;
-      }
-      @keyframes departure {
-        to {
-          transform: translateY(-50px);
-          opacity: 0.28;
-        }
-      }
+    .eyebrow {
+      font-size: 9px;
+      gap: 9px;
     }
   }
 </style>

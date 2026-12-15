@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import { product, github } from '../data/profile';
 const person = { '@id': Astro.site.href + '#ganesh' };
 const description =
-  'TuxNest by Paladugu Ganesh Naidu brings local AI models and remote GPU inference to developer workflows. Explore the VS Code extension and Windows Desktop candidate.';
+  '“I am proud to build India’s first plug and play hybrid AI agent with remote GPU.” Explore TuxNest by Paladugu Ganesh Naidu, from VS Code to Windows Desktop.';
 const features = [
   ['Ask', 'Explore a repository and understand how files connect before changing them.'],
   ['Plan', 'Choose the scope of the change and decide how to verify the result.'],
@@ -12,7 +12,7 @@ const features = [
 ---
 
 <Layout
-  title="TuxNest | Local-first AI agent by Paladugu Ganesh Naidu"
+  title="TuxNest | India’s first plug and play hybrid AI agent with remote GPU"
   description={description}
   path="/tuxnest/"
 >
@@ -36,7 +36,7 @@ const features = [
     <h1>
       TuxNest<em>.</em>
     </h1>
-    <p class="lead">
+    <p class="lead statement">
       I am proud to build <em>India’s first plug and play hybrid AI agent</em> with <em>remote GPU</em>.
     </p>
     <p class="lead">
@@ -133,10 +133,13 @@ const features = [
     inset: 5% 0 0 62%;
     z-index: -1;
     background: url(/images/tuxnest.webp) center/contain no-repeat;
-    filter: drop-shadow(0 0 64px #1264ffaa);
+    filter: drop-shadow(0 0 64px #b38a4b40);
   }
   .lead {
     max-width: min(63%, 620px);
+  }
+  .statement {
+    font: 400 clamp(25px, 2vw, 34px)/1.35 var(--display);
   }
   .event {
     align-items: center;

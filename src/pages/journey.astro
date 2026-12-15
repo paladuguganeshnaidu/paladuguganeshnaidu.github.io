@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Journey from '../components/Journey.astro';
+import pages from '../data/pages.json';
+---
+
+<Layout
+  path="/journey/"
+  title="B.Tech journey & experience | Paladugu Ganesh Naidu"
+  description="Follow Paladugu Ganesh Naidu from his first year at NCET in 2024 through ToriiMinds, ClinchWorks, campus leadership, 3D research and founding TuxNest."
+>
+  <section class="wrap page-hero">
+    <div class="eyebrow">B.Tech · Computer Science · 2024–2028</div>
+    <h1>
+      My engineering <em>journey</em>
+    </h1>
+    <p class="lead">
+      I started at Nagarjuna College of Engineering and Technology in September 2024. Here’s how my
+      coursework, projects and campus roles led me to build TuxNest.
+    </p>
+    <div class="actions">
+      <a class="link" href="/space/">
+        Career milestones ↗
+      </a>
+      <a class="link" href="/certifications/">
+        Certifications ↗
+      </a>
+    </div>
+  </section>
+  <Journey />
+  <div class="legacy" set:html={pages.journey.html} />
+</Layout>

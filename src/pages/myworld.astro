@@ -16,13 +16,13 @@ const tools = [
 ---
 
 <Layout
-  title="My Technology World | Ganesh Naidu"
-  description="A floating 3D world of AI, developer tools, compute and security technologies, with original portfolio artwork."
+  title="Engineering toolkit | Ganesh Naidu"
+  description="The AI, developer, and security tools Ganesh Naidu uses while learning and building software."
   path="/myworld/"
 >
-  <section class="wrap home-hero">
+  <section class="wrap page-hero">
     <div>
-      <div class="eyebrow">EXPLORATION / MY TECHNOLOGY WORLD</div>
+      <div class="eyebrow">Engineering toolkit</div>
       <h1>
         Many tools.
         <br />
@@ -33,8 +33,8 @@ const tools = [
         technologies around my work and learning.
       </p>
       <div class="actions">
-        <a class="button dark" href="/space/">
-          Explore my 3D journey ↗
+        <a class="button dark" href="/journey/">
+          Explore my journey ↗
         </a>
         <a class="button dark" href="/work/">
           See what I build ↗
@@ -48,19 +48,11 @@ const tools = [
         brand.
       </p>
     </div>
-    <div class="world-art" aria-hidden="true">
-      <strong>GN</strong>
-      {tools.map(([, src], i) => (
-        <span style={'--i:' + i}>
-          <img src={src} width="60" height="60" alt="" />
-        </span>
-      ))}
-    </div>
   </section>
   <section class="wrap section">
     <div class="section-head">
       <div>
-        <div class="eyebrow">THE TOOLBOX / ORIGINAL PORTFOLIO ARTWORK</div>
+        <div class="eyebrow">Developer tools</div>
         <h2>
           AI meets engineering.
           <br />
@@ -79,47 +71,3 @@ const tools = [
     </div>
   </section>
 </Layout>
-<style>
-  .world-art {
-    position: relative;
-    display: grid;
-    place-items: center;
-    aspect-ratio: 1;
-    background: radial-gradient(ellipse, #123881, transparent 67%);
-  }
-  .world-art:before {
-    content: '';
-    position: absolute;
-    inset: 13%;
-    border: 1px solid #538aff80;
-    border-radius: 50%;
-  }
-  .world-art strong {
-    font-size: 70px;
-    letter-spacing: -0.1em;
-  }
-  .world-art span {
-    position: absolute;
-    width: 13%;
-    animation: spin 64s linear infinite;
-    animation-delay: calc(var(--i) * -6.4s);
-    transform: rotate(calc(36deg * var(--i))) translateY(-285%) rotate(calc(-36deg * var(--i)));
-  }
-  .world-art img {
-    width: 100%;
-    display: block;
-    background: white;
-    padding: 5px;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    object-fit: contain;
-  }
-  @keyframes spin {
-    from {
-      transform: rotate(0deg) translateY(-285%) rotate(0deg);
-    }
-    to {
-      transform: rotate(360deg) translateY(-285%) rotate(-360deg);
-    }
-  }
-</style>

@@ -34,7 +34,6 @@ try {
   browser = await chromium.launch({
     ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : { channel: 'chrome' }),
     headless: true,
-    args: ['--use-angle=swiftshader', '--enable-webgl'],
   });
   const errors = [];
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
@@ -52,12 +51,11 @@ try {
   const total = requests.reduce((sum, r) => sum + r.bytes, 0);
   assert(total < 250000, 'Home exceeds initial 250 kB budget');
   console.log('Home initial response bodies:', total, 'bytes');
-  await page.locator('[data-pause]').click();
-  const satellite = page.locator('.satellite').first();
-  const pausedAt = await satellite.getAttribute('cx');
-  await page.waitForTimeout(200);
-  assert.equal(await satellite.getAttribute('cx'), pausedAt);
-  await page.locator('[data-pause]').click();
+  assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), 'light');
+  assert.equal(await page.locator('.years a').count(), 3);
+  assert(await page.locator('.tagline a').isVisible());
+  assert(await page.evaluate(() => document.fonts.check('48px Newsreader')));
+  assert.equal(await page.locator('canvas').count(), 0);
   await page.locator('a[href="#remote"]').click();
   assert(await page.locator('#remote').isVisible());
   assert(await page.locator('#local').isHidden());
@@ -90,6 +88,8 @@ try {
   );
   await page.getByRole('button', { name: 'Resume motion' }).click();
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForTimeout(1100);
   await page.screenshot({ path: 'work/home-mobile.png', fullPage: true });
   assert(
     await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
@@ -126,7 +126,7 @@ try {
   const reduced = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   await reduced.goto('http://127.0.0.1:4321/');
   assert(await reduced.locator('h1').isVisible());
-  assert(await reduced.locator('[data-pause]').isHidden());
+  assert(await reduced.locator('#motion-toggle').isHidden());
   await reduced.route('https://api.github.com/**', (route) =>
     route.fulfill({
       json: [
@@ -168,6 +168,11 @@ try {
       'Mobile overflow ' + route,
     );
   }
+  await page.goto('http://127.0.0.1:4321/journey/');
+  await page.locator('.journal nav a[href="#third-year"]').click();
+  await page.waitForTimeout(1200);
+  assert.equal(await page.locator('.journal a[aria-current="location"]').getAttribute('href'), '#third-year');
+  assert(await page.locator('#third-year').evaluate((el) => el.getBoundingClientRect().top >= 120));
   await page.goto('http://127.0.0.1:4321/space/');
   await page.waitForTimeout(1500);
   await page.locator('[data-milestone="3"]').click();
@@ -192,7 +197,7 @@ try {
   await page.waitForURL('**/tuxnest/');
   assert.deepEqual(errors, []);
   console.log(
-    'Desktop/mobile, WebGL fallback, motion pause, mobile menu, filters, roadmap, legacy redirects, reduced motion and no-JS roadmap passed.',
+    'Desktop/mobile, light theme, journey navigation, motion pause, mobile menu, filters, roadmap, legacy redirects, reduced motion and no-JS roadmap passed.',
   );
 } finally {
   await browser?.close();

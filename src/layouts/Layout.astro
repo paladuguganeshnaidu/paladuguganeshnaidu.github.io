@@ -1,15 +1,17 @@
 ---
 import '../styles/pages.css';
 import '../styles/global.css';
+import romanFont from '@fontsource/newsreader/files/newsreader-latin-400-normal.woff2?url';
 import Icon from '../components/Icon.astro';
 import { name, email, github, linkedin, product } from '../data/profile';
 const { title, description, path: route = '/', noindex = false } = Astro.props;
 const canonical = new URL(route, Astro.site).href;
 const nav = [
   ['Home', '/'],
+  ['Journey', '/journey/'],
   ['Work', '/work/'],
   ['TuxNest', '/tuxnest/'],
-  ['Journey', '/space/'],
+  ['Research', '/research/'],
   ['About', '/about/'],
 ];
 const url = Astro.site.href;
@@ -22,7 +24,10 @@ const person = {
   url,
   image: portrait,
   alternateName: 'Ganesh Naidu',
-  jobTitle: 'AI Systems Engineer',
+  jobTitle: 'AI Systems & Full-Stack Engineer',
+  worksFor: { '@type': 'Organization', name: 'ClinchWorks', url: 'https://www.clinchworks.in/' },
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Nagarjuna College of Engineering and Technology' },
+  knowsLanguage: ['Telugu', 'English', 'Kannada', 'Hindi'],
   sameAs: [github, linkedin],
   description: 'Founder, creator, developer and maintainer of TuxNest.',
   knowsAbout: ['Generative AI', 'Retrieval-augmented generation', 'GPU inference', 'Software engineering'],
@@ -62,6 +67,7 @@ if (route !== '/' && !noindex)
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={romanFont} as="font" type="font/woff2" crossorigin="anonymous" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={name} />
@@ -70,7 +76,7 @@ if (route !== '/' && !noindex)
       name="robots"
       content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1'}
     />
-    <meta name="theme-color" content="#060810" />
+    <meta name="theme-color" content="#fdfcf8" />
     <meta property="og:type" content={route === '/about/' ? 'profile' : 'website'} />
     <meta property="og:site_name" content={name} />
     <meta property="og:title" content={title} />
@@ -96,7 +102,7 @@ if (route !== '/' && !noindex)
     <header class="site-header">
       <div class="wrap nav">
         <a href="/" class="brand" aria-label="Ganesh Naidu home">
-          <img src="/favicon.svg" width="55" height="34" alt="" />
+          G<span>N.</span>
         </a>
         <nav id="navigation" aria-label="Main navigation">
           {nav.map(([label, href]) => (
@@ -106,7 +112,7 @@ if (route !== '/' && !noindex)
           ))}
         </nav>
         <a class="nav-contact" href={email} data-contact-open>
-          Let’s talk <Icon name="upRight" size={16} />
+          Get in touch <Icon name="upRight" size={16} />
         </a>
         <button class="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">
           <Icon name="menu" />
@@ -133,7 +139,7 @@ if (route !== '/' && !noindex)
         <a href="/research/">Research</a>
         <a href="/certifications/">Certifications</a>
         <a href="/roadmap/">Roadmap</a>
-        <a href="/myworld/">My world</a>
+        <a href="/myworld/">Toolkit</a>
         <a href="/resume/">Resume</a>
         <a href={github}>GitHub ↗</a>
         <a href={linkedin}>LinkedIn ↗</a>

@@ -104,3 +104,24 @@ console.log(
   repos.length,
   'public repositories.',
 );
+
+const tagline = 'India’s first plug and play hybrid AI agent with remote GPU';
+for (const f of ['index.html', 'tuxnest/index.html']) {
+  const $ = load(await fs.readFile(path.join(root, f), 'utf8'));
+  assert($('main').text().replace(/\s+/g, ' ').includes(tagline), f);
+  for (const attr of ['name=description', 'property="og:description"', 'name="twitter:description"']) {
+    assert(
+      $('meta[' + attr + ']')
+        .attr('content')
+        .includes(tagline),
+      attr,
+    );
+  }
+}
+const journey = load(await fs.readFile(path.join(root, 'journey/index.html'), 'utf8'));
+assert.equal(journey('.chapter').length, 3);
+assert.equal(journey('.chapter article').length, 17);
+assert(journey('#first-year').text().includes('September 2024'));
+assert(journey('#second-year').text().includes('ClinchWorks'));
+assert(journey('#third-year').text().includes('TuxNest'));
+console.log('Verified founder tagline, social descriptions and B.Tech timeline.');

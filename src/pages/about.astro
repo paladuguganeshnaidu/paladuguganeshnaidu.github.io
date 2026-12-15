@@ -1,0 +1,187 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Portrait from '../components/Portrait.astro';
+import { github, linkedin, email } from '../data/profile';
+const profiles = [
+  ['GitHub', github],
+  ['LinkedIn', linkedin],
+  ['AWS Builder Center', 'https://builder.aws.com/community/%40paladuguganeshnaidu'],
+  ['PyPI · GNCore', 'https://pypi.org/project/gncore/'],
+  ['TryHackMe', 'https://tryhackme.com/p/ganeshnaidupaladugu'],
+  ['LeetCode', 'https://leetcode.com/u/paladuguganeshnaidu/'],
+  ['Personal blog', 'https://paladuguganesh.blogspot.com/'],
+];
+const roles = [
+  [
+    'Founder · Developer · Maintainer',
+    'TuxNest',
+    'I lead the product and engineering work on a hybrid AI coding agent. I designed the workflow for inspecting a change, giving approval and checking the result.',
+    '/tuxnest/',
+  ],
+  [
+    'April 2026 – present',
+    'ClinchWorks',
+    'As an AI Systems & Full-Stack Engineer, I work across frontend, backend, authentication, databases, model integration and deployment. Products include ClinchWorks, VoiceOMagic and Samartha Gamana Infra.',
+    'https://www.clinchworks.in/',
+  ],
+  [
+    'August 2025 – present',
+    'ToriiMinds',
+    'I joined as a trainee in Karnataka during my second year of college.',
+    '/journey/#second-year',
+  ],
+  [
+    'Campus leadership · Current',
+    'Red Hat Student Ambassador',
+    'My community work sits alongside my studies in Linux and Python, including Red Hat coursework in both.',
+    '/certifications/',
+  ],
+  [
+    'May – July 2026',
+    'Google Student Ambassador',
+    'I organized campus workshops, events and peer learning sessions around Google technologies.',
+    '/journey/#second-year',
+  ],
+];
+---
+
+<Layout
+  title="About Paladugu Ganesh Naidu | TuxNest founder"
+  description="Meet Paladugu Ganesh Naidu, AI systems and full-stack engineer at ClinchWorks, founder of TuxNest and computer science undergraduate at NCET in Karnataka."
+  path="/about/"
+>
+  <section class="wrap page-hero bio">
+    <div>
+      <div class="eyebrow">About me · Bengaluru, India</div>
+      <h1>
+        Paladugu <br />
+        Ganesh <em>Naidu</em>
+      </h1>
+      <p class="lead">
+        I build AI applications and developer tools. I’m particularly interested in what happens between a
+        model suggesting a change and someone deciding to trust it.
+      </p>
+      <p class="lead">
+        I founded TuxNest to let developers work with models on their own hardware. My background in web
+        security, including responsible disclosure, shapes how I design approvals and handle project data.
+      </p>
+      <div class="actions">
+        <a class="button dark" href="/journey/">
+          My journey →
+        </a>
+        <a class="button" href="/resume/">
+          View résumé ↗
+        </a>
+      </div>
+    </div>
+    <Portrait />
+  </section>
+  <section class="wrap section education">
+    <div data-reveal>
+      <div class="eyebrow">Education · September 2024 – 2028</div>
+      <h2>
+        B.Tech in <em>Computer Science</em>
+      </h2>
+      <p>Nagarjuna College of Engineering and Technology, Karnataka</p>
+    </div>
+    <div data-reveal>
+      <div class="eyebrow">Languages</div>
+      <dl>
+        {[
+          ['Telugu', 'Native or bilingual'],
+          ['English', 'Full professional'],
+          ['Kannada', 'Professional working'],
+          ['Hindi', 'Limited working'],
+        ].map(([language, level]) => (
+          <div>
+            <dt>{language}</dt>
+            <dd>{level}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>
+        Work and <em>leadership</em>
+      </h2>
+    </div>
+    {roles.map(([date, title, text, link]) => (
+      <article class="event">
+        <div class="meta">{date}</div>
+        <div>
+          <h3>
+            <a href={link}>{title} ↗</a>
+          </h3>
+          <p>{text}</p>
+        </div>
+      </article>
+    ))}
+  </section>
+  <section class="wrap section" id="contact">
+    <div class="eyebrow">Contact</div>
+    <h2>
+      Find me <em>online</em>
+    </h2>
+    <div class="profiles">
+      {profiles.map(([name, url]) => (
+        <a href={url}>{name} ↗</a>
+      ))}
+    </div>
+    <a class="button" href={email} data-contact-open>
+      Contact me ↗
+    </a>
+  </section>
+</Layout>
+<style>
+  .bio,
+  .education {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 7%;
+  }
+  .bio h1 {
+    font-size: clamp(48px, 6.1vw, 96px);
+  }
+  .bio .lead {
+    font-size: clamp(16px, 1.2vw, 19px);
+  }
+  .education,
+  #contact {
+    border-top: 1px solid var(--line);
+  }
+  .education p {
+    margin-top: 16px;
+  }
+  dl {
+    margin: 0;
+  }
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  dd {
+    margin: 0;
+    color: var(--muted);
+  }
+  .profiles {
+    display: flex;
+    gap: 18px 28px;
+    flex-wrap: wrap;
+    padding-block: 34px;
+  }
+  @media (max-width: 800px) {
+    .bio,
+    .education {
+      grid-template-columns: 100%;
+      gap: 48px;
+    }
+    .education {
+      margin-top: 34px;
+    }
+  }
+</style>

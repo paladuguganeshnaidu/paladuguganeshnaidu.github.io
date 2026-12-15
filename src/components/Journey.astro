@@ -1,0 +1,277 @@
+---
+import { years } from '../data/journey';
+import Icon from './Icon.astro';
+const { summary = false } = Astro.props;
+---
+
+{summary ? (
+  <section class="wrap section overview" id="journey">
+    <div class="section-head">
+      <h2>
+        My <em>journey</em>
+      </h2>
+      <a class="link" href="/journey/">
+        Full timeline <Icon name="upRight" size={16} />
+      </a>
+    </div>
+    <div class="years">
+      {years.map(({ id, label, period, title, lead }) => (
+        <a href={'/journey/#' + id} data-reveal>
+          <span class="meta">
+            {label} · {period}
+          </span>
+          <h3>{title}</h3>
+          <p>{lead}</p>
+          <Icon name="upRight" size={18} />
+        </a>
+      ))}
+    </div>
+  </section>
+) : (
+  <section class="wrap journal">
+    <nav aria-label="B.Tech years">
+      {years.map(({ id, label, period }) => (
+        <a href={'#' + id}>
+          {label}
+          <small>{period}</small>
+        </a>
+      ))}
+    </nav>
+    <div class="chapters">
+      {years.map(({ id, label, period, title, entries }) => (
+        <section class="chapter" id={id}>
+          <div class="eyebrow">
+            {label} · {period}
+          </div>
+          <h2>{title}</h2>
+          {entries.map(([date, heading, copy, ...links]) => (
+            <article data-reveal>
+              <div class="date">{date}</div>
+              <h3>{heading}</h3>
+              <p>{copy}</p>
+              <div class="sources">
+                {links.map(([text, url]) => (
+                  <a class="link" href={url}>
+                    {text}
+                    <Icon name="upRight" size={14} />
+                  </a>
+                ))}
+              </div>
+            </article>
+          ))}
+        </section>
+      ))}
+    </div>
+  </section>
+)}
+<script>
+  const chapters = document.querySelectorAll('.chapter');
+  if (chapters.length) {
+    const links = document.querySelectorAll('.journal nav a');
+    const update = () => {
+      let selected = 0;
+      chapters.forEach((el, i) => {
+        if (el.getBoundingClientRect().top < innerHeight * 0.48) selected = i;
+      });
+      links.forEach((a, i) => a.setAttribute('aria-current', i === selected ? 'location' : 'false'));
+    };
+    update();
+    let queued = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => {
+          update();
+          queued = false;
+        });
+      },
+      { passive: true },
+    );
+    window.addEventListener('resize', update);
+  }
+</script>
+<style>
+  .overview {
+    padding-block: 70px 92px;
+  }
+  .years {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .years a {
+    position: relative;
+    padding: 34px 30px 64px;
+    background: #f6efde;
+    border: 1px solid #90773f1c;
+    border-radius: 14px;
+  }
+  .years a:nth-child(2) {
+    background: #eaf1eb;
+    animation-delay: 0.08s;
+  }
+  .years a:nth-child(3) {
+    background: var(--blush);
+    animation-delay: 0.16s;
+  }
+  .years :global(svg) {
+    position: absolute;
+    bottom: 26px;
+    right: 28px;
+    color: var(--accent);
+    transition: transform 0.35s;
+  }
+  .years a:hover :global(svg) {
+    transform: translate(4px, -4px);
+  }
+  .years h3 {
+    margin: 26px 0 14px;
+    font-size: clamp(28px, 2.35vw, 38px);
+  }
+  .years p {
+    font-size: 15px;
+  }
+  .meta {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+  .journal {
+    display: grid;
+    grid-template-columns: 24% 1fr;
+    gap: 9%;
+    padding-block: 45px;
+  }
+  .journal nav {
+    position: sticky;
+    top: 130px;
+    align-self: start;
+  }
+  .journal nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    padding: 18px 0;
+    font-size: 16px;
+  }
+  .journal nav a:is(:hover, [aria-current='location']) {
+    color: var(--accent);
+    font-weight: 600;
+    border-color: var(--gold);
+  }
+  .journal small {
+    font-size: 12px;
+  }
+  .chapter {
+    padding-bottom: 72px;
+  }
+  .chapter h2 {
+    margin-bottom: 38px;
+  }
+  article {
+    padding: 0 0 45px 36px;
+    position: relative;
+    border-left: 1px solid var(--line);
+  }
+  article:before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 6px;
+    width: 9px;
+    height: 9px;
+    transform: rotate(45deg);
+    background: var(--gold);
+  }
+  article:last-child {
+    border-color: transparent;
+    padding-bottom: 0;
+  }
+  article h3 {
+    margin: 10px 0 12px;
+  }
+  article p {
+    line-height: 1.8;
+    max-width: 65ch;
+  }
+  .date {
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 520;
+  }
+  .sources {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  .link:hover {
+    color: var(--text);
+  }
+  @media (max-width: 950px) {
+    .journal {
+      grid-template-columns: 100%;
+      gap: 34px;
+      padding-block: 15px;
+    }
+    .journal nav {
+      top: 84px;
+      display: flex;
+      justify-content: space-between;
+      background: var(--bg);
+      z-index: 3;
+    }
+    .journal nav a {
+      display: grid;
+      font-size: 14px;
+      gap: 0;
+      padding: 12px 0;
+    }
+    .journal small {
+      font-size: 11px;
+    }
+    .chapter {
+      scroll-margin-top: 88px;
+    }
+    .years {
+      grid-template-columns: 1fr;
+    }
+    .years a {
+      padding: 24px 40px 30px 24px;
+    }
+    .years h3 {
+      margin: 15px 0;
+    }
+    .years :global(svg) {
+      top: 26px;
+      right: 20px;
+    }
+    article {
+      padding-left: 22px;
+    }
+    .overview {
+      padding-block: 50px;
+    }
+  }
+  @media (max-width: 400px) {
+    .section-head {
+      gap: 8px;
+    }
+    .section-head a {
+      font-size: 13px;
+      gap: 4px;
+    }
+    .section-head h2 {
+      font-size: 31px;
+    }
+  }
+  @media (max-width: 800px) {
+    .journal nav {
+      top: 66px;
+    }
+  }
+</style>

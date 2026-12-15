@@ -10,11 +10,11 @@ const projects = [
     text: 'My local-first coding agent for VS Code and Windows Desktop. Run models locally or connect VS Code to your own remote GPU.',
   },
   {
-    name: 'Hybrid RAG API',
-    category: 'Generative AI',
-    url: github + '/GENAI-API',
-    art: 'rag',
-    text: 'A modular API that brings document retrieval and conversation memory to local Ollama models.',
+    name: 'GNCore',
+    category: 'Python package',
+    url: 'https://pypi.org/project/gncore/',
+    art: 'core',
+    text: 'A Python package for reusing AI workflows across software, machine learning and systems engineering projects.',
   },
   {
     name: '3D ULPIN',
@@ -36,7 +36,7 @@ const projects = [
 <section class="wrap section" id="selected-work">
   <div class="section-head">
     <h2>
-      Selected work<em>.</em>
+      Selected <em>work</em>
     </h2>
     <a class="link" href="/work/">
       All projects <Icon name="upRight" size={17} />
@@ -52,7 +52,7 @@ const projects = [
               <b>TuxNest</b>
             </div>
           )}
-          {art === 'rag' && (
+          {art === 'core' && (
             <div class="stack">
               {[0, 1, 2].map((i) => (
                 <i style={'--z:' + i}>
@@ -63,10 +63,10 @@ const projects = [
           )}
           {art === 'land' && (
             <svg viewBox="0 0 600 280">
-              {Array.from({ length: 44 }, (_, i) => {
-                const points = Array.from({ length: 49 }, (_, j) => {
-                  const x = j / 4.8 - 5,
-                    z = (i - 22) / 5;
+              {Array.from({ length: 32 }, (_, i) => {
+                const points = Array.from({ length: 34 }, (_, j) => {
+                  const x = j / 3.3 - 5,
+                    z = (i - 16) / 3.65;
                   const y =
                     48 * Math.sin(x * 0.9 + z * 0.68) * Math.cos(z * 0.5) -
                     90 * Math.exp(-((x - 1) ** 2 + (z + 1) ** 2) * 0.44);
@@ -80,7 +80,7 @@ const projects = [
                     stroke="currentColor"
                     stroke-width="1.4"
                     fill="none"
-                    opacity={0.45 + i * 0.012}
+                    opacity={0.45 + i * 0.017}
                   />
                 );
               })}
@@ -107,6 +107,9 @@ const projects = [
   </div>
 </section>
 <style>
+  #selected-work {
+    padding-top: 18px;
+  }
   .gallery {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -114,14 +117,14 @@ const projects = [
   }
   .feature {
     border: 1px solid var(--line);
-    border-radius: 24px;
+    border-radius: 14px;
     overflow: hidden;
     background: var(--panel);
     transition: border-color 0.3s;
   }
   .feature:hover {
-    border-color: #538cf3;
-    color: white;
+    border-color: var(--gold);
+    color: var(--accent);
   }
   .feature:nth-child(even) {
     animation-delay: 100ms;
@@ -169,8 +172,8 @@ const projects = [
     max-width: 50ch;
   }
   .tux {
-    --base: #071d4c;
-    --light: #206cff;
+    --base: #f5ecd7;
+    --light: #e8cf9e;
   }
   .logo {
     display: flex;
@@ -181,12 +184,12 @@ const projects = [
   }
   .logo img {
     width: 3em;
-    filter: drop-shadow(0 0 15px #9fcbff75);
+    filter: drop-shadow(0 0 15px #b0915a59);
     margin-left: -0.5em;
   }
-  .rag {
-    --base: #1a1038;
-    --light: #682dd9;
+  .core {
+    --base: #f1eef3;
+    --light: #ddd1e4;
     perspective: 900px;
   }
   .stack {
@@ -199,11 +202,11 @@ const projects = [
     position: absolute;
     inset: 0;
     border-radius: 20%;
-    background: linear-gradient(120deg, #f2c4ff9e, #9639de80 72%, #d6a2ff);
-    border: 2px solid #ecd2ff;
+    background: linear-gradient(120deg, #f2e9f7e5, #b59fc1cc 72%, #b79acb);
+    border: 2px solid #fdf6ff;
     box-shadow:
-      -4px 5px 0 #b87aff,
-      0 0 36px #ab62ff66;
+      -4px 5px 0 #9b88ac,
+      0 0 36px #775c8230;
     display: grid;
     place-items: center;
     transform: translateZ(calc((var(--z) - 1) * 44px));
@@ -219,19 +222,19 @@ const projects = [
     transform: translateZ(calc((var(--z) - 1) * 56px));
   }
   .land {
-    --base: #052428;
-    --light: #09676b;
-    color: #5efbf0;
+    --base: #eef1e9;
+    --light: #d6e1d6;
+    color: #547b69;
   }
   .land svg {
     position: absolute;
     width: 100%;
     height: 100%;
-    filter: drop-shadow(0 3px 7px #20fad4aa);
+    filter: drop-shadow(0 3px 7px #3b816148);
   }
   .cloud {
-    --base: #1e1222;
-    --light: #923853;
+    --base: #f9eddf;
+    --light: #f6d9ca;
   }
   .bars {
     width: 52%;
@@ -244,7 +247,7 @@ const projects = [
     height: var(--height);
     width: 6%;
     border-radius: 5px;
-    background: linear-gradient(#ffe19e, #f7716b 40%, #ff644212);
+    background: linear-gradient(#bd765d, #e49d76 40%, #f6c7a865);
     box-shadow: inset 2px 0 #fff6;
   }
   @supports (animation-timeline: view()) {
@@ -263,6 +266,9 @@ const projects = [
     }
   }
   @media (max-width: 800px) {
+    #selected-work {
+      padding-top: 18px;
+    }
     .gallery {
       grid-template-columns: 1fr;
       gap: 20px;

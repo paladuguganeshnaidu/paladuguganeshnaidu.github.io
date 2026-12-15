@@ -4,7 +4,7 @@ import Repositories from '../components/Repositories.astro';
 import pages from '../data/pages.json';
 export function getStaticPaths() {
   return Object.entries(pages)
-    .filter(([page]) => page !== 'myworld')
+    .filter(([page]) => !['myworld', 'journey'].includes(page))
     .map(([page, data]) => ({ params: { page }, props: { data } }));
 }
 const { data } = Astro.props;
