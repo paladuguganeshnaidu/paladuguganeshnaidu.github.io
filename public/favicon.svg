@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<rect width="64" height="64" rx="12" fill="#faf9f2"/>
-<text font-family="Georgia,serif" font-size="42" letter-spacing="-6" y="46" x="4" fill="#21201c">G<tspan fill="#956620">N</tspan></text>
+  <rect width="64" height="64" rx="14" fill="#111111"/>
+  <text x="50%" y="44" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="30" letter-spacing="-1.5" fill="#faf7f3">GN</text>
 </svg>

@@ -1,9 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Compute from '../components/Compute.astro';
+import ArrowCta from '../components/ArrowCta.astro';
 import { product, github } from '../data/profile';
+
 const person = { '@id': Astro.site.href + '#ganesh' };
 const description =
   '“I am proud to build India’s first plug and play hybrid AI agent with remote GPU.” Explore TuxNest by Paladugu Ganesh Naidu, from VS Code to Windows Desktop.';
+
 const features = [
   ['Ask', 'Explore a repository and understand how files connect before changing them.'],
   ['Plan', 'Choose the scope of the change and decide how to verify the result.'],
@@ -31,133 +35,222 @@ const features = [
       maintainer: person,
     })}
   />
-  <section class="wrap page-hero">
-    <div class="eyebrow">Founder &amp; maintainer</div>
-    <h1>
-      TuxNest<em>.</em>
-    </h1>
-    <p class="lead statement">
-      I am proud to build <em>India’s first plug and play hybrid AI agent</em> with <em>remote GPU</em>.
-    </p>
-    <p class="lead">
-      Use a local model on your laptop or connect VS Code to a GPU you control. Review the code and choose
-      which changes to apply.
-    </p>
-    <div class="actions">
-      <a class="button dark" href={product}>
-        Visit TuxNest ↗
-      </a>
-      <a class="button" href={github + '/tuxnest'}>
-        View source repository ↗
-      </a>
+
+  <section class="subpage-hero">
+    <div class="container tux-hero-grid">
+      <div>
+        <div class="subpage-kicker">Founder &amp; maintainer</div>
+        <h1 class="t-sub-h1">TuxNest.</h1>
+        <p class="t-lead tux-statement">
+          I am proud to build <em>India’s first plug and play hybrid AI agent</em> with{' '}
+          <em>remote GPU</em>.
+        </p>
+        <p class="subpage-lead">
+          Use a local model on your laptop or connect VS Code to a GPU you control. Review the
+          code and choose which changes to apply.
+        </p>
+        <div class="subpage-actions">
+          <a class="pill-btn solid" href={product}>Visit TuxNest ↗</a>
+          <a class="pill-btn" href={github + '/tuxnest'}>View source repository ↗</a>
+        </div>
+      </div>
+
+      <div class="tux-mark-card dark-card">
+        <img src="/images/tuxnest.webp" alt="TuxNest emblem" width="220" height="220" />
+        <span class="t-small tux-mark-caption">VS Code Extension &amp; Desktop Workspace</span>
+      </div>
     </div>
   </section>
-  <section class="wrap section">
-    <div class="grid">
-      <article class="card">
-        <div class="meta">Available</div>
-        <h2>VS Code extension</h2>
-        <p>
-          Connect to Ollama locally or on a remote GPU host through SSH. Use your editor to ask questions,
-          review proposals and inspect the results.
-        </p>
-        <a class="link" href={product + 'vscode/'}>
-          Explore the extension ↗
-        </a>
-      </article>
-      <article class="card">
-        <div class="meta">Development candidate</div>
-        <h2>Windows Desktop</h2>
-        <p>
-          A standalone workspace for chat, local models, project files and reviewed changes. Check the release
-          notes for the current build.
-        </p>
-        <a class="link" href={github + '/tuxnestdesktop-releases/releases'}>
-          Desktop releases ↗
-        </a>
-      </article>
-      <article class="card">
-        <div class="meta">Planned</div>
-        <h2>Guided SSH setup</h2>
-        <p>
-          I’m working on a guided way to connect remote hardware. The extension already supports manually
-          configured remote inference.
-        </p>
-        <a class="link" href={product + 'remote-gpu/'}>
-          Remote GPU roadmap ↗
-        </a>
-      </article>
+
+  <section class="hairline-section">
+    <div class="container">
+      <div class="tux-cards-grid">
+        <article class="editorial-card" data-reveal>
+          <div class="subpage-kicker">Available</div>
+          <h2 class="t-card-h3">VS Code extension</h2>
+          <p class="t-small tux-card-copy">
+            Connect to Ollama locally or on a remote GPU host through SSH. Use your editor to ask
+            questions, review proposals and inspect the results.
+          </p>
+          <ArrowCta href={product + 'vscode/'} label="Explore the extension" />
+        </article>
+
+        <article class="editorial-card" data-reveal>
+          <div class="subpage-kicker">Development candidate</div>
+          <h2 class="t-card-h3">Windows Desktop</h2>
+          <p class="t-small tux-card-copy">
+            A standalone workspace for chat, local models, project files and reviewed changes. Check
+            the release notes for the current build.
+          </p>
+          <ArrowCta href={github + '/tuxnestdesktop-releases/releases'} label="Desktop releases" />
+        </article>
+
+        <article class="editorial-card" data-reveal>
+          <div class="subpage-kicker">Planned</div>
+          <h2 class="t-card-h3">Guided SSH setup</h2>
+          <p class="t-small tux-card-copy">
+            I’m working on a guided way to connect remote hardware. The extension already supports
+            manually configured remote inference.
+          </p>
+          <ArrowCta href={product + 'remote-gpu/'} label="Remote GPU roadmap" />
+        </article>
+      </div>
     </div>
   </section>
-  <section class="wrap section">
-    <div class="eyebrow">Inside the extension</div>
-    <h2>
-      From question to code<em>.</em>
-    </h2>
-    {features.map(([title, text], i) => (
-      <article class="event">
-        <h3>
-          <em>0{i + 1}</em> {title}
-        </h3>
-        <p>{text}</p>
-      </article>
-    ))}
-    <p class="lead">
-      Remote inference sends prompts and included context to the host you configure. Approved terminal
-      commands run with your account permissions.
-    </p>
-  </section>
-  <section class="wrap section">
-    <div class="callout">
-      <div class="eyebrow">Creator · Owner · Lead Developer</div>
-      <h2>
-        Built by <em>Paladugu Ganesh Naidu.</em>
-      </h2>
-      <p>
-        I lead product design, model integration, change review and verification across the TuxNest ecosystem.
+
+  <Compute />
+
+  <section class="hairline-section">
+    <div class="container">
+      <div class="subpage-kicker">Inside the extension</div>
+      <h2 class="t-section-h2">From question to code.</h2>
+
+      <div class="tux-steps">
+        {features.map(([title, text], i) => (
+          <article class="tux-step" data-reveal>
+            <h3 class="t-card-h3">
+              <span class="step-num">0{i + 1}</span> {title}
+            </h3>
+            <p class="t-body tux-step-copy">{text}</p>
+          </article>
+        ))}
+      </div>
+
+      <p class="t-body tux-note">
+        Remote inference sends prompts and included context to the host you configure. Approved
+        terminal commands run with your account permissions.
       </p>
-      <a class="link" href={product + 'creator/'}>
-        Founder profile ↗
-      </a>
+    </div>
+  </section>
+
+  <section class="hairline-section">
+    <div class="container">
+      <div class="dark-card founder-callout" data-reveal>
+        <span class="t-small founder-kicker">Creator · Owner · Lead Developer</span>
+        <h2 class="t-display-h2">Built by Paladugu Ganesh Naidu.</h2>
+        <p class="t-body founder-copy">
+          I lead product design, model integration, change review and verification across the TuxNest
+          ecosystem.
+        </p>
+        <ArrowCta href={product + 'creator/'} label="Founder profile" light />
+      </div>
     </div>
   </section>
 </Layout>
+
 <style>
-  .page-hero {
-    position: relative;
-    isolation: isolate;
-  }
-  .page-hero:before {
-    content: '';
-    position: absolute;
-    inset: 5% 0 0 62%;
-    z-index: -1;
-    background: url(/images/tuxnest.webp) center/contain no-repeat;
-    filter: drop-shadow(0 0 64px #b38a4b40);
-  }
-  .lead {
-    max-width: min(63%, 620px);
-  }
-  .statement {
-    font: 700 clamp(30px, 2.7vw, 42px)/1.35 var(--display);
-  }
-  .event {
+  .tux-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    gap: 48px;
     align-items: center;
   }
-  h2 {
-    margin-bottom: 40px;
+
+  .tux-statement {
+    margin-top: 24px;
+    font-size: clamp(24px, 2.5vw, 34px);
+    line-height: 1.25;
   }
-  .card h2 {
-    margin: 0;
+
+  .tux-statement em {
+    font-style: normal;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 2px;
   }
+
+  .tux-mark-card {
+    display: grid;
+    place-items: center;
+    gap: 16px;
+    padding: 40px 28px;
+    text-align: center;
+  }
+
+  .tux-mark-card img {
+    width: 190px;
+    height: 190px;
+    border-radius: 24px;
+    background: var(--paper);
+    padding: 14px;
+    object-fit: contain;
+  }
+
+  .tux-mark-caption {
+    color: var(--paper-50);
+  }
+
+  .tux-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .tux-card-copy {
+    color: var(--ink-72);
+    flex: 1;
+  }
+
+  .tux-steps {
+    margin-top: 40px;
+  }
+
+  .tux-step {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .tux-step:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .step-num {
+    color: var(--ink-50);
+    margin-right: 10px;
+  }
+
+  .tux-step-copy {
+    color: var(--ink-72);
+  }
+
+  .tux-note {
+    margin-top: 28px;
+    color: var(--ink-50);
+    max-width: 66ch;
+  }
+
+  .founder-callout {
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: flex-start;
+  }
+
+  .founder-kicker {
+    color: var(--paper-50);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 13px;
+  }
+
+  .founder-copy {
+    color: var(--paper-90);
+    max-width: 58ch;
+  }
+
   @media (max-width: 900px) {
-    .page-hero:before {
-      inset: 0 0 auto auto;
-      width: 28%;
-      height: 154px;
+    .tux-hero-grid,
+    .tux-cards-grid,
+    .tux-step {
+      grid-template-columns: 1fr;
     }
-    .lead {
-      max-width: none;
+    .founder-callout {
+      padding: 28px;
     }
   }
 </style>

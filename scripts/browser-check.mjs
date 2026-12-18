@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+
 const root = path.resolve('dist');
 const types = {
   '.webp': 'image/webp',
@@ -15,6 +16,7 @@ const types = {
   '.svg': 'image/svg+xml',
   '.pdf': 'application/pdf',
 };
+
 const server = http
   .createServer(async (req, res) => {
     let p = decodeURIComponent(req.url.split('?')[0]);
@@ -29,6 +31,7 @@ const server = http
     }
   })
   .listen(4321, '127.0.0.1');
+
 let browser;
 try {
   browser = await chromium.launch({
@@ -40,7 +43,8 @@ try {
   page.on('pageerror', (e) => errors.push(e.message));
   await page.route('https://api.github.com/**', (route) => route.abort());
   await page.goto('http://127.0.0.1:4321/', { waitUntil: 'networkidle' });
-  await page.waitForTimeout(1600);
+  await page.waitForTimeout(1400);
+
   const requests = await page.evaluate(() =>
     [...performance.getEntriesByType('navigation'), ...performance.getEntriesByType('resource')].map((r) => ({
       name: r.name,
@@ -49,58 +53,71 @@ try {
   );
   assert(!requests.some((r) => r.name.includes('three.module')));
   const total = requests.reduce((sum, r) => sum + r.bytes, 0);
-  assert(total < 250000, 'Home exceeds initial 250 kB budget');
+  assert(total < 250000, 'Home exceeds initial 250 kB budget: ' + total);
   console.log('Home initial response bodies:', total, 'bytes');
+
   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), 'light');
-  assert.equal(await page.locator('.years a').count(), 3);
-  assert(await page.locator('.tagline a').isVisible());
-  assert(await page.evaluate(() => document.fonts.check('48px Newsreader')));
+  assert.equal(await page.locator('.service-row').count(), 4);
+  assert.equal(await page.locator('.featured-card').count(), 4);
+  assert.equal(await page.locator('.flip-card').count(), 4);
+  assert.equal(await page.locator('.thought-card').count(), 2);
+  assert(await page.locator('.bio-lead').isVisible());
+  assert(await page.evaluate(() => document.fonts.check('48px "Archivo Variable"')));
   assert.equal(await page.locator('canvas').count(), 0);
-  await page.locator('a[href="#remote"]').click();
-  assert(await page.locator('#remote').isVisible());
-  assert(await page.locator('#local').isHidden());
-  await page.locator('a[href="#local"]').click();
-  assert(await page.locator('#local').isVisible());
+
   await fs.mkdir('work', { recursive: true });
-  for (const el of await page.locator('[data-reveal],#infrastructure').all()) {
+  for (const el of await page.locator('[data-reveal], #contact').all()) {
     await el.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(200);
   }
   await page.evaluate(() => scrollTo(0, 0));
   await page.waitForTimeout(900);
   await page.screenshot({ path: 'work/home-desktop.png', fullPage: true });
-  assert.equal(await page.locator('.hero-profile-panel').count(), 1);
+
   assert(
     await page
-      .locator('.hero-profile-frame img')
+      .locator('.portrait-hero img')
       .evaluate((img) => img.naturalWidth > 0 && img.naturalHeight > 0),
-    'Original portrait did not load',
+    'Hero portrait did not load',
   );
-  assert.equal(
-    await page.locator('.hero-profile-frame .profile-label').count(),
-    0,
-    'Portrait should not be overlaid with text',
-  );
-  await page.getByRole('button', { name: 'Pause motion' }).click();
-  assert.equal(
-    await page.getByRole('button', { name: 'Resume motion' }).getAttribute('aria-pressed'),
-    'true',
-  );
-  await page.getByRole('button', { name: 'Resume motion' }).click();
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-  await page.waitForTimeout(1100);
-  await page.screenshot({ path: 'work/home-mobile.png', fullPage: true });
   assert(
-    await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
-    'Mobile horizontal overflow',
+    await page
+      .locator('.portrait-bio img')
+      .evaluate((img) => img.naturalWidth > 0 && img.naturalHeight > 0),
+    'Bio portrait did not load',
   );
+
+  // Floating navbar open/close
   await page.getByRole('button', { name: 'Open navigation' }).click();
   assert.equal(
     await page.getByRole('button', { name: 'Close navigation' }).getAttribute('aria-expanded'),
     'true',
   );
   await page.keyboard.press('Escape');
+  assert.equal(
+    await page.getByRole('button', { name: 'Open navigation' }).getAttribute('aria-expanded'),
+    'false',
+  );
+
+  // Motion toggle
+  await page.getByRole('button', { name: 'Pause motion' }).click();
+  assert.equal(
+    await page.getByRole('button', { name: 'Resume motion' }).getAttribute('aria-pressed'),
+    'true',
+  );
+  await page.getByRole('button', { name: 'Resume motion' }).click();
+
+  // Mobile viewport check
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForTimeout(1000);
+  await page.screenshot({ path: 'work/home-mobile.png', fullPage: true });
+  assert(
+    await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+    'Mobile horizontal overflow on home',
+  );
+
+  // Work filters & GitHub repos search
   await page.goto('http://127.0.0.1:4321/work/');
   await page.getByRole('button', { name: 'Active', exact: true }).click();
   assert(await page.locator('[data-type="built"]').first().isHidden());
@@ -116,17 +133,41 @@ try {
   assert(await page.getByRole('status').isVisible());
   await search.clear();
   assert.equal(await page.locator('.repo-list a:visible').count(), count);
+
+  // Case study route
+  await page.goto('http://127.0.0.1:4321/work/tuxnest/');
+  assert(await page.getByRole('heading', { name: 'TuxNest', exact: true }).isVisible());
+
+  // Desktop subpage visual snapshots
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  for (const [slug, out] of [
+    ['work', 'work/work-desktop.png'],
+    ['work/tuxnest', 'work/case-study-desktop.png'],
+    ['about', 'work/about-desktop.png'],
+    ['tuxnest', 'work/tuxnest-desktop.png'],
+  ]) {
+    await page.goto(`http://127.0.0.1:4321/${slug}/`);
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: out });
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  // Roadmap 28 phases
   await page.goto('http://127.0.0.1:4321/roadmap/');
   assert.equal(await page.locator('details.phase').count(), 28);
   await page.locator('details.phase').first().locator('summary').click();
   assert.equal(await page.locator('details.phase').first().getAttribute('open'), '');
-  await page.screenshot({ path: 'work/roadmap-mobile.png', fullPage: true });
+
+  // Legacy redirect
   await page.goto('http://127.0.0.1:4321/about.html#contact');
   await page.waitForURL('**/about/#contact');
+
+  // Reduced motion + live GitHub API mock
   const reduced = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   await reduced.goto('http://127.0.0.1:4321/');
   assert(await reduced.locator('h1').isVisible());
   assert(await reduced.locator('#motion-toggle').isHidden());
+  await reduced.goto('http://127.0.0.1:4321/work/');
   await reduced.route('https://api.github.com/**', (route) =>
     route.fulfill({
       json: [
@@ -143,14 +184,19 @@ try {
   await reduced.locator('#repositories').scrollIntoViewIfNeeded();
   await reduced.getByText('new-project').waitFor();
   assert.equal(await reduced.locator('.repo-list a').count(), 1);
+
+  // No-JS roadmap
   const nojs = await browser.newPage({ javaScriptEnabled: false });
   await nojs.goto('http://127.0.0.1:4321/roadmap/');
   assert.equal(await nojs.locator('details.phase').count(), 28);
   await nojs.locator('details.phase').first().locator('summary').click();
   assert(await nojs.locator('details.phase').first().locator('.phase-body').isVisible());
+
+  // All routes zero horizontal overflow on mobile
   for (const route of [
     'about',
     'work',
+    'work/tuxnest',
     'lab',
     'journey',
     'research',
@@ -160,6 +206,7 @@ try {
     'lomvren',
     'resume',
     'myworld',
+    'space',
   ]) {
     await page.goto('http://127.0.0.1:4321/' + route + '/');
     assert(await page.locator('h1').isVisible(), 'Missing heading ' + route);
@@ -168,36 +215,38 @@ try {
       'Mobile overflow ' + route,
     );
   }
+
+  // Journey nav click
   await page.goto('http://127.0.0.1:4321/journey/');
   await page.locator('.journal nav a[href="#third-year"]').click();
   await page.waitForTimeout(1200);
   assert.equal(await page.locator('.journal a[aria-current="location"]').getAttribute('href'), '#third-year');
   assert(await page.locator('#third-year').evaluate((el) => el.getBoundingClientRect().top >= 120));
+
+  // Space milestone click
   await page.goto('http://127.0.0.1:4321/space/');
-  await page.waitForTimeout(1500);
+  await page.waitForTimeout(1000);
   await page.locator('[data-milestone="3"]').click();
   assert.equal(await page.locator('#space-title').textContent(), 'ClinchWorks');
   assert.equal(await page.locator('.space-roadmap a').count(), 28);
-  await page.locator('.nav-contact').click();
-  assert(await page.locator('#contact-dialog').isVisible());
-  assert.equal(await page.locator('#contact-dialog .contact-option').count(), 2);
-  assert(
-    (await page.locator('#contact-dialog .contact-option').first().getAttribute('href')).startsWith(
-      'mailto:',
-    ),
-  );
-  await page.keyboard.press('Escape');
-  assert(await page.locator('#contact-dialog').isHidden());
-  await page.screenshot({ path: 'work/space-mobile.png', fullPage: true });
+
+  // TuxNest page + compute switcher
   await page.goto('http://127.0.0.1:4321/tuxnest/');
   assert(await page.getByRole('heading', { name: /TuxNest/ }).isVisible());
   assert(await page.getByText('Creator · Owner · Lead Developer', { exact: true }).isVisible());
   assert.equal(await page.getByRole('link', { name: 'View source repository ↗' }).count(), 1);
+  await page.locator('a[href="#remote"]').click();
+  assert(await page.locator('#remote').isVisible());
+  assert(await page.locator('#local').isHidden());
+  await page.locator('a[href="#local"]').click();
+  assert(await page.locator('#local').isVisible());
+
   await page.goto('http://127.0.0.1:4321/lomvren/');
   await page.waitForURL('**/tuxnest/');
+
   assert.deepEqual(errors, []);
   console.log(
-    'Desktop/mobile, light theme, journey navigation, motion pause, mobile menu, filters, roadmap, legacy redirects, reduced motion and no-JS roadmap passed.',
+    'Desktop/mobile, Archivo font, Majd layout, journey navigation, motion pause, pill menu, filters, case studies, roadmap, TuxNest compute toggle, reduced motion and no-JS roadmap passed.',
   );
 } finally {
   await browser?.close();

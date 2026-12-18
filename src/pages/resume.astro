@@ -7,30 +7,54 @@ import Layout from '../layouts/Layout.astro';
   description="View and download Paladugu Ganesh Naidu’s professional résumé."
   path="/resume/"
 >
-  <section class="wrap page-hero">
-    <div class="eyebrow">PROFILE / RESUME</div>
-    <h1>
-      My <em>résumé</em>
-    </h1>
-    <p class="lead">My education, professional experience and selected projects in a two-page PDF.</p>
-    <div class="actions">
-      <a class="button dark" href="/resume/Paladugu-Ganesh-Naidu-Resume.pdf" download>
-        Download resume ↓
-      </a>
-      <a class="button" href="/resume/Paladugu-Ganesh-Naidu-Resume.pdf" target="_blank" rel="noopener">
-        Open PDF ↗
-      </a>
+  <section class="subpage-hero">
+    <div class="container">
+      <div class="subpage-kicker">Profile / Resume</div>
+      <h1 class="t-sub-h1">My résumé</h1>
+      <p class="subpage-lead">
+        My education, professional experience and selected projects in a two-page PDF.
+      </p>
+      <div class="subpage-actions">
+        <a class="pill-btn solid" href="/resume/Paladugu-Ganesh-Naidu-Resume.pdf" download>
+          Download resume ↓
+        </a>
+        <a
+          class="pill-btn"
+          href="/resume/Paladugu-Ganesh-Naidu-Resume.pdf"
+          target="_blank"
+          rel="noopener"
+        >
+          Open PDF ↗
+        </a>
+      </div>
     </div>
   </section>
-  <section class="wrap resume-preview">
+
+  <section class="container resume-preview">
     <object
       data="/resume/Paladugu-Ganesh-Naidu-Resume.pdf"
       type="application/pdf"
       aria-label="Ganesh Naidu resume"
     >
       <p>
-        Your browser can open the <a href="/resume/Paladugu-Ganesh-Naidu-Resume.pdf">resume PDF here</a>.
+        Your browser can open the{' '}
+        <a href="/resume/Paladugu-Ganesh-Naidu-Resume.pdf">resume PDF here</a>.
       </p>
     </object>
   </section>
 </Layout>
+
+<style>
+  .resume-preview {
+    padding-bottom: 80px;
+  }
+
+  .resume-preview object {
+    display: block;
+    width: 100%;
+    height: 85vh;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: #ffffff;
+  }
+</style>

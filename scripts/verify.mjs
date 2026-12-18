@@ -63,14 +63,16 @@ for (const f of [...htmls, '404.html']) {
     assert.equal(JSON.parse($(script).text())['@context'], 'https://schema.org');
   }
   if ($('meta[name=robots]').attr('content').includes('noindex')) continue;
-  const url = origin + '/' + f.slice(0, -'index.html'.length);
+  const route = f.replaceAll(path.sep, '/').slice(0, -'index.html'.length);
+  const url = origin + '/' + route;
   assert.equal($('link[rel=canonical]').attr('href'), url);
   assert.equal($('meta[property="og:url"]').attr('content'), url);
   indexable.push(url);
 }
 assert.deepEqual(listed.sort(), indexable.sort());
 const home = load(await fs.readFile(path.join(root, 'index.html'), 'utf8'));
-assert.match(home('h1').text(), /Paladugu\s+Ganesh Naidu/);
+assert.match(home('h1').text(), /SOFTWARE\s+ENGINEER/i);
+assert(home('main').text().includes('Paladugu Ganesh Naidu'), 'Home main missing Paladugu Ganesh Naidu');
 const work = load(await fs.readFile(path.join(root, 'work/index.html'), 'utf8'));
 const repos = JSON.parse(await fs.readFile('src/data/repos.json', 'utf8'));
 assert(repos.length);

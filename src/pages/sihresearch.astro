@@ -1,0 +1,228 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ArrowCta from '../components/ArrowCta.astro';
+import pages from '../data/pages.json';
+import { github } from '../data/profile';
+
+const rawHtml = pages.sihresearch.html;
+// Strip the top header/h1/lead inside pages.sihresearch.html? Wait - let's check:
+// sihresearch.html starts with `<article class="wrap research-paper"><div class="eyebrow">RESEARCH / BLUEPRINT</div><h1>3D ULPIN<br/><em>Mapping System.</em></h1><p class="lead">...</p><div class="author-block">...`
+// If we keep only 1 <h1> on the page (required by verify.mjs!), we can extract the body starting from `<div class="author-block">`!
+const splitMarker = '<div class="author-block">';
+const bodyContent = rawHtml.includes(splitMarker)
+  ? rawHtml.slice(rawHtml.indexOf(splitMarker)).replace(/<\/article>\s*$/, '')
+  : rawHtml;
+---
+
+<Layout
+  title="3D ULPIN Research Blueprint | Paladugu Ganesh Naidu"
+  description="A research blueprint for a backward-compatible volumetric extension of India’s ULPIN framework, combining AI, GIS and 3D cadastre."
+  path="/sihresearch/"
+>
+  <section class="subpage-hero">
+    <div class="container-narrow">
+      <div class="subpage-kicker">Research / Blueprint</div>
+      <h1 class="t-sub-h1">3D ULPIN<br />Mapping System.</h1>
+      <p class="subpage-lead">
+        Backward-Compatible Volumetric Extension of India’s ULPIN Framework for Three-Dimensional
+        Land Administration
+      </p>
+      <div class="article-meta-bar">
+        <span>NCET Bengaluru · Team Blueprint</span>
+        <span>4 Figures · LADM / CityGML 3.0</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="article-layout-wrap">
+    <div class="container-narrow article-grid">
+      <article class="article-main prose-article" set:html={bodyContent} />
+
+      <aside class="article-sidebar">
+        <div class="dark-card sidebar-card">
+          <h2 class="t-footer-h4" style="color: var(--paper);">Research Resources</h2>
+          <p class="t-small sidebar-desc">
+            Inspect the accompanying repositories, prototype viewer, and research summary.
+          </p>
+          <div class="sidebar-links">
+            <a href="/research/" class="sidebar-pill">Research overview →</a>
+            <a href={github + '/3dulpin'} class="sidebar-pill">3dulpin repository ↗</a>
+            <a href={github + '/3D-ULPIN-DEMO'} class="sidebar-pill">3D ULPIN demo ↗</a>
+            <a href={github + '/3dview'} class="sidebar-pill">3D viewer ↗</a>
+          </div>
+          <div class="sidebar-back">
+            <ArrowCta href="/work/" label="All projects" light />
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .article-meta-bar {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    color: var(--ink-50);
+  }
+
+  .article-layout-wrap {
+    padding-bottom: 96px;
+  }
+
+  .article-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 740px) minmax(0, 300px);
+    gap: 40px;
+    align-items: start;
+  }
+
+  .sidebar-card {
+    position: sticky;
+    top: 112px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+  }
+
+  .sidebar-desc {
+    color: var(--paper-50);
+  }
+
+  .sidebar-links {
+    display: grid;
+    gap: 8px;
+  }
+
+  .sidebar-pill {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 500;
+    transition: transform 0.2s ease;
+  }
+
+  .sidebar-pill:hover {
+    transform: translateX(3px);
+  }
+
+  .sidebar-back {
+    margin-top: 6px;
+  }
+
+  .article-main,
+  .article-sidebar {
+    min-width: 0;
+  }
+
+  .prose-article {
+    overflow-wrap: anywhere;
+  }
+
+  /* Editorial Article Content Styling */
+  .prose-article :global(.author-block) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-bottom: 40px;
+    padding: 24px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    font-size: 15px;
+    color: var(--ink-72);
+  }
+
+  .prose-article :global(.author strong) {
+    display: block;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .prose-article :global(h2) {
+    font-size: clamp(30px, 3.6vw, 48px);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    margin: 48px 0 18px;
+    color: var(--ink);
+  }
+
+  .prose-article :global(h3) {
+    font-size: clamp(24px, 2.4vw, 32px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin: 32px 0 12px;
+    color: var(--ink);
+  }
+
+  .prose-article :global(p),
+  .prose-article :global(li) {
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--ink-72);
+    margin-bottom: 14px;
+  }
+
+  .prose-article :global(ul),
+  .prose-article :global(ol) {
+    padding-left: 22px;
+    margin-bottom: 20px;
+  }
+
+  .prose-article :global(code) {
+    background: rgba(17, 17, 17, 0.07);
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 15px;
+  }
+
+  .prose-article :global(.figure) {
+    margin: 32px 0 12px;
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: #ffffff;
+  }
+
+  .prose-article :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    display: block;
+    overflow-x: auto;
+  }
+
+  .prose-article :global(th),
+  .prose-article :global(td) {
+    border: 1px solid var(--line);
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 16px;
+  }
+
+  .prose-article :global(th) {
+    background: #ffffff;
+    font-weight: 600;
+  }
+
+  @media (max-width: 960px) {
+    .article-grid {
+      grid-template-columns: 1fr;
+    }
+    .sidebar-card {
+      position: static;
+    }
+  }
+</style>

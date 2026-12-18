@@ -1,0 +1,12 @@
+---
+import Icon from './Icon.astro';
+const { href, label, light = false, target, rel } = Astro.props;
+---
+
+<a href={href} class:list={['arrow-cta', { light }]} target={target} rel={rel}>
+  <span>{label}</span>
+  <span class="arrow-box" aria-hidden="true">
+    <Icon name="upRight" size={14} />
+    <Icon name="upRight" size={14} />
+  </span>
+</a>

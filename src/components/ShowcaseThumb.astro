@@ -1,0 +1,353 @@
+---
+const { project } = Astro.props;
+const theme = project.theme || 'tuxnest';
+---
+
+<div class:list={['showcase-frame', `theme-${theme}`]} aria-hidden="true">
+  <div class="showcase-window">
+    <div class="win-top">
+      <span class="win-brand">{project.name}</span>
+      <span class="win-pill">{project.year}</span>
+    </div>
+
+    {theme === 'tuxnest' && (
+      <div class="win-body tux-ui">
+        <div class="ui-headline">
+          <img src="/images/tuxnest.webp" alt="" width="48" height="48" loading="lazy" />
+          <div>
+            <strong>Hybrid AI Coding Agent</strong>
+            <small>Local Ollama · Remote GPU via SSH</small>
+          </div>
+        </div>
+        <div class="ui-modes">
+          <span class="active">Ask</span>
+          <span>Plan</span>
+          <span>Agent</span>
+        </div>
+        <div class="ui-code">
+          <span>$ ssh gpu-node ollama run qwen2.5-coder</span>
+          <span>✓ Diff staged · awaiting approval</span>
+        </div>
+      </div>
+    )}
+
+    {theme === 'gncore' && (
+      <div class="win-body gncore-ui">
+        <div class="ui-kicker">PyPI · Python Package</div>
+        <div class="ui-big">pip install gncore</div>
+        <div class="ui-cards-row">
+          <div><b>Markdown</b><small>Reusable AI workflows</small></div>
+          <div><b>Systems</b><small>ML &amp; Engineering</small></div>
+          <div><b>Portable</b><small>Repo-native specs</small></div>
+        </div>
+      </div>
+    )}
+
+    {theme === 'ulpin' && (
+      <div class="win-body ulpin-ui">
+        <div class="ui-kicker">ISO 19152 LADM · CityGML 3.0</div>
+        <div class="ui-big">ULPIN / BLD-001 / F-03 / U-05</div>
+        <div class="ui-strata">
+          <span>Floor 03 · Residential Unit</span>
+          <span>Floor 02 · Shared Slab</span>
+          <span>Ground · 2D ULPIN Base</span>
+        </div>
+      </div>
+    )}
+
+    {theme === 'paper' && (
+      <div class="win-body paper-ui">
+        <div class="ui-kicker">Multi-Agent Pipeline</div>
+        <div class="ui-big">Notes → LaTeX Manuscript</div>
+        <div class="ui-flow">
+          <span>01 Outline</span>
+          <span>02 Draft</span>
+          <span>03 Verify</span>
+          <span>04 .tex</span>
+        </div>
+      </div>
+    )}
+
+    {!['tuxnest', 'gncore', 'ulpin', 'paper'].includes(theme) && (
+      <div class="win-body generic-ui">
+        <div class="ui-kicker">{project.category}</div>
+        <div class="ui-big">{project.name}</div>
+        <div class="ui-tags-inline">
+          {project.stack.split('·').map((s) => (
+            <span>{s.trim()}</span>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+</div>
+
+<style>
+  .showcase-frame {
+    aspect-ratio: 582 / 401.38;
+    width: 100%;
+    border-radius: 16px;
+    padding: 8% 7% 0;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    position: relative;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .theme-tuxnest {
+    background: linear-gradient(125deg, #c2410c 0%, #ea580c 22%, #1e293b 64%, #0f172a 100%);
+  }
+  .theme-gncore {
+    background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 48%, #4c1d95 100%);
+  }
+  .theme-ulpin {
+    background: linear-gradient(135deg, #fb7185 0%, #f43f5e 45%, #f97316 100%);
+  }
+  .theme-paper {
+    background: linear-gradient(135deg, #71717a 0%, #a1a1aa 48%, #3f3f46 100%);
+  }
+  .theme-lumidesk {
+    background: linear-gradient(135deg, #0f766e 0%, #14b8a6 55%, #0d9488 100%);
+  }
+  .theme-learnapi {
+    background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 52%, #1e3a8a 100%);
+  }
+  .theme-rag {
+    background: linear-gradient(135deg, #18181b 0%, #3f3f46 50%, #27272a 100%);
+  }
+  .theme-cloudcost {
+    background: linear-gradient(135deg, #b45309 0%, #f59e0b 52%, #78350f 100%);
+  }
+  .theme-nmap,
+  .theme-reconx,
+  .theme-redteam {
+    background: linear-gradient(135deg, #09090b 0%, #27272a 55%, #991b1b 100%);
+  }
+  .theme-loan,
+  .theme-roadmap,
+  .theme-future {
+    background: linear-gradient(135deg, #334155 0%, #475569 52%, #0f172a 100%);
+  }
+
+  .showcase-window {
+    width: 100%;
+    height: 100%;
+    border-radius: 14px 14px 0 0;
+    background: #141416;
+    color: #faf7f3;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: 0;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .theme-ulpin .showcase-window,
+  .theme-paper .showcase-window {
+    background: #faf7f3;
+    color: #111111;
+    border-color: rgba(17, 17, 17, 0.12);
+  }
+
+  :global(a:hover) .showcase-window {
+    transform: translateY(-6px);
+  }
+
+  .win-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .theme-ulpin .win-top,
+  .theme-paper .win-top {
+    border-bottom-color: rgba(17, 17, 17, 0.1);
+  }
+
+  .win-pill {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .theme-ulpin .win-pill,
+  .theme-paper .win-pill {
+    background: rgba(17, 17, 17, 0.08);
+  }
+
+  .win-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+  }
+
+  .ui-headline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ui-headline img {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #faf7f3;
+    padding: 4px;
+    object-fit: contain;
+  }
+
+  .ui-headline strong {
+    display: block;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+  }
+
+  .ui-headline small {
+    font-size: 13px;
+    opacity: 0.65;
+  }
+
+  .ui-modes {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .ui-modes span {
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .ui-modes span.active {
+    background: #faf7f3;
+    color: #111111;
+  }
+
+  .ui-code {
+    margin-top: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: grid;
+    gap: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    opacity: 0.85;
+  }
+
+  .ui-kicker {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.6;
+  }
+
+  .ui-big {
+    font-size: clamp(18px, 1.8vw, 24px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+
+  .ui-cards-row {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .ui-cards-row div {
+    padding: 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .ui-cards-row b {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+
+  .ui-cards-row small {
+    font-size: 11px;
+    opacity: 0.65;
+  }
+
+  .ui-strata {
+    margin-top: auto;
+    display: grid;
+    gap: 6px;
+  }
+
+  .ui-strata span {
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #111111;
+    color: #faf7f3;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .ui-strata span:nth-child(2) {
+    opacity: 0.82;
+  }
+
+  .ui-strata span:nth-child(3) {
+    opacity: 0.65;
+  }
+
+  .ui-flow {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .ui-flow span,
+  .ui-tags-inline span {
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(17, 17, 17, 0.08);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .generic-ui .ui-tags-inline {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .generic-ui .ui-tags-inline span {
+    background: rgba(255, 255, 255, 0.1);
+    color: #faf7f3;
+  }
+
+  @media (max-width: 600px) {
+    .showcase-window {
+      padding: 14px 16px;
+      gap: 10px;
+    }
+    .ui-cards-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

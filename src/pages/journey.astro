@@ -1,7 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Journey from '../components/Journey.astro';
-import pages from '../data/pages.json';
+import ArrowCta from '../components/ArrowCta.astro';
+
+const stack = [
+  ['Foundation', 'Python · SQL · Linux · Git', 'Software engineering habits that make AI work maintainable.'],
+  ['ML', 'NumPy · Pandas · scikit-learn', 'Data preparation, modelling, evaluation and practical experimentation.'],
+  ['Deep learning', 'PyTorch · neural networks', 'Training loops, architectures, losses, optimizers and debugging.'],
+  ['GenAI', 'Transformers · RAG · agents', 'LLM application architecture, retrieval, tool use and orchestration.'],
+  ['Systems', 'FastAPI · Docker · cloud', 'Serving, deployment, APIs and the infrastructure around models.'],
+  ['Security', 'Nmap · Burp · Kali', 'Offensive-security practice used as a design and debugging lens.'],
+];
 ---
 
 <Layout
@@ -9,24 +18,67 @@ import pages from '../data/pages.json';
   title="B.Tech journey & experience | Paladugu Ganesh Naidu"
   description="Follow Paladugu Ganesh Naidu from his first year at NCET in 2024 through ToriiMinds, ClinchWorks, campus leadership, 3D research and founding TuxNest."
 >
-  <section class="wrap page-hero">
-    <div class="eyebrow">B.Tech · Computer Science · 2024–2028</div>
-    <h1>
-      My engineering <em>journey</em>
-    </h1>
-    <p class="lead">
-      I started at Nagarjuna College of Engineering and Technology in September 2024. Here’s how my
-      coursework, projects and campus roles led me to build TuxNest.
-    </p>
-    <div class="actions">
-      <a class="link" href="/space/">
-        Career milestones ↗
-      </a>
-      <a class="link" href="/certifications/">
-        Certifications ↗
-      </a>
+  <section class="subpage-hero">
+    <div class="container">
+      <div class="subpage-kicker">B.Tech · Computer Science · 2024–2028</div>
+      <h1 class="t-sub-h1">
+        My engineering<br />journey
+      </h1>
+      <p class="subpage-lead">
+        I started at Nagarjuna College of Engineering and Technology in September 2024. Here’s how
+        my coursework, projects and campus roles led me to build TuxNest.
+      </p>
+      <div class="subpage-actions">
+        <ArrowCta href="/space/" label="Career milestones" />
+        <ArrowCta href="/certifications/" label="Certifications" />
+      </div>
     </div>
   </section>
+
   <Journey />
-  <div class="legacy" set:html={pages.journey.html} />
+
+  <section class="hairline-section">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <div class="subpage-kicker">Current stack</div>
+          <h2 class="t-section-h2">Tools and skills.</h2>
+        </div>
+      </div>
+
+      <div class="stack-grid">
+        {stack.map(([group, title, desc]) => (
+          <article class="editorial-card" data-reveal>
+            <span class="tag-chip">{group}</span>
+            <h3 class="t-card-h3">{title}</h3>
+            <p class="t-small stack-desc">{desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
 </Layout>
+
+<style>
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .stack-desc {
+    color: var(--ink-72);
+  }
+
+  @media (max-width: 960px) {
+    .stack-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .stack-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

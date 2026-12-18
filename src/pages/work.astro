@@ -1,0 +1,192 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ShowcaseThumb from '../components/ShowcaseThumb.astro';
+import Repositories from '../components/Repositories.astro';
+import { projects } from '../data/portfolio';
+
+const filters = [
+  ['all', 'All'],
+  ['built', 'Built'],
+  ['active', 'Active'],
+  ['research', 'Research'],
+  ['future', 'Future'],
+];
+---
+
+<Layout
+  title="Projects & Research | Paladugu Ganesh Naidu"
+  description="Explore Paladugu Ganesh Naidu's built, active, research and future projects across GenAI, RAG, ML, local AI and cybersecurity."
+  path="/work/"
+>
+  <section class="subpage-hero">
+    <div class="container">
+      <div class="subpage-kicker">Portfolio / Work</div>
+      <h1 class="t-sub-h1">
+        My Brightest<br />Creations
+      </h1>
+      <p class="subpage-lead">
+        A showcase of my AI systems, developer tools, applied ML, and security engineering—plus{' '}
+        <a href="#repositories" class="inline-anchor">all public GitHub repositories ↓</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="work-catalog">
+    <div class="container">
+      <div class="filters" role="group" aria-label="Filter projects by category">
+        {filters.map(([key, label], i) => (
+          <button
+            type="button"
+            class:list={['filter-pill', { active: i === 0 }]}
+            data-filter={key}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <div class="work-grid">
+        {projects.map((project) => (
+          <article class="work-card project" data-type={project.type} data-reveal>
+            <a href={project.href} class="work-thumb-link">
+              <ShowcaseThumb project={project} />
+            </a>
+            <div class="work-card-body">
+              <div class="work-meta">
+                <span>{project.badge}</span>
+                <span>{project.year}</span>
+              </div>
+              <h3 class="t-card-h3">
+                <a href={project.href}>{project.name}</a>
+              </h3>
+              <p class="t-small work-desc">{project.summary}</p>
+              <div class="work-foot">
+                <span class="tag-chip">{project.stack}</span>
+                <div class="work-links">
+                  {project.secondaryUrl && (
+                    <a href={project.secondaryUrl} class="work-link">
+                      {project.secondaryLabel} →
+                    </a>
+                  )}
+                  <a href={project.href} class="work-link">
+                    Case study →
+                  </a>
+                  {project.repoUrl && (
+                    <a href={project.repoUrl} class="work-link">
+                      Source ↗
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Repositories />
+</Layout>
+
+<style>
+  .inline-anchor {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .work-catalog {
+    padding-bottom: 88px;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+
+  .filter-pill {
+    padding: 9px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 500;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .filter-pill:hover,
+  .filter-pill.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 44px 20px;
+  }
+
+  .work-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .work-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .work-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-50);
+  }
+
+  .work-desc {
+    color: var(--ink-72);
+    line-height: 1.5;
+  }
+
+  .work-foot {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .work-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .work-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  @media (max-width: 850px) {
+    .work-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+  }
+</style>

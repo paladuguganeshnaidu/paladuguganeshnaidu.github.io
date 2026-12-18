@@ -1,216 +1,187 @@
 ---
-import Icon from './Icon.astro';
+import ArrowCta from './ArrowCta.astro';
 ---
 
-<section class="wrap section compute" id="infrastructure">
-  <div class="copy" data-reveal>
-    <div class="eyebrow">Inside TuxNest</div>
-    <h2>
-      One agent.
-      <br /> <em>Two ways to run.</em>
-    </h2>
-    <p>
-      In my VS Code extension, you can switch where your model runs while keeping the same workflow for
-      reviewing changes.
-    </p>
-    <div class="modes" role="group" aria-label="Explore inference options">
-      <a href="#local" aria-controls="local">
-        Local model
-      </a>
-      <a href="#remote" aria-controls="remote">
-        Remote GPU
-      </a>
+<section class="hairline-section compute-section" id="infrastructure">
+  <div class="container compute-grid">
+    <div class="compute-copy" data-reveal>
+      <div class="subpage-kicker">Inside TuxNest</div>
+      <h2 class="t-section-h2">
+        One agent.<br />Two ways to run.
+      </h2>
+      <p class="t-body compute-lead">
+        In my VS Code extension, you can switch where your model runs while keeping the same
+        workflow for reviewing changes.
+      </p>
+
+      <div class="modes" role="group" aria-label="Explore inference options">
+        <a href="#local" aria-controls="local">Local model</a>
+        <a href="#remote" aria-controls="remote">Remote GPU</a>
+      </div>
+
+      <p id="local" class="t-body mode-desc">
+        Run Ollama on your computer. Your prompts and project context stay on the machine for
+        inference.
+      </p>
+      <p id="remote" class="t-body mode-desc" hidden>
+        Connect over SSH to a GPU host you control. Prompts and selected context go to that host
+        for inference.
+      </p>
+
+      <ArrowCta href="/tuxnest/" label="Explore TuxNest" />
     </div>
-    <p id="local">
-      Run Ollama on your computer. Your prompts and project context stay on the machine for inference.
-    </p>
-    <p id="remote">
-      Connect over SSH to a GPU host you control. Prompts and selected context go to that host for inference.
-    </p>
-    <a href="/tuxnest/" class="text-link">
-      Explore TuxNest <Icon name="upRight" size={17} />
-    </a>
-  </div>
-  <div class="diagram" aria-hidden="true">
-    <div class="layers">
-      {['VS Code', 'TuxNest', 'Ollama', 'Local compute'].map((title, i) => (
-        <div class="plate" style={'--level:' + (1.5 - i)}>
-          <span>{title}</span>
-          <i></i>
-          <i></i>
-          <i></i>
-        </div>
-      ))}
+
+    <div class="compute-diagram" aria-hidden="true">
+      <div class="layers">
+        {['VS Code', 'TuxNest', 'Ollama', 'Local compute'].map((title, i) => (
+          <div class="plate" style={'--level:' + (1.5 - i)}>
+            <span>{title}</span>
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
+        ))}
+      </div>
     </div>
   </div>
 </section>
+
 <script>
-  const compute = document.querySelector('.compute');
-  const links = compute.querySelectorAll('.modes a');
-  function selectMode(id) {
-    for (const link of links) {
-      const active = link.hash === id;
-      link.setAttribute('aria-current', String(active));
-      compute.querySelector(link.hash).hidden = !active;
+  const compute = document.querySelector('.compute-section');
+  if (compute) {
+    const links = compute.querySelectorAll('.modes a');
+    function selectMode(id) {
+      for (const link of links) {
+        const active = link.hash === id;
+        link.setAttribute('aria-current', String(active));
+        const target = compute.querySelector(link.hash);
+        if (target) target.hidden = !active;
+      }
+      compute.classList.toggle('remote', id === '#remote');
+      const lastLabel = compute.querySelector('.plate:last-child span');
+      if (lastLabel) lastLabel.textContent = id === '#remote' ? 'Remote GPU' : 'Local compute';
     }
-    compute.classList.toggle('remote', id === '#remote');
-    compute.querySelector('.plate:last-child span').textContent =
-      id === '#remote' ? 'Remote GPU' : 'Local compute';
+    for (const link of links) {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        selectMode(link.hash);
+      });
+    }
+    selectMode(location.hash === '#remote' ? '#remote' : '#local');
   }
-  for (const link of links)
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      selectMode(link.hash);
-    });
-  selectMode(location.hash === '#remote' ? '#remote' : '#local');
 </script>
+
 <style>
-  .compute {
+  .compute-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
-    gap: 5%;
-    padding-top: 32px;
-    border-bottom: 1px solid var(--line);
+    gap: 56px;
   }
-  p {
-    max-width: 49ch;
+
+  .compute-lead {
     margin: 22px 0;
-    font-size: var(--text-base);
+    color: var(--ink-72);
+    max-width: 48ch;
   }
-  p[id] {
-    min-height: 5em;
-    font-size: var(--text-base);
-  }
+
   .modes {
     display: inline-flex;
-    flex-wrap: wrap;
-    max-width: 100%;
-    gap: 4px;
-    border: 1px solid var(--line);
+    gap: 6px;
     padding: 5px;
-    border-radius: 28px;
-    background: var(--panel);
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #ffffff;
   }
+
   .modes a {
-    padding: 9px 18px;
-    border-radius: 24px;
-    font-size: var(--text-sm);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink-72);
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
+
   .modes a[aria-current='true'] {
-    background: var(--accent);
-    color: white;
+    background: var(--ink);
+    color: var(--paper);
   }
-  .diagram {
+
+  .mode-desc {
+    min-height: 4.4em;
+    margin: 20px 0 24px;
+    color: var(--ink-72);
+    max-width: 48ch;
+  }
+
+  .compute-diagram {
     perspective: 950px;
     display: grid;
     place-items: center;
-    min-height: 450px;
-    background: radial-gradient(ellipse, #e8d4a957, transparent 67%);
+    min-height: 420px;
+    border-radius: 20px;
+    background: #111111;
+    overflow: hidden;
   }
+
   .layers {
-    width: min(60%, 335px);
+    width: min(58%, 310px);
     aspect-ratio: 1.32;
     position: relative;
     transform-style: preserve-3d;
     transform: rotateX(58deg) rotateZ(-35deg);
   }
+
   .plate {
     position: absolute;
     inset: 0;
-    transform: translateZ(calc(84px * var(--level)));
-    border-radius: 22px;
-    border: 2px solid #c29e5c;
-    background:
-      linear-gradient(135deg, #fffdf4ed, #f3dfb9ed),
-      repeating-linear-gradient(#c6a26e 0 1px, transparent 1px 21px);
+    transform: translateZ(calc(76px * var(--level)));
+    border-radius: 18px;
+    border: 1px solid rgba(250, 247, 243, 0.28);
+    background: linear-gradient(135deg, #27272a, #141416);
     box-shadow:
-      0 0 26px #bd9d6024,
-      inset 0 0 28px #fffdfbc2,
-      0 8px #c6a973;
-    transition:
-      background 0.4s,
-      border 0.4s,
-      box-shadow 0.4s;
+      0 8px 0 #09090b,
+      0 18px 40px rgba(0, 0, 0, 0.45);
+    color: var(--paper);
     display: flex;
-    justify-content: end;
-    align-items: end;
-    gap: 7px;
-    padding: 22px;
+    justify-content: flex-end;
+    align-items: flex-end;
+    gap: 6px;
+    padding: 18px;
+    transition: background 0.35s ease, border-color 0.35s ease;
   }
+
   .plate span {
     margin-right: auto;
-    font-size: clamp(15px, 1.55vw, 24px);
-    letter-spacing: -0.045em;
-    font-weight: 700;
+    font-size: clamp(14px, 1.4vw, 20px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
   }
+
   .plate i {
-    width: 7px;
-    height: 7px;
-    background: #ae8b4e;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
-    box-shadow: 0 0 12px #c5a367;
-    margin-bottom: 11px;
+    background: var(--paper);
+    opacity: 0.7;
+    margin-bottom: 8px;
   }
+
   .remote .plate:last-child {
-    background: #d7e6d8;
-    border-color: #9eb39e;
-    box-shadow:
-      0 12px #8ca68c,
-      0 0 72px #a8bd9a60;
+    background: linear-gradient(135deg, #c20f1a, #7f1d1d);
+    border-color: rgba(255, 255, 255, 0.45);
   }
-  @supports (animation-timeline: view()) {
-    .diagram {
-      view-timeline: --compute;
+
+  @media (max-width: 850px) {
+    .compute-grid {
+      grid-template-columns: 1fr;
+    }
+    .compute-diagram {
+      min-height: 340px;
     }
     .plate {
-      animation: lift linear both;
-      animation-timeline: --compute;
-      animation-range: entry 5% cover 42%;
-    }
-    .layers {
-      animation: turn linear both;
-      animation-timeline: --compute;
-      animation-range: entry 5% exit 100%;
-    }
-    @keyframes lift {
-      from {
-        transform: translateZ(calc(10px * var(--level)));
-      }
-    }
-    @keyframes turn {
-      from {
-        transform: rotateX(48deg) rotateZ(-60deg);
-      }
-      to {
-        transform: rotateX(60deg) rotateZ(-26deg);
-      }
-    }
-  }
-  @media (max-width: 800px) {
-    .compute {
-      grid-template-columns: 100%;
-      gap: 12px;
-    }
-    .diagram {
-      min-height: 360px;
-      overflow: hidden;
-    }
-    .plate {
-      padding: 14px;
-      transform: translateZ(calc(63px * var(--level)));
-    }
-    .plate i {
-      width: 4px;
-      height: 4px;
-      margin-bottom: 9px;
-    }
-    .layers {
-      width: min(63%, 250px);
-    }
-    .modes a {
-      font-size: var(--text-sm);
-      padding: 8px 13px;
+      transform: translateZ(calc(56px * var(--level)));
     }
   }
 </style>

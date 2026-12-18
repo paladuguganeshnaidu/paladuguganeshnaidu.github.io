@@ -20,54 +20,75 @@ const tools = [
   description="The AI, developer, and security tools Ganesh Naidu uses while learning and building software."
   path="/myworld/"
 >
-  <section class="wrap page-hero">
-    <div>
-      <div class="eyebrow">Engineering toolkit</div>
-      <h1>
-        Many tools.
-        <br />
-        <em>One curious mind.</em>
+  <section class="subpage-hero">
+    <div class="container">
+      <div class="subpage-kicker">Engineering toolkit</div>
+      <h1 class="t-sub-h1">
+        Many tools.<br />One curious mind.
       </h1>
-      <p class="lead">
-        AI, software engineering and security form a connected world. This is a visual collection of the
-        technologies around my work and learning.
+      <p class="subpage-lead">
+        AI, software engineering and security form a connected world. This is a visual collection of
+        the technologies around my work and learning.
       </p>
-      <div class="actions">
-        <a class="button dark" href="/journey/">
-          Explore my journey ↗
-        </a>
-        <a class="button dark" href="/work/">
-          See what I build ↗
-        </a>
-        <a class="button" href="/certifications/">
-          Explore credentials
-        </a>
+      <div class="subpage-actions">
+        <a class="pill-btn solid" href="/journey/">Explore my journey ↗</a>
+        <a class="pill-btn solid" href="/work/">See what I build ↗</a>
+        <a class="pill-btn" href="/certifications/">Explore credentials</a>
       </div>
-      <p class="small" style="margin-top:24px">
-        The visual collection represents interests and tools, rather than proficiency or affiliation with each
-        brand.
+      <p class="t-small disclaimer">
+        The visual collection represents interests and tools, rather than proficiency or affiliation
+        with each brand.
       </p>
     </div>
   </section>
-  <section class="wrap section">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">Developer tools</div>
-        <h2>
-          AI meets engineering.
-          <br />
-          <em>Security adds perspective.</em>
-        </h2>
+
+  <section class="hairline-section">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <div class="subpage-kicker">Developer tools</div>
+          <h2 class="t-section-h2">
+            AI meets engineering.<br />Security adds perspective.
+          </h2>
+        </div>
       </div>
-    </div>
-    <div class="tool-grid">
-      {tools.map(([name, image, group]) => (
-        <article class="card tool-card">
-          <img src={image} alt={name + ' logo'} width="80" height="80" loading="lazy" />
-          <div class="meta">{group}</div>
-          <h3>{name}</h3>
-        </article>
-      ))}
+
+      <div class="tool-grid">
+        {tools.map(([name, image, group]) => (
+          <article class="editorial-card tool-card" data-reveal>
+            <img src={image} alt={name + ' logo'} width="76" height="76" loading="lazy" />
+            <div class="subpage-kicker tool-group">{group}</div>
+            <h3 class="t-card-h3">{name}</h3>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 </Layout>
+
+<style>
+  .disclaimer {
+    margin-top: 20px;
+    color: var(--ink-50);
+  }
+
+  .tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 16px;
+  }
+
+  .tool-card img {
+    width: 76px;
+    height: 76px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: #ffffff;
+    object-fit: contain;
+    padding: 6px;
+  }
+
+  .tool-group {
+    margin: 0;
+  }
+</style>

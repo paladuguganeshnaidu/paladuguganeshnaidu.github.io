@@ -1,19 +1,33 @@
 ---
-import '../styles/pages.css';
 import '../styles/global.css';
-import romanFont from '@fontsource/newsreader/files/newsreader-latin-700-normal.woff2?url';
-import Icon from '../components/Icon.astro';
+import archivoNormal from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url';
 import { name, email, github, linkedin, product } from '../data/profile';
+
 const { title, description, path: route = '/', noindex = false } = Astro.props;
 const canonical = new URL(route, Astro.site).href;
-const nav = [
-  ['Home', '/'],
+
+const navLinks = [
+  ['About Me', '/about/'],
   ['Journey', '/journey/'],
-  ['Work', '/work/'],
+  ['Projects', '/work/'],
   ['TuxNest', '/tuxnest/'],
   ['Research', '/research/'],
-  ['About', '/about/'],
+  ['Contact', '/#contact'],
 ];
+
+const footerLinks = [
+  ['Home', '/'],
+  ['About Me', '/about/'],
+  ['Journey', '/journey/'],
+  ['Works', '/work/'],
+  ['TuxNest', '/tuxnest/'],
+  ['Research', '/research/'],
+  ['Roadmap', '/roadmap/'],
+  ['Credentials', '/certifications/'],
+  ['Lab', '/lab/'],
+  ['Resume', '/resume/'],
+];
+
 const url = Astro.site.href;
 const portrait = new URL('/images/profile/ganesh-naidu.png', url).href;
 const author = { '@id': url + '#ganesh' };
@@ -58,7 +72,7 @@ if (route !== '/' && !noindex)
     itemListElement: [
       ['Home', url],
       [title.split(' | ')[0], canonical],
-    ].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+    ].map(([label, item], i) => ({ '@type': 'ListItem', position: i + 1, name: label, item })),
   });
 ---
 
@@ -67,7 +81,7 @@ if (route !== '/' && !noindex)
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="preload" href={romanFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={archivoNormal} as="font" type="font/woff2" crossorigin="anonymous" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={name} />
@@ -76,7 +90,7 @@ if (route !== '/' && !noindex)
       name="robots"
       content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1'}
     />
-    <meta name="theme-color" content="#fdfcf8" />
+    <meta name="theme-color" content="#faf7f3" />
     <meta property="og:type" content={route === '/about/' ? 'profile' : 'website'} />
     <meta property="og:site_name" content={name} />
     <meta property="og:title" content={title} />
@@ -96,89 +110,344 @@ if (route !== '/' && !noindex)
     />
   </head>
   <body>
-    <a class="skip" href="#main">
-      Skip to content
-    </a>
-    <header class="site-header">
-      <div class="wrap nav">
-        <a href="/" class="brand" aria-label="Ganesh Naidu home">
-          G<span>N.</span>
-        </a>
-        <nav id="navigation" aria-label="Main navigation">
-          {nav.map(([label, href]) => (
-            <a href={href} aria-current={route === href ? 'page' : undefined}>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="floating-nav-wrap">
+      <div class="floating-nav" id="floating-nav">
+        <div class="nav-bar">
+          <a href="/" class="brand" aria-label="Paladugu Ganesh Naidu home">Ganesh</a>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="navigation"
+          >
+            <span class="dots" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+            <span class="close-mark" aria-hidden="true">×</span>
+          </button>
+        </div>
+        <nav id="navigation" class="nav-drawer" aria-label="Main navigation" hidden>
+          {navLinks.map(([label, href]) => (
+            <a href={href} class="nav-pill" aria-current={route === href ? 'page' : undefined}>
               {label}
             </a>
           ))}
         </nav>
-        <a class="nav-contact" href={email} data-contact-open>
-          Get in touch <Icon name="upRight" size={16} />
-        </a>
-        <button class="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">
-          <Icon name="menu" />
-          <Icon name="close" />
-        </button>
       </div>
-      <div class="progress"></div>
     </header>
+
     <main id="main">
       <slot />
     </main>
-    <footer class="wrap">
-      <div class="footer-top">
-        <h2>
-          Let’s build <em>together.</em>
-        </h2>
-        <a class="button dark" href={email} data-contact-open>
-          Get in touch <Icon name="upRight" size={17} />
-        </a>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-col-title">
+          <h2 class="t-display-h2 footer-heading">
+            Building AI<br />Systems<br />that Ship.
+          </h2>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="t-footer-h4 footer-label">/Quick links</h4>
+          <div class="footer-pills">
+            {footerLinks.map(([label, href]) => (
+              <a href={href} class="footer-pill" aria-current={route === href ? 'page' : undefined}>
+                {label}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="t-footer-h4 footer-label">/Contact</h4>
+          <a href={email} class="footer-email">paladuguganeshnaidu@gmail.com</a>
+          <div class="footer-meta-links">
+            <a href={github}>GitHub ↗</a>
+            <a href={linkedin}>LinkedIn ↗</a>
+            <a href="/myworld/">Toolkit</a>
+            <a href="/space/">Milestones</a>
+          </div>
+          <div class="footer-utility">
+            <span>© {new Date().getFullYear()} {name}</span>
+            <button id="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
+          </div>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="/lab/">Lab</a>
-        <a href="/journey/">Journey</a>
-        <a href="/research/">Research</a>
-        <a href="/certifications/">Certifications</a>
-        <a href="/roadmap/">Roadmap</a>
-        <a href="/myworld/">Toolkit</a>
-        <a href="/resume/">Resume</a>
-        <a href={github}>GitHub ↗</a>
-        <a href={linkedin}>LinkedIn ↗</a>
-      </div>
-      <div class="footer-bottom">
-        <span>
-          © {new Date().getFullYear()} {name}
-        </span>
-        <button id="motion-toggle" aria-pressed="false">
-          Pause motion
-        </button>
-      </div>
+
+      <div class="footer-watermark" aria-hidden="true">GANESH</div>
     </footer>
-    <dialog id="contact-dialog" aria-labelledby="contact-title">
-      <form method="dialog">
-        <button class="contact-close" aria-label="Close contact options">
-          <Icon name="close" />
-        </button>
-      </form>
-      <div class="eyebrow">Contact</div>
-      <h2 id="contact-title">
-        Let’s talk<em>.</em>
-      </h2>
-      {[
-        [email, 'mail', 'Email', email.slice(7)],
-        [linkedin, 'linkedin', 'LinkedIn', 'Connect with Ganesh'],
-      ].map(([href, icon, label, text]) => (
-        <a href={href} class="contact-option">
-          <Icon name={icon} />
-          <span>
-            <strong>{label}</strong>
-            <small>{text}</small>
-          </span>
-          <Icon name="upRight" size={16} />
-        </a>
-      ))}
-    </dialog>
+
     <script>
       import '../scripts/site.js';
     </script>
   </body>
 </html>
+
+<style>
+  .floating-nav-wrap {
+    position: fixed;
+    top: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 120;
+    width: 320px;
+    max-width: calc(100vw - 40px);
+    pointer-events: none;
+  }
+
+  .floating-nav {
+    pointer-events: auto;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 20px;
+    padding: 12px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
+    border: 1px solid rgba(250, 247, 243, 0.08);
+    transition: box-shadow 0.25s ease;
+  }
+
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 36px;
+  }
+
+  .brand {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--paper);
+    padding-left: 8px;
+  }
+
+  .menu-toggle {
+    width: 44px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    position: relative;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .menu-toggle:hover {
+    opacity: 0.92;
+  }
+
+  .dots {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .dots i {
+    width: 4px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--ink);
+    display: block;
+  }
+
+  .close-mark {
+    display: none;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .menu-toggle[aria-expanded='true'] .dots {
+    display: none;
+  }
+
+  .menu-toggle[aria-expanded='true'] .close-mark {
+    display: block;
+  }
+
+  .nav-drawer {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .nav-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 9px 14px;
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    transition: transform 0.18s ease, background-color 0.18s ease;
+  }
+
+  .nav-pill:hover,
+  .nav-pill[aria-current='page'] {
+    background: #ffffff;
+    transform: translateX(2px);
+  }
+
+  .nav-pill[aria-current='page']::after {
+    content: '•';
+    font-size: 16px;
+  }
+
+  /* Shared Full-Bleed Dark Footer */
+  .site-footer {
+    background: var(--ink);
+    color: var(--paper);
+    padding-top: 84px;
+    position: relative;
+    overflow: hidden;
+    margin-top: 40px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px 36px;
+    align-items: start;
+    position: relative;
+    z-index: 2;
+  }
+
+  .footer-heading {
+    color: var(--paper);
+  }
+
+  .footer-label {
+    color: var(--paper);
+    margin-bottom: 18px;
+  }
+
+  .footer-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .footer-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 35px;
+    padding: 0 14px;
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .footer-pill:hover {
+    background: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  .footer-email {
+    display: inline-block;
+    font-size: 18px;
+    color: var(--paper);
+    letter-spacing: -0.02em;
+    word-break: break-word;
+    margin-bottom: 16px;
+  }
+
+  .footer-email:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .footer-meta-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    font-size: 15px;
+    color: var(--paper-50);
+    margin-bottom: 20px;
+  }
+
+  .footer-meta-links a:hover {
+    color: var(--paper);
+  }
+
+  .footer-utility {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    font-size: 14px;
+    color: var(--paper-50);
+  }
+
+  #motion-toggle {
+    color: var(--paper-90);
+    border: 1px solid var(--paper-30);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 13px;
+  }
+
+  #motion-toggle:hover {
+    border-color: var(--paper);
+    color: var(--paper);
+  }
+
+  .footer-watermark {
+    font-size: clamp(92px, 22.8vw, 326px);
+    font-weight: 800;
+    line-height: 0.78;
+    letter-spacing: -0.04em;
+    text-align: center;
+    color: rgba(250, 247, 243, 0.07);
+    user-select: none;
+    pointer-events: none;
+    margin-top: 56px;
+    margin-bottom: -0.11em;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 960px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .footer-watermark {
+      margin-top: 40px;
+    }
+  }
+
+  @media (max-width: 809px) {
+    .floating-nav-wrap {
+      top: 20px;
+      width: 335px;
+    }
+    .site-footer {
+      padding-top: 64px;
+    }
+  }
+
+  @media (scripting: none) {
+    .menu-toggle {
+      display: none;
+    }
+    .nav-drawer {
+      display: grid !important;
+    }
+  }
+</style>

@@ -1,0 +1,158 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Repositories from '../components/Repositories.astro';
+
+const steps = [
+  [
+    '01 · Understand',
+    'Frame the problem',
+    'Define what the system must make possible before selecting a model, framework or API.',
+  ],
+  [
+    '02 · Build',
+    'Get one vertical slice working',
+    'Prefer a small end-to-end path over a pile of disconnected notebooks.',
+  ],
+  [
+    '03 · Debug',
+    'Measure the failure',
+    'Logs, traces, benchmarks and reproducible experiments turn “it doesn’t work” into an engineering problem.',
+  ],
+  [
+    '04 · Explain',
+    'Document the tradeoffs',
+    'The goal is not just code that runs — it is code whose decisions can be defended in an interview or production review.',
+  ],
+  [
+    '05 · Ship',
+    'Put it somewhere real',
+    'Deploy, expose, test and iterate. The portfolio should show evidence of shipping, not only screenshots.',
+  ],
+];
+---
+
+<Layout
+  title="AI Engineering Lab | Local LLMs, RAG & GPU Systems"
+  description="A live AI engineering lab covering local LLMs, RAG, GPU-aware tooling, PyTorch learning, experiments and public GitHub activity."
+  path="/lab/"
+>
+  <section class="subpage-hero">
+    <div class="container">
+      <div class="subpage-kicker">The lab / live work</div>
+      <h1 class="t-sub-h1">
+        What I’m actually<br />working on.
+      </h1>
+      <p class="subpage-lead">
+        I build tools for running AI locally and study how neural networks learn. Here’s what I’m
+        testing now.
+      </p>
+    </div>
+  </section>
+
+  <section class="hairline-section">
+    <div class="container lab-grid">
+      <article class="editorial-card" data-reveal>
+        <span class="tag-chip">Now</span>
+        <h3 class="t-card-h3">Local-first AI developer tooling</h3>
+        <p class="t-body lab-copy">
+          Exploring how local models can be discovered, attached to developer workflows and exposed
+          through a Copilot-like extension experience — with GPU/SSH execution as a deployment
+          layer.
+        </p>
+        <div class="lab-tags">
+          <span class="tag-chip">Ollama</span>
+          <span class="tag-chip">Extensions</span>
+          <span class="tag-chip">GPU</span>
+        </div>
+      </article>
+
+      <article class="editorial-card" data-reveal>
+        <span class="tag-chip">Learning</span>
+        <h3 class="t-card-h3">Deep learning → LLM engineering</h3>
+        <p class="t-body lab-copy">
+          Building the foundations that make later transformer, fine-tuning, inference and
+          evaluation work understandable rather than magical.
+        </p>
+        <div class="lab-tags">
+          <span class="tag-chip">PyTorch</span>
+          <span class="tag-chip">Transformers</span>
+          <span class="tag-chip">Embeddings</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="hairline-section">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <div class="subpage-kicker">Working rhythm</div>
+          <h2 class="t-section-h2">How I build.</h2>
+        </div>
+      </div>
+
+      <div class="rhythm-list">
+        {steps.map(([num, title, desc]) => (
+          <div class="rhythm-row" data-reveal>
+            <time class="t-small rhythm-num">{num}</time>
+            <div>
+              <h3 class="t-card-h3">{title}</h3>
+              <p class="t-body rhythm-copy">{desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Repositories latest />
+</Layout>
+
+<style>
+  .lab-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .lab-copy {
+    color: var(--ink-72);
+    flex: 1;
+  }
+
+  .lab-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .rhythm-row {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 24px;
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .rhythm-row:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .rhythm-num {
+    color: var(--ink-50);
+    font-weight: 600;
+  }
+
+  .rhythm-copy {
+    margin-top: 8px;
+    color: var(--ink-72);
+    max-width: 62ch;
+  }
+
+  @media (max-width: 850px) {
+    .lab-grid,
+    .rhythm-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

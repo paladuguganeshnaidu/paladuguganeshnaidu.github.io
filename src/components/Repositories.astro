@@ -7,33 +7,46 @@ const { latest = false } = Astro.props;
 const shown = latest ? repos.slice(0, 5) : repos;
 ---
 
-<section class="section repositories" data-latest={String(latest)} id="repositories">
-  <div class="wrap">
-    <div class="section-head">
+<section class="hairline-section repositories" data-latest={String(latest)} id="repositories">
+  <div class="container">
+    <div class="section-header-row">
       <div>
-        <div class="eyebrow">GitHub activity</div>
-        <h2>{latest ? 'Recent pushes' : 'Public repositories'}</h2>
+        <div class="subpage-kicker">GitHub activity</div>
+        <h2 class="t-section-h2">{latest ? 'Recent pushes' : 'Public repositories'}</h2>
       </div>
-      <a class="link" href={latest ? '/work/#repositories' : github + '?tab=repositories'}>
-        {latest ? 'All repositories' : 'Open GitHub'}
-        <Icon name="upRight" size={17} />
+      <a
+        class="arrow-cta"
+        href={latest ? '/work/#repositories' : github + '?tab=repositories'}
+      >
+        <span>{latest ? 'All repositories' : 'Open GitHub'}</span>
+        <span class="arrow-box" aria-hidden="true">
+          <Icon name="upRight" size={14} />
+          <Icon name="upRight" size={14} />
+        </span>
       </a>
     </div>
-    <div class="controls">
+
+    <div class="repo-controls">
       {!latest && (
-        <label hidden>
+        <label class="repo-search" hidden>
           <Icon name="search" size={17} />
-          <input type="search" aria-label="Search repositories" placeholder="Search by name or language" />
+          <input
+            type="search"
+            aria-label="Search repositories"
+            placeholder="Search by name or language"
+          />
         </label>
       )}
-      <small>
-        <span class="count">{shown.length}</span> projects · <span class="source">Saved GitHub data</span>
+      <small class="repo-status-meta">
+        <span class="count">{shown.length}</span> projects ·{' '}
+        <span class="source">Saved GitHub data</span>
       </small>
     </div>
+
     <div class="repo-list">
       {shown.map((r) => (
-        <a href={github + '/' + r.name}>
-          <Icon name="repo" />
+        <a href={github + '/' + r.name} class="repo-row">
+          <Icon name="repo" size={18} />
           <strong>{r.name}</strong>
           <span>{r.language}</span>
           <time datetime={r.pushed}>{displayDate(r.pushed)}</time>
@@ -41,113 +54,126 @@ const shown = latest ? repos.slice(0, 5) : repos;
         </a>
       ))}
     </div>
-    <p role="status" hidden>
+
+    <p class="repo-empty" role="status" hidden>
       No matching repositories. Try another name or language.
     </p>
   </div>
 </section>
+
 <script>
   import '../scripts/repositories.js';
 </script>
+
 <style>
-  .repositories {
-    border-block: 1px solid var(--line);
-    background: linear-gradient(110deg, #faf9f2, var(--sage));
+  .repo-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    color: var(--ink-50);
   }
-  .controls,
-  label {
+
+  .repo-search {
     display: flex;
     align-items: center;
-    gap: 14px;
-  }
-  .controls {
-    flex-wrap: wrap;
-    justify-content: space-between;
-    color: var(--muted);
-    margin-bottom: 20px;
-  }
-  .controls small {
-    font-size: var(--text-sm);
-  }
-  label {
+    gap: 12px;
     padding: 10px 16px;
-    background: #fffefb;
-    border: 1px solid #c4b89f;
-    border-radius: 14px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
     width: min(100%, 400px);
+    color: var(--ink);
   }
-  label:focus-within {
-    border-color: var(--accent);
+
+  .repo-search:focus-within {
+    border-color: var(--ink);
   }
-  input {
+
+  .repo-search input {
     background: none;
-    border: none;
+    border: 0;
     outline: none;
-    min-width: 0;
     width: 100%;
-    color: var(--text);
+    min-width: 0;
+    font-size: 16px;
   }
-  input::placeholder {
-    color: var(--muted);
+
+  .repo-search input::placeholder {
+    color: var(--ink-50);
   }
-  .source.fresh:before {
+
+  .repo-status-meta {
+    font-size: 15px;
+    color: var(--ink-50);
+  }
+
+  .source.fresh::before {
     content: '';
     display: inline-block;
     width: 7px;
     height: 7px;
-    background: #39745b;
-    box-shadow: 0 0 10px #39745b66;
     border-radius: 50%;
-    margin: 0 7px 1px 4px;
+    background: #16a34a;
+    margin-right: 6px;
+    vertical-align: middle;
   }
-  .repo-list a {
+
+  .repo-row {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) minmax(100px, 20%) minmax(140px, 17%) auto;
     align-items: center;
-    border-top: 1px solid var(--line);
     gap: 18px;
     padding: 20px 0;
-    color: var(--muted);
-    font-size: var(--text-sm);
+    border-top: 1px solid var(--line);
+    color: var(--ink-50);
+    font-size: 16px;
+    transition: color 0.2s ease, padding-left 0.2s ease;
   }
-  .repo-list strong {
-    font-weight: 700;
-    font-size: var(--text-lg);
-    color: var(--text);
-    overflow-wrap: anywhere;
+
+  .repo-row:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .repo-row strong {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
     letter-spacing: -0.02em;
-  }
-  .repo-list span,
-  .repo-list time {
-    min-width: 0;
     overflow-wrap: anywhere;
   }
-  .repo-list a:hover strong,
-  .repo-list a:hover {
-    color: var(--accent);
+
+  .repo-row:hover {
+    color: var(--ink);
   }
-  .repo-list a:focus-visible {
-    outline-offset: 0;
+
+  .repo-empty {
+    padding: 24px 0;
+    color: var(--ink-50);
   }
-  @media (max-width: 650px) {
-    .repo-list a {
+
+  @media (max-width: 720px) {
+    .repo-row {
       grid-template-columns: auto minmax(0, 1fr) auto;
-      gap: 8px 12px;
-      font-size: var(--text-sm);
+      gap: 6px 12px;
     }
-    .repo-list strong {
+    .repo-row strong {
       grid-column: 2;
-      font-size: var(--text-lg);
+      font-size: 18px;
     }
-    .repo-list span {
+    .repo-row span {
       grid-column: 2;
       grid-row: 2;
+      font-size: 14px;
     }
-    .repo-list time {
+    .repo-row time {
       grid-column: 2;
       grid-row: 3;
+      font-size: 14px;
     }
-    .repo-list :global(svg:last-child) {
+    .repo-row :global(svg:last-child) {
       grid-column: 3;
       grid-row: 1;
     }

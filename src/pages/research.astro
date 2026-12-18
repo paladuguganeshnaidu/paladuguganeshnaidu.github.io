@@ -1,0 +1,149 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ArrowCta from '../components/ArrowCta.astro';
+import { github } from '../data/profile';
+---
+
+<Layout
+  title="3D ULPIN Mapping System | AI-Assisted 3D Cadastre Research"
+  description="Research overview for a 3D ULPIN mapping system using 3D land administration, AI-assisted extraction, validation and geospatial standards."
+  path="/research/"
+>
+  <section class="subpage-hero">
+    <div class="container">
+      <div class="subpage-kicker">Research / 3D land administration</div>
+      <h1 class="t-sub-h1">3D ULPIN<br />Mapping System.</h1>
+      <p class="subpage-lead">
+        A research and prototype direction exploring a backward-compatible volumetric extension of
+        India’s ULPIN framework for three-dimensional land administration.
+      </p>
+      <div class="subpage-actions">
+        <a class="pill-btn solid" href="/sihresearch/">Read the paper page →</a>
+        <a class="pill-btn" href={github + '/3dulpin'}>Open repository ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="hairline-section">
+    <div class="container research-two-col">
+      <article class="editorial-card" data-reveal>
+        <span class="tag-chip">Problem</span>
+        <h3 class="t-card-h3">2D parcels do not describe every modern spatial right.</h3>
+        <p class="t-body res-copy">
+          Multi-level buildings, underground spaces and elevated infrastructure introduce
+          relationships that are difficult to express using only a flat parcel representation.
+        </p>
+      </article>
+
+      <article class="editorial-card" data-reveal>
+        <span class="tag-chip">Direction</span>
+        <h3 class="t-card-h3">Keep the 2D identifier; attach volumetric objects.</h3>
+        <p class="t-body res-copy">
+          The proposed architecture keeps the existing parcel identity as the stable parent and
+          adds derivative volumetric references for 3D objects.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="hairline-section">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <div class="subpage-kicker">Architecture</div>
+          <h2 class="t-section-h2">From raw spatial data to validated 3D objects.</h2>
+        </div>
+      </div>
+
+      <div class="arch-grid">
+        {[
+          [
+            '01',
+            'Capture',
+            'Drone imagery, LiDAR, CAD/BIM, GNSS/CORS and terrain data provide complementary evidence.',
+          ],
+          [
+            '02',
+            'Fuse + extract',
+            'Asynchronous processing can combine modalities and generate candidate footprints, heights and meshes.',
+          ],
+          [
+            '03',
+            'Human validation',
+            'A licensed surveyor reviews and adjusts generated geometry before official registration.',
+          ],
+          [
+            '04',
+            'Standards + storage',
+            'The research discusses LADM, CityGML, OGC 3D Tiles, PostGIS and object storage as parts of the architecture.',
+          ],
+        ].map(([num, title, body]) => (
+          <article class="editorial-card" data-reveal>
+            <span class="tag-chip">{num}</span>
+            <h3 class="t-card-h3">{title}</h3>
+            <p class="t-small res-copy">{body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="hairline-section">
+    <div class="container">
+      <div class="dark-card res-source-card" data-reveal>
+        <div class="subpage-kicker" style="color: var(--paper-50);">Source</div>
+        <h2 class="t-display-h2" style="color: var(--paper);">Research material</h2>
+        <p class="t-body" style="color: var(--paper-90); max-width: 56ch;">
+          The full paper page, figures and technical discussion remain available on this portfolio.
+        </p>
+        <div class="res-links-row">
+          <ArrowCta href="/sihresearch/" label="3D ULPIN research paper" light />
+          <ArrowCta href={github + '/3D-ULPIN-DEMO'} label="3D ULPIN demo repository" light />
+          <ArrowCta href={github + '/3dview'} label="3D viewer repository" light />
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .research-two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .arch-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .res-copy {
+    color: var(--ink-72);
+  }
+
+  .res-source-card {
+    padding: 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .res-links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 28px;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 850px) {
+    .research-two-col,
+    .arch-grid {
+      grid-template-columns: 1fr;
+    }
+    .res-source-card {
+      padding: 28px;
+    }
+  }
+</style>

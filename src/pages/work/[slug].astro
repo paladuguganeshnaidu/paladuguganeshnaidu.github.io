@@ -1,0 +1,194 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ArrowCta from '../../components/ArrowCta.astro';
+import ShowcaseThumb from '../../components/ShowcaseThumb.astro';
+import { projects } from '../../data/portfolio';
+
+export function getStaticPaths() {
+  return projects
+    .filter((p) => p.href.startsWith('/work/'))
+    .map((project) => ({
+      params: { slug: project.slug },
+      props: { project },
+    }));
+}
+
+const { project } = Astro.props;
+const moreProjects = projects
+  .filter((p) => p.slug !== project.slug && p.href.startsWith('/work/'))
+  .slice(0, 2);
+---
+
+<Layout
+  title={`${project.name} | Case Study — Paladugu Ganesh Naidu`}
+  description={project.summary}
+  path={`/work/${project.slug}/`}
+>
+  <section class="subpage-hero">
+    <div class="container-narrow">
+      <div class="subpage-kicker">
+        <a href="/work/">← Back to projects</a>
+      </div>
+      <h1 class="t-sub-h1">{project.name}</h1>
+
+      <div class="case-meta-grid">
+        <div class="case-meta-cols">
+          <div>
+            <span class="meta-label">Category</span>
+            <p class="t-small">{project.category}</p>
+          </div>
+          <div>
+            <span class="meta-label">Year</span>
+            <p class="t-small">{project.year}</p>
+          </div>
+          <div>
+            <span class="meta-label">Stack</span>
+            <p class="t-small">{project.stack}</p>
+          </div>
+          {project.liveUrl && (
+            <div class="case-live-cta">
+              <ArrowCta
+                href={project.liveUrl}
+                label={project.liveUrl.startsWith('http') ? 'Live Link' : 'Open Overview'}
+              />
+            </div>
+          )}
+        </div>
+
+        <p class="t-body case-summary">{project.summary}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-visual">
+    <div class="container-narrow">
+      <ShowcaseThumb project={project} />
+    </div>
+  </section>
+
+  <section class="case-body">
+    <div class="container-narrow prose-narrow">
+      <div class="case-block" data-reveal>
+        <h2 class="t-article-h2">Overview</h2>
+        <p class="t-body">{project.overview}</p>
+      </div>
+
+      {project.sections.map((sec) => (
+        <div class="case-block" data-reveal>
+          <h2 class="t-article-h2">{sec.heading}</h2>
+          <p class="t-body">{sec.body}</p>
+        </div>
+      ))}
+
+      <div class="subpage-actions">
+        {project.repoUrl && (
+          <a href={project.repoUrl} class="pill-btn solid">
+            Source on GitHub ↗
+          </a>
+        )}
+        {project.secondaryUrl && (
+          <a href={project.secondaryUrl} class="pill-btn">
+            {project.secondaryLabel || 'Explore details'} →
+          </a>
+        )}
+        <a href="/work/" class="pill-btn">All projects</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="hairline-section">
+    <div class="container-narrow">
+      <div class="section-header-row">
+        <h2 class="t-section-h2">More Projects</h2>
+        <ArrowCta href="/work/" label="View All Work" />
+      </div>
+
+      <div class="more-grid">
+        {moreProjects.map((item) => (
+          <a href={item.href} class="more-card" data-reveal>
+            <ShowcaseThumb project={item} />
+            <h3 class="t-card-h3">{item.name}</h3>
+            <p class="t-small more-sub">{item.shortSubtitle}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .case-meta-grid {
+    margin-top: 44px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 36px;
+    align-items: start;
+  }
+
+  .case-meta-cols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 32px;
+    align-items: center;
+  }
+
+  .meta-label {
+    display: block;
+    font-size: 13px;
+    color: var(--ink-50);
+    margin-bottom: 4px;
+  }
+
+  .case-summary {
+    color: var(--ink-72);
+    line-height: 1.55;
+  }
+
+  .case-visual {
+    margin-bottom: 64px;
+  }
+
+  .case-body {
+    padding-bottom: 72px;
+  }
+
+  .prose-narrow {
+    max-width: 780px;
+    margin-inline: 0;
+  }
+
+  .case-block {
+    margin-bottom: 48px;
+  }
+
+  .case-block p {
+    margin-top: 16px;
+    color: var(--ink-72);
+    line-height: 1.65;
+  }
+
+  .more-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+
+  .more-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .more-sub {
+    color: var(--ink-50);
+  }
+
+  @media (max-width: 850px) {
+    .case-meta-grid,
+    .more-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

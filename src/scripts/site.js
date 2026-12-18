@@ -1,58 +1,81 @@
-const toggle = document.querySelector('.menu');
+const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#navigation');
-function menu(open) {
+const navRoot = document.querySelector('#floating-nav');
+
+function setMenu(open) {
+  if (!toggle || !nav) return;
   toggle.setAttribute('aria-expanded', String(open));
   toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-  nav.classList.toggle('open', open);
+  nav.hidden = !open;
 }
-toggle.addEventListener('click', () => menu(!nav.classList.contains('open')));
-document.addEventListener('click', (e) => {
-  if (!toggle.contains(e.target)) menu(false);
-});
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && nav.classList.contains('open')) {
-    menu(false);
-    toggle.focus();
-  }
-});
 
+if (toggle && nav) {
+  toggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setMenu(nav.hidden);
+  });
+
+  nav.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (navRoot && !navRoot.contains(e.target)) setMenu(false);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !nav.hidden) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+}
+
+// Motion pause control
 const motion = document.querySelector('#motion-toggle');
 let stopped = navigator.connection?.saveData || false;
 try {
   stopped ||= localStorage.getItem('motion-paused') === 'true';
 } catch {}
+
 function applyMotion() {
   document.body.classList.toggle('motion-paused', stopped);
+  if (!motion) return;
   motion.setAttribute('aria-pressed', String(stopped));
   motion.textContent = stopped ? 'Resume motion' : 'Pause motion';
 }
-applyMotion();
-motion.addEventListener('click', () => {
-  stopped = !stopped;
-  try {
-    localStorage.setItem('motion-paused', String(stopped));
-  } catch {}
-  applyMotion();
-});
 
+applyMotion();
+if (motion) {
+  motion.addEventListener('click', () => {
+    stopped = !stopped;
+    try {
+      localStorage.setItem('motion-paused', String(stopped));
+    } catch {}
+    applyMotion();
+  });
+}
+
+// Scroll reveal
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
   document.body.classList.add('js-motion');
   const reveal = new IntersectionObserver(
     (entries) => {
-      for (const entry of entries)
+      for (const entry of entries) {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
           reveal.unobserve(entry.target);
         }
+      }
     },
-    { threshold: 0.04 },
+    { threshold: 0.05 },
   );
-  for (const el of document.querySelectorAll(
-    '[data-reveal],.card,.event,.phase,.milestone,.page-hero h1,.section-head h2',
-  ))
+  for (const el of document.querySelectorAll('[data-reveal]')) {
     reveal.observe(el);
+  }
 }
 
+// Project filters on /work/
 const filters = document.querySelectorAll('[data-filter]');
 for (const button of filters) {
   button.setAttribute('aria-pressed', String(button.classList.contains('active')));
@@ -66,15 +89,3 @@ for (const button of filters) {
     }
   });
 }
-const contact = document.querySelector('#contact-dialog');
-for (const a of document.querySelectorAll('[data-contact-open]'))
-  a.addEventListener('click', (e) => {
-    if (!contact.showModal) return;
-    e.preventDefault();
-    contact.showModal();
-  });
-contact.addEventListener('click', (e) => {
-  if (e.target !== contact) return;
-  const r = contact.getBoundingClientRect();
-  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) contact.close();
-});

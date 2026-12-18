@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ArrowCta from '../components/ArrowCta.astro';
 import milestones from '../data/milestones.json';
 import roadmap from '../data/roadmap.json';
 ---
@@ -9,61 +10,65 @@ import roadmap from '../data/roadmap.json';
   description="Explore education, professional roles, research and the 28-phase AI study plan of Paladugu Ganesh Naidu."
   path="/space/"
 >
-  <section class="wrap page-hero">
-    <div class="eyebrow">Experience and education</div>
-    <h1>
-      Career <em>milestones</em>
-    </h1>
-    <a class="button dark" style="margin-top:24px" href="/journey/">
-      Read my full journey →
-    </a>
+  <section class="subpage-hero">
+    <div class="container">
+      <div class="subpage-kicker">Experience and education</div>
+      <h1 class="t-sub-h1">Career milestones</h1>
+      <div class="subpage-actions">
+        <a class="pill-btn solid" href="/journey/">Read my full journey →</a>
+      </div>
+    </div>
   </section>
-  <section class="wrap record">
-    <div class="milestone-list">
-      {milestones.map((m, i) => (
-        <a
-          class:list={['milestone', { selected: i === 0 }]}
-          href={m.href}
-          data-milestone={i}
-          aria-current={i === 0 ? 'true' : 'false'}
-        >
-          <span>{m.year}</span>
-          {m.title}
+
+  <section class="hairline-section">
+    <div class="container record-grid">
+      <div class="milestone-list">
+        {milestones.map((m, i) => (
+          <a
+            class:list={['milestone', { selected: i === 0 }]}
+            href={m.href}
+            data-milestone={i}
+            aria-current={i === 0 ? 'true' : 'false'}
+          >
+            <span class="m-year">{m.year}</span>
+            <strong class="m-title">{m.title}</strong>
+          </a>
+        ))}
+      </div>
+
+      <div class="dark-card space-selection" aria-live="polite">
+        <span id="space-year" class="space-year-badge">{milestones[0].year}</span>
+        <h2 id="space-title" class="t-article-h2 space-title">{milestones[0].title}</h2>
+        <p id="space-text" class="t-body space-text">{milestones[0].text}</p>
+        <a id="space-link" class="arrow-cta light" href={milestones[0].href}>
+          <span>Explore this chapter</span>
+          <span class="arrow-box" aria-hidden="true">→</span>
         </a>
-      ))}
-    </div>
-    <div class="space-selection" aria-live="polite">
-      <span id="space-year" class="eyebrow">
-        {milestones[0].year}
-      </span>
-      <h2 id="space-title">{milestones[0].title}</h2>
-      <p id="space-text">{milestones[0].text}</p>
-      <a id="space-link" class="text-link" href={milestones[0].href}>
-        Explore this chapter ↗
-      </a>
+      </div>
     </div>
   </section>
-  <section class="wrap section">
-    <div class="section-head">
-      <h2>
-        AI learning <em>plan</em>
-      </h2>
-      <a class="text-link" href="/roadmap/">
-        Full roadmap ↗
-      </a>
-    </div>
-    <div class="space-roadmap">
-      {roadmap.phases.map((p, i) => (
-        <a href={'/roadmap/#phase-' + i}>
-          <div>
-            <h3>{p.title}</h3>
-            <p>{p.subtitle}</p>
-          </div>
-          <small>{p.badge}</small>
-        </a>
-      ))}
+
+  <section class="hairline-section">
+    <div class="container">
+      <div class="section-header-row">
+        <h2 class="t-section-h2">AI learning plan</h2>
+        <ArrowCta href="/roadmap/" label="Full roadmap" />
+      </div>
+
+      <div class="space-roadmap">
+        {roadmap.phases.map((p, i) => (
+          <a href={'/roadmap/#phase-' + i} class="editorial-card phase-link-card">
+            <div>
+              <h3 class="t-card-h3">{p.title}</h3>
+              <p class="t-small phase-sub">{p.subtitle}</p>
+            </div>
+            <small class="tag-chip">{p.badge}</small>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
+
   <script>
     import milestones from '../data/milestones.json';
     const links = document.querySelectorAll('[data-milestone]');
@@ -86,30 +91,96 @@ import roadmap from '../data/roadmap.json';
     );
   </script>
 </Layout>
+
 <style>
-  .record {
+  .record-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 36px;
     align-items: start;
-    gap: 40px;
   }
+
   .milestone-list {
     display: grid;
-    gap: 8px;
+    gap: 10px;
   }
+
   .milestone {
-    padding: 14px 20px;
-    gap: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
   }
+
+  .milestone.selected,
+  .milestone:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .m-year {
+    font-size: 13px;
+    opacity: 0.65;
+  }
+
+  .m-title {
+    font-size: 20px;
+    font-weight: 600;
+  }
+
   .space-selection {
     position: sticky;
-    top: 112px;
-    background: var(--pale);
+    top: 120px;
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
   }
-  @media (max-width: 800px) {
-    .record {
-      grid-template-columns: 100%;
-      gap: 20px;
+
+  .space-year-badge {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--paper-50);
+  }
+
+  .space-title {
+    color: var(--paper);
+  }
+
+  .space-text {
+    color: var(--paper-90);
+    margin-bottom: 12px;
+  }
+
+  .space-roadmap {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .phase-link-card {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .phase-sub {
+    margin-top: 6px;
+    color: var(--ink-50);
+  }
+
+  @media (max-width: 850px) {
+    .record-grid,
+    .space-roadmap {
+      grid-template-columns: 1fr;
     }
     .space-selection {
       position: static;

@@ -9,88 +9,105 @@ import credentials from '../data/credentials.json';
   description="Ganesh Naidu’s certifications and training in SQL, Python, AI, Linux and cybersecurity, including GitHub Copilot, HackerRank, Cisco and Red Hat."
   path="/certifications/"
 >
-  <section class="wrap page-hero">
-    <div class="eyebrow">Professional development</div>
-    <h1>
-      Certifications and <em>coursework</em>
-    </h1>
-    <div class="actions">
-      <a href={linkedin} class="button">
-        LinkedIn profile ↗
-      </a>
-      <a href={github} class="button">
-        GitHub profile ↗
-      </a>
+  <section class="subpage-hero">
+    <div class="container">
+      <div class="subpage-kicker">Professional development</div>
+      <h1 class="t-sub-h1">
+        Certifications and<br />coursework
+      </h1>
+      <div class="subpage-actions">
+        <a href={linkedin} class="pill-btn solid">LinkedIn profile ↗</a>
+        <a href={github} class="pill-btn">GitHub profile ↗</a>
+      </div>
     </div>
   </section>
-  <div class="wrap ledger">
+
+  <div class="container certs-wrap">
     {credentials.map(({ group, items }) => (
-      <section>
-        <h2>{group}</h2>
+      <section class="hairline-section">
+        <h2 class="t-article-h2 cert-group-title">{group}</h2>
         {items.map(({ issuer, title, date, image }) => (
-          <article data-reveal>
-            <div class="seal">
-              {image ? <img src={image} alt="" loading="lazy" width="56" height="56" /> : issuer.slice(0, 1)}
+          <article class="cert-row" data-reveal>
+            <div class="cert-seal">
+              {image ? (
+                <img src={image} alt="" loading="lazy" width="56" height="56" />
+              ) : (
+                <span>{issuer.slice(0, 1)}</span>
+              )}
             </div>
             <div>
-              <div class="meta">{issuer}</div>
-              <h3>{title}</h3>
+              <div class="cert-issuer">{issuer}</div>
+              <h3 class="t-card-h3">{title}</h3>
             </div>
-            {date && <span>{date}</span>}
+            {date && <span class="t-small cert-date">{date}</span>}
           </article>
         ))}
       </section>
     ))}
   </div>
 </Layout>
+
 <style>
-  .ledger section {
-    padding: 30px 0 55px;
+  .certs-wrap {
+    padding-bottom: 48px;
   }
-  .ledger h2 {
-    margin-bottom: 20px;
+
+  .cert-group-title {
+    margin-bottom: 28px;
   }
-  article {
+
+  .cert-row {
     display: grid;
     grid-template-columns: 56px minmax(0, 1fr) auto;
     align-items: center;
-    gap: 28px;
+    gap: 24px;
     padding: 22px 0;
     border-top: 1px solid var(--line);
   }
-  .seal {
-    background: var(--pale);
+
+  .cert-row:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cert-seal {
     width: 56px;
     height: 56px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #ffffff;
     display: grid;
     place-items: center;
-    font: 700 30px/1 var(--display);
-    border-radius: 12px;
     overflow: hidden;
-    color: var(--accent);
+    font-size: 22px;
+    font-weight: 700;
   }
-  img {
+
+  .cert-seal img {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    background: white;
+    padding: 4px;
   }
-  .meta {
-    margin-bottom: 7px;
+
+  .cert-issuer {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-50);
+    margin-bottom: 4px;
   }
-  h3 {
-    font-size: clamp(28px, 2.4vw, 38px);
+
+  .cert-date {
+    color: var(--ink-50);
   }
-  span {
-    font-size: var(--text-sm);
-    color: var(--muted);
-  }
-  @media (max-width: 650px) {
-    article {
+
+  @media (max-width: 680px) {
+    .cert-row {
       grid-template-columns: 56px minmax(0, 1fr);
-      gap: 8px 14px;
+      gap: 8px 16px;
     }
-    span {
+    .cert-date {
       grid-column: 2;
     }
   }

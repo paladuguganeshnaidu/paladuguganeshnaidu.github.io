@@ -1,7 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Portrait from '../components/Portrait.astro';
+import FlipPortrait from '../components/FlipPortrait.astro';
+import ArrowCta from '../components/ArrowCta.astro';
 import { github, linkedin, email } from '../data/profile';
+
 const profiles = [
   ['GitHub', github],
   ['LinkedIn', linkedin],
@@ -11,6 +13,7 @@ const profiles = [
   ['LeetCode', 'https://leetcode.com/u/paladuguganeshnaidu/'],
   ['Personal blog', 'https://paladuguganesh.blogspot.com/'],
 ];
+
 const roles = [
   [
     'Founder · Developer · Maintainer',
@@ -50,140 +53,194 @@ const roles = [
   description="Meet Paladugu Ganesh Naidu, AI systems and full-stack engineer at ClinchWorks, founder of TuxNest and computer science undergraduate at NCET in Karnataka."
   path="/about/"
 >
-  <section class="wrap page-hero bio">
-    <div>
-      <div class="eyebrow">About me · Bengaluru, India</div>
-      <h1>
-        Paladugu <br />
-        Ganesh <em>Naidu</em>
-      </h1>
-      <p class="lead">
-        I build AI applications and developer tools. I’m particularly interested in what happens between a
-        model suggesting a change and someone deciding to trust it.
-      </p>
-      <p class="lead">
-        I founded TuxNest to let developers work with models on their own hardware. My background in web
-        security, including responsible disclosure, shapes how I design approvals and handle project data.
-      </p>
-      <div class="actions">
-        <a class="button dark" href="/journey/">
-          My journey →
-        </a>
-        <a class="button" href="/resume/">
-          View résumé ↗
-        </a>
+  <section class="subpage-hero">
+    <div class="container about-hero-grid">
+      <div>
+        <div class="subpage-kicker">About me · Bengaluru, India</div>
+        <h1 class="t-sub-h1">
+          Paladugu<br />Ganesh Naidu
+        </h1>
+        <p class="subpage-lead about-lead">
+          I build AI applications and developer tools. I’m particularly interested in what happens
+          between a model suggesting a change and someone deciding to trust it.
+        </p>
+        <p class="subpage-lead">
+          I founded TuxNest to let developers work with models on their own hardware. My background
+          in web security, including responsible disclosure, shapes how I design approvals and
+          handle project data.
+        </p>
+        <div class="subpage-actions">
+          <a class="pill-btn solid" href="/journey/">My journey →</a>
+          <a class="pill-btn" href="/resume/">View résumé ↗</a>
+        </div>
+      </div>
+
+      <div class="about-portrait">
+        <FlipPortrait variant="bio" priority />
       </div>
     </div>
-    <Portrait />
   </section>
-  <section class="wrap section education">
-    <div data-reveal>
-      <div class="eyebrow">Education · September 2024 – 2028</div>
-      <h2>
-        B.Tech in <em>Computer Science</em>
-      </h2>
-      <p>Nagarjuna College of Engineering and Technology, Karnataka</p>
+
+  <section class="hairline-section">
+    <div class="container education-grid">
+      <div data-reveal>
+        <div class="subpage-kicker">Education · September 2024 – 2028</div>
+        <h2 class="t-article-h2">B.Tech in Computer Science</h2>
+        <p class="t-body edu-school">Nagarjuna College of Engineering and Technology, Karnataka</p>
+      </div>
+
+      <div data-reveal>
+        <div class="subpage-kicker">Languages</div>
+        <dl class="lang-list">
+          {[
+            ['Telugu', 'Native or bilingual'],
+            ['English', 'Full professional'],
+            ['Kannada', 'Professional working'],
+            ['Hindi', 'Limited working'],
+          ].map(([language, level]) => (
+            <div>
+              <dt>{language}</dt>
+              <dd>{level}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </div>
-    <div data-reveal>
-      <div class="eyebrow">Languages</div>
-      <dl>
-        {[
-          ['Telugu', 'Native or bilingual'],
-          ['English', 'Full professional'],
-          ['Kannada', 'Professional working'],
-          ['Hindi', 'Limited working'],
-        ].map(([language, level]) => (
+  </section>
+
+  <section class="hairline-section">
+    <div class="container">
+      <div class="section-header-row">
+        <h2 class="t-section-h2">Work and leadership</h2>
+      </div>
+
+      {roles.map(([date, title, text, link]) => (
+        <article class="role-row" data-reveal>
+          <div class="t-small role-date">{date}</div>
           <div>
-            <dt>{language}</dt>
-            <dd>{level}</dd>
+            <h3 class="t-card-h3">
+              <a href={link}>{title} ↗</a>
+            </h3>
+            <p class="t-body role-copy">{text}</p>
           </div>
-        ))}
-      </dl>
-    </div>
-  </section>
-  <section class="wrap section">
-    <div class="section-head">
-      <h2>
-        Work and <em>leadership</em>
-      </h2>
-    </div>
-    {roles.map(([date, title, text, link]) => (
-      <article class="event">
-        <div class="meta">{date}</div>
-        <div>
-          <h3>
-            <a href={link}>{title} ↗</a>
-          </h3>
-          <p>{text}</p>
-        </div>
-      </article>
-    ))}
-  </section>
-  <section class="wrap section" id="contact">
-    <div class="eyebrow">Contact</div>
-    <h2>
-      Find me <em>online</em>
-    </h2>
-    <div class="profiles">
-      {profiles.map(([name, url]) => (
-        <a href={url}>{name} ↗</a>
+        </article>
       ))}
     </div>
-    <a class="button" href={email} data-contact-open>
-      Contact me ↗
-    </a>
+  </section>
+
+  <section class="hairline-section" id="contact">
+    <div class="container">
+      <div class="subpage-kicker">Contact</div>
+      <h2 class="t-section-h2">Find me online</h2>
+      <div class="profiles-row">
+        {profiles.map(([label, url]) => (
+          <a href={url} class="profile-pill">
+            {label} ↗
+          </a>
+        ))}
+      </div>
+      <div class="about-contact-cta">
+        <ArrowCta href={email} label="Email paladuguganeshnaidu@gmail.com" />
+      </div>
+    </div>
   </section>
 </Layout>
+
 <style>
-  .bio,
-  .education {
+  .about-hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 400px);
+    gap: 56px;
     align-items: center;
-    gap: 7%;
   }
-  .bio h1 {
-    font-size: clamp(52px, 6.6vw, 104px);
+
+  .about-lead {
+    color: var(--ink);
   }
-  .bio .lead {
-    font-size: var(--text-lg);
+
+  .about-portrait {
+    display: flex;
+    justify-content: center;
   }
-  .education,
-  #contact {
-    border-top: 1px solid var(--line);
+
+  .education-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px;
+    align-items: start;
   }
-  .education p {
-    margin-top: 16px;
+
+  .edu-school {
+    margin-top: 14px;
+    color: var(--ink-72);
   }
-  dl {
-    margin: 0;
-  }
-  dl div {
+
+  .lang-list div {
     display: flex;
     justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 4px 16px;
-    padding: 10px 0;
+    gap: 16px;
+    padding: 12px 0;
     border-bottom: 1px solid var(--line);
   }
-  dd {
-    margin: 0;
-    color: var(--muted);
+
+  .lang-list dt {
+    font-weight: 600;
   }
-  .profiles {
+
+  .lang-list dd {
+    color: var(--ink-50);
+  }
+
+  .role-row {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 24px;
+    padding: 32px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .role-row:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .role-date {
+    color: var(--ink-50);
+  }
+
+  .role-copy {
+    margin-top: 10px;
+    color: var(--ink-72);
+    max-width: 62ch;
+  }
+
+  .profiles-row {
     display: flex;
-    gap: 18px 28px;
     flex-wrap: wrap;
-    padding-block: 34px;
+    gap: 12px;
+    margin-block: 32px;
   }
-  @media (max-width: 800px) {
-    .bio,
-    .education {
-      grid-template-columns: 100%;
-      gap: 48px;
-    }
-    .education {
-      margin-top: 34px;
+
+  .profile-pill {
+    padding: 10px 18px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    font-size: 16px;
+    font-weight: 500;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .profile-pill:hover {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  @media (max-width: 900px) {
+    .about-hero-grid,
+    .education-grid,
+    .role-row {
+      grid-template-columns: 1fr;
     }
   }
 </style>

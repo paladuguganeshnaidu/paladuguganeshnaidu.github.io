@@ -1,57 +1,35 @@
 ---
 import { years } from '../data/journey';
 import Icon from './Icon.astro';
-const { summary = false } = Astro.props;
 ---
 
-{summary ? (
-  <section class="wrap section overview" id="journey">
-    <div class="section-head">
-      <h2>
-        My <em>journey</em>
-      </h2>
-      <a class="link" href="/journey/">
-        Full timeline <Icon name="upRight" size={16} />
-      </a>
-    </div>
-    <div class="years">
-      {years.map(({ id, label, period, title, lead }) => (
-        <a href={'/journey/#' + id} data-reveal>
-          <span class="meta">
-            {label} · {period}
-          </span>
-          <h3>{title}</h3>
-          <p>{lead}</p>
-          <Icon name="upRight" size={18} />
-        </a>
-      ))}
-    </div>
-  </section>
-) : (
-  <section class="wrap journal">
-    <nav aria-label="B.Tech years">
+<section class="hairline-section journal">
+  <div class="container journal-grid">
+    <nav aria-label="B.Tech years" class="journal-nav">
       {years.map(({ id, label, period }) => (
         <a href={'#' + id}>
-          {label}
+          <span>{label}</span>
           <small>{period}</small>
         </a>
       ))}
     </nav>
+
     <div class="chapters">
       {years.map(({ id, label, period, title, entries }) => (
         <section class="chapter" id={id}>
-          <div class="eyebrow">
+          <div class="subpage-kicker">
             {label} · {period}
           </div>
-          <h2>{title}</h2>
+          <h2 class="t-article-h2 chapter-title">{title}</h2>
+
           {entries.map(([date, heading, copy, ...links]) => (
-            <article data-reveal>
-              <div class="date">{date}</div>
-              <h3>{heading}</h3>
-              <p>{copy}</p>
-              <div class="sources">
+            <article class="chapter-entry" data-reveal>
+              <div class="entry-date">{date}</div>
+              <h3 class="t-card-h3">{heading}</h3>
+              <p class="t-body entry-copy">{copy}</p>
+              <div class="entry-links">
                 {links.map(([text, url]) => (
-                  <a class="link" href={url}>
+                  <a class="entry-link" href={url}>
                     {text}
                     <Icon name="upRight" size={14} />
                   </a>
@@ -62,8 +40,9 @@ const { summary = false } = Astro.props;
         </section>
       ))}
     </div>
-  </section>
-)}
+  </div>
+</section>
+
 <script>
   const chapters = document.querySelectorAll('.chapter');
   if (chapters.length) {
@@ -92,183 +71,133 @@ const { summary = false } = Astro.props;
     window.addEventListener('resize', update);
   }
 </script>
+
 <style>
-  .overview {
-    padding-block: 70px 92px;
-  }
-  .years {
+  .journal-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
   }
-  .years a {
-    position: relative;
-    overflow-wrap: break-word;
-    padding: 34px 30px 64px;
-    background: #f6efde;
-    border: 1px solid #90773f1c;
-    border-radius: 14px;
-  }
-  .years a:nth-child(2) {
-    background: #eaf1eb;
-    animation-delay: 0.08s;
-  }
-  .years a:nth-child(3) {
-    background: var(--blush);
-    animation-delay: 0.16s;
-  }
-  .years :global(svg) {
-    position: absolute;
-    bottom: 26px;
-    right: 28px;
-    color: var(--accent);
-    transition: transform 0.35s;
-  }
-  .years a:hover :global(svg) {
-    transform: translate(4px, -4px);
-  }
-  .years h3 {
-    margin: 26px 0 14px;
-    font-size: clamp(32px, 2.6vw, 42px);
-  }
-  .years p {
-    font-size: var(--text-base);
-  }
-  .meta {
-    font-size: var(--text-xs);
-    letter-spacing: 0.12em;
-  }
-  .journal {
-    display: grid;
-    grid-template-columns: minmax(0, 24%) minmax(0, 1fr);
-    gap: 9%;
-    padding-block: 45px;
-  }
-  .journal nav {
+
+  .journal-nav {
     position: sticky;
-    top: calc(var(--header-height) + 28px);
-    align-self: start;
+    top: 120px;
   }
-  .journal nav a {
+
+  .journal-nav a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    color: var(--muted);
-    border-top: 1px solid var(--line);
+    gap: 10px;
     padding: 18px 0;
-    font-size: var(--text-base);
-    flex-wrap: wrap;
+    border-top: 1px solid var(--line);
+    color: var(--ink-50);
+    font-size: 18px;
+    font-weight: 500;
+    transition: color 0.2s ease;
   }
-  .journal nav a:is(:hover, [aria-current='location']) {
-    color: var(--accent);
-    font-weight: 700;
-    border-color: var(--gold);
+
+  .journal-nav a:last-child {
+    border-bottom: 1px solid var(--line);
   }
-  .journal small {
-    font-size: var(--text-xs);
-    overflow-wrap: anywhere;
+
+  .journal-nav small {
+    font-size: 13px;
   }
+
+  .journal-nav a:is(:hover, [aria-current='location']) {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
   .chapter {
     padding-bottom: 72px;
+    scroll-margin-top: 132px;
   }
-  .chapter h2 {
-    margin-bottom: 38px;
+
+  .chapter-title {
+    margin-bottom: 36px;
   }
-  article {
-    padding: 0 0 45px 36px;
-    position: relative;
+
+  .chapter-entry {
+    padding: 0 0 42px 32px;
     border-left: 1px solid var(--line);
+    position: relative;
   }
-  article:before {
+
+  .chapter-entry::before {
     content: '';
     position: absolute;
     left: -5px;
     top: 6px;
     width: 9px;
     height: 9px;
-    transform: rotate(45deg);
-    background: var(--gold);
+    border-radius: 50%;
+    background: var(--ink);
   }
-  article:last-child {
+
+  .chapter-entry:last-child {
     border-color: transparent;
     padding-bottom: 0;
   }
-  article h3 {
-    margin: 10px 0 12px;
+
+  .entry-date {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-50);
+    margin-bottom: 8px;
   }
-  article p {
-    line-height: 1.8;
-    max-width: 65ch;
+
+  .chapter-entry h3 {
+    margin-bottom: 10px;
   }
-  .date {
-    color: var(--accent);
-    font-size: var(--text-sm);
-    font-weight: 700;
+
+  .entry-copy {
+    color: var(--ink-72);
+    max-width: 64ch;
+    line-height: 1.6;
   }
-  .sources {
+
+  .entry-links {
     display: flex;
-    gap: 16px;
     flex-wrap: wrap;
+    gap: 16px;
     margin-top: 14px;
   }
-  .link:hover {
-    color: var(--text);
+
+  .entry-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
-  @media (max-width: 950px) {
-    .journal {
-      grid-template-columns: 100%;
-      gap: 34px;
-      padding-block: 15px;
+
+  @media (max-width: 920px) {
+    .journal-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
     }
-    .journal nav {
-      top: var(--header-height);
+    .journal-nav {
+      position: static;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      background: var(--bg);
-      z-index: 3;
+      gap: 10px;
     }
-    .journal nav a {
-      display: grid;
-      font-size: var(--text-sm);
-      align-content: start;
-      gap: 2px;
-      padding: 12px 0;
+    .journal-nav a {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #ffffff;
+      font-size: 15px;
     }
-    .journal small {
-      font-size: var(--text-xs);
-    }
-    .chapter {
-      scroll-margin-top: 88px;
-    }
-    .years {
-      grid-template-columns: 1fr;
-    }
-    .years a {
-      padding: 24px 40px 30px 24px;
-    }
-    .years h3 {
-      margin: 15px 0;
-    }
-    .years :global(svg) {
-      top: 26px;
-      right: 20px;
-    }
-    article {
-      padding-left: 22px;
-    }
-    .overview {
-      padding-block: 50px;
-    }
-  }
-  @media (max-width: 400px) {
-    .section-head {
-      gap: 8px;
-    }
-    .section-head a {
-      font-size: var(--text-sm);
-      gap: 4px;
+    .chapter-entry {
+      padding-left: 20px;
     }
   }
 </style>
