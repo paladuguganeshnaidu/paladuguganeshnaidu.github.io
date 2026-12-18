@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { github, linkedin, email } from '../data/profile';
 ---
 
 <Layout
@@ -12,7 +13,8 @@ import Layout from '../layouts/Layout.astro';
       <div class="subpage-kicker">Profile / Resume</div>
       <h1 class="t-sub-h1">My résumé</h1>
       <p class="subpage-lead">
-        My education, professional experience and selected projects in a two-page PDF.
+        Education, engineering roles, selected AI &amp; full-stack projects, and credentials—readable
+        inline or available as a two-page PDF.
       </p>
       <div class="subpage-actions">
         <a class="pill-btn solid" href="/resume/Paladugu-Ganesh-Naidu-Resume.pdf" download>
@@ -22,7 +24,7 @@ import Layout from '../layouts/Layout.astro';
           class="pill-btn"
           href="/resume/Paladugu-Ganesh-Naidu-Resume.pdf"
           target="_blank"
-          rel="noopener"
+          rel="noopener noreferrer"
         >
           Open PDF ↗
         </a>
@@ -30,31 +32,319 @@ import Layout from '../layouts/Layout.astro';
     </div>
   </section>
 
-  <section class="container resume-preview">
-    <object
-      data="/resume/Paladugu-Ganesh-Naidu-Resume.pdf"
-      type="application/pdf"
-      aria-label="Ganesh Naidu resume"
-    >
-      <p>
-        Your browser can open the{' '}
-        <a href="/resume/Paladugu-Ganesh-Naidu-Resume.pdf">resume PDF here</a>.
-      </p>
-    </object>
+  <!-- Scannable Inline HTML Résumé matching the PDF content -->
+  <section class="container resume-sheet-wrap">
+    <div class="resume-sheet">
+      <aside class="resume-sidebar dark-card">
+        <div>
+          <h2 class="r-side-heading">Contact</h2>
+          <ul class="r-side-list">
+            <li>Bengaluru, Karnataka, India</li>
+            <li><a href={email}>paladuguganeshnaidu@gmail.com</a></li>
+            <li><a href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href={github} target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+            <li><a href="https://paladuguganesh.blogspot.com/" target="_blank" rel="noopener noreferrer">Technical Blog ↗</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="r-side-heading">Top Skills</h2>
+          <ul class="r-side-list">
+            <li>AI Systems &amp; Local LLMs</li>
+            <li>Full-Stack Engineering</li>
+            <li>Event Planning &amp; Leadership</li>
+            <li>Collaboration &amp; Security</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="r-side-heading">Languages</h2>
+          <ul class="r-side-list">
+            <li>Telugu (Native or Bilingual)</li>
+            <li>English (Full Professional)</li>
+            <li>Kannada (Professional Working)</li>
+            <li>Hindi (Limited Working)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="r-side-heading">Selected Certifications</h2>
+          <ul class="r-side-list">
+            <li>GitHub Copilot Certified</li>
+            <li>SQL (Advanced) — HackerRank</li>
+            <li>Gemini Certified University Student</li>
+            <li>Cisco Ethical Hacker &amp; C Essentials 1</li>
+            <li>Hackviser CORE &amp; MongoDB Indexes</li>
+          </ul>
+        </div>
+      </aside>
+
+      <div class="resume-main">
+        <div class="r-header">
+          <h2>Paladugu Ganesh Naidu</h2>
+          <p class="r-headline">
+            AI Systems &amp; Full-Stack Engineer @ ClinchWorks | Founder of TuxNest | GenAI, RAG
+            &amp; Applied ML | Red Hat Student Ambassador
+          </p>
+        </div>
+
+        <div class="r-block">
+          <h3>Summary</h3>
+          <p>
+            AI systems and full-stack engineer focused on taking ideas from prototype to deployed
+            product. Building across generative AI, applied machine learning, APIs, and web
+            applications with security and reliability built in. Selected work includes{' '}
+            <strong>TuxNest</strong> (local-first hybrid AI coding agent with remote GPU),{' '}
+            <strong>GNCore</strong> (Markdown-driven AI workflow framework on PyPI),{' '}
+            <strong>Hybrid RAG API</strong> (FastAPI + Ollama), <strong>CloudCostAI</strong>,{' '}
+            <strong>LoanApprovalAI</strong>, security tooling (<strong>NmapAnalyzer</strong> &amp;{' '}
+            <strong>ReconX</strong>), and <strong>3D ULPIN</strong> cadastre research.
+          </p>
+        </div>
+
+        <div class="r-block">
+          <h3>Experience</h3>
+
+          <div class="r-role">
+            <div class="r-role-head">
+              <strong>TuxNest · Founder, Creator &amp; Lead Developer</strong>
+              <span>2026 – Present</span>
+            </div>
+            <p>
+              Built India’s first plug and play hybrid AI coding agent across VS Code and Windows
+              Desktop supporting local Ollama models and user-managed remote GPU inference via SSH.
+            </p>
+          </div>
+
+          <div class="r-role">
+            <div class="r-role-head">
+              <strong>ClinchWorks · AI Systems &amp; Full-Stack Engineer</strong>
+              <span>April 2026 – Present · Bengaluru</span>
+            </div>
+            <ul>
+              <li>
+                Built and deployed full-stack products including ClinchWorks, VoiceOMagic, and
+                Samartha Gamana Infra across frontend, backend APIs, authentication, databases, and
+                cloud/VPS deployment.
+              </li>
+              <li>
+                Integrated AI assistants, GenAI workflows, automation, and LLM-powered features with
+                security-first testing across the development lifecycle.
+              </li>
+            </ul>
+          </div>
+
+          <div class="r-role">
+            <div class="r-role-head">
+              <strong>ToriiMinds · Trainee</strong>
+              <span>August 2025 – Present · Karnataka</span>
+            </div>
+            <p>Engineering training alongside undergraduate computer science studies.</p>
+          </div>
+
+          <div class="r-role">
+            <div class="r-role-head">
+              <strong>Google · Google Student Ambassador (Top 46 of 4,000+)</strong>
+              <span>May 2026 – July 2026 · Bengaluru</span>
+            </div>
+            <p>
+              Organized campus workshops, events, and peer learning sessions around Google
+              technologies.
+            </p>
+          </div>
+
+          <div class="r-role">
+            <div class="r-role-head">
+              <strong>Red Hat · Red Hat Student Ambassador</strong>
+              <span>Current · Campus Leadership</span>
+            </div>
+            <p>Student technical leadership complementing Linux and Python coursework.</p>
+          </div>
+        </div>
+
+        <div class="r-block">
+          <h3>Education</h3>
+          <div class="r-role">
+            <div class="r-role-head">
+              <strong>Nagarjuna College of Engineering and Technology</strong>
+              <span>September 2024 – 2028</span>
+            </div>
+            <p>B.Tech in Computer Science · Bengaluru / Karnataka, India</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <details class="pdf-toggle">
+      <summary>View original 2-page PDF embed (desktop browsers with PDF plugin)</summary>
+      <div class="resume-preview">
+        <object
+          data="/resume/Paladugu-Ganesh-Naidu-Resume.pdf"
+          type="application/pdf"
+          aria-label="Ganesh Naidu resume"
+        >
+          <p>
+            Your browser cannot render inline PDFs.{' '}
+            <a href="/resume/Paladugu-Ganesh-Naidu-Resume.pdf" target="_blank" rel="noopener noreferrer">
+              Open the resume PDF directly ↗
+            </a>
+          </p>
+        </object>
+      </div>
+    </details>
   </section>
 </Layout>
 
 <style>
+  .resume-sheet-wrap {
+    padding-bottom: 84px;
+  }
+
+  .resume-sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .resume-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 32px 26px;
+  }
+
+  .r-side-heading {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--paper-50);
+    margin-bottom: 10px;
+  }
+
+  .r-side-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    font-size: 15px;
+    color: var(--paper-90);
+  }
+
+  .r-side-list a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .resume-main {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .r-header h2 {
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .r-headline {
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink-50);
+  }
+
+  .r-block {
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+    display: grid;
+    gap: 14px;
+  }
+
+  .r-block h3 {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-50);
+  }
+
+  .r-block p,
+  .r-block li {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink-72);
+  }
+
+  .r-role {
+    display: grid;
+    gap: 6px;
+  }
+
+  .r-role-head {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    font-size: 17px;
+  }
+
+  .r-role-head strong {
+    color: var(--ink);
+  }
+
+  .r-role-head span {
+    font-size: 14px;
+    color: var(--ink-50);
+  }
+
+  .r-role ul {
+    margin: 4px 0 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 6px;
+  }
+
+  .pdf-toggle {
+    margin-top: 28px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #ffffff;
+    overflow: hidden;
+  }
+
+  .pdf-toggle summary {
+    padding: 18px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
   .resume-preview {
-    padding-bottom: 80px;
+    padding: 0 24px 24px;
   }
 
   .resume-preview object {
     display: block;
     width: 100%;
-    height: 85vh;
-    border-radius: 16px;
+    height: 75vh;
+    border-radius: 12px;
     border: 1px solid var(--line);
-    background: #ffffff;
+  }
+
+  @media (max-width: 900px) {
+    .resume-sheet {
+      grid-template-columns: 1fr;
+    }
+    .resume-main {
+      padding: 24px;
+    }
   }
 </style>

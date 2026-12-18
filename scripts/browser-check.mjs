@@ -235,10 +235,10 @@ try {
   assert(await page.getByRole('heading', { name: /TuxNest/ }).isVisible());
   assert(await page.getByText('Creator · Owner · Lead Developer', { exact: true }).isVisible());
   assert.equal(await page.getByRole('link', { name: 'View source repository ↗' }).count(), 1);
-  await page.locator('a[href="#remote"]').click();
+  await page.locator('[data-mode="remote"]').click();
   assert(await page.locator('#remote').isVisible());
   assert(await page.locator('#local').isHidden());
-  await page.locator('a[href="#local"]').click();
+  await page.locator('[data-mode="local"]').click();
   assert(await page.locator('#local').isVisible());
 
   await page.goto('http://127.0.0.1:4321/lomvren/');

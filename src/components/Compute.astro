@@ -14,19 +14,35 @@ import ArrowCta from './ArrowCta.astro';
         workflow for reviewing changes.
       </p>
 
-      <div class="modes" role="group" aria-label="Explore inference options">
-        <a href="#local" aria-controls="local">Local model</a>
-        <a href="#remote" aria-controls="remote">Remote GPU</a>
+      <div class="modes" role="tablist" aria-label="Explore inference options">
+        <button
+          type="button"
+          role="tab"
+          data-mode="local"
+          aria-controls="local"
+          aria-selected="true"
+        >
+          Local model
+        </button>
+        <button
+          type="button"
+          role="tab"
+          data-mode="remote"
+          aria-controls="remote"
+          aria-selected="false"
+        >
+          Remote GPU
+        </button>
       </div>
 
-      <p id="local" class="t-body mode-desc">
+      <div id="local" role="tabpanel" class="t-body mode-desc">
         Run Ollama on your computer. Your prompts and project context stay on the machine for
         inference.
-      </p>
-      <p id="remote" class="t-body mode-desc" hidden>
+      </div>
+      <div id="remote" role="tabpanel" class="t-body mode-desc" hidden>
         Connect over SSH to a GPU host you control. Prompts and selected context go to that host
         for inference.
-      </p>
+      </div>
 
       <ArrowCta href="/tuxnest/" label="Explore TuxNest" />
     </div>
@@ -49,25 +65,22 @@ import ArrowCta from './ArrowCta.astro';
 <script>
   const compute = document.querySelector('.compute-section');
   if (compute) {
-    const links = compute.querySelectorAll('.modes a');
-    function selectMode(id) {
-      for (const link of links) {
-        const active = link.hash === id;
-        link.setAttribute('aria-current', String(active));
-        const target = compute.querySelector(link.hash);
+    const tabs = compute.querySelectorAll('[data-mode]');
+    function selectMode(mode) {
+      for (const tab of tabs) {
+        const active = tab.dataset.mode === mode;
+        tab.setAttribute('aria-selected', String(active));
+        const target = compute.querySelector('#' + tab.dataset.mode);
         if (target) target.hidden = !active;
       }
-      compute.classList.toggle('remote', id === '#remote');
+      compute.classList.toggle('remote', mode === 'remote');
       const lastLabel = compute.querySelector('.plate:last-child span');
-      if (lastLabel) lastLabel.textContent = id === '#remote' ? 'Remote GPU' : 'Local compute';
+      if (lastLabel) lastLabel.textContent = mode === 'remote' ? 'Remote GPU' : 'Local compute';
     }
-    for (const link of links) {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        selectMode(link.hash);
-      });
+    for (const tab of tabs) {
+      tab.addEventListener('click', () => selectMode(tab.dataset.mode));
     }
-    selectMode(location.hash === '#remote' ? '#remote' : '#local');
+    selectMode(location.hash === '#remote' ? 'remote' : 'local');
   }
 </script>
 
@@ -94,7 +107,7 @@ import ArrowCta from './ArrowCta.astro';
     background: #ffffff;
   }
 
-  .modes a {
+  .modes button {
     padding: 8px 16px;
     border-radius: 8px;
     font-size: 15px;
@@ -103,7 +116,7 @@ import ArrowCta from './ArrowCta.astro';
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 
-  .modes a[aria-current='true'] {
+  .modes button[aria-selected='true'] {
     background: var(--ink);
     color: var(--paper);
   }

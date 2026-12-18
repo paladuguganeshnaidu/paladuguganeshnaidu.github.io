@@ -22,17 +22,17 @@ import roadmap from '../data/roadmap.json';
 
   <section class="hairline-section">
     <div class="container record-grid">
-      <div class="milestone-list">
+      <div class="milestone-list" role="group" aria-label="Career milestones">
         {milestones.map((m, i) => (
-          <a
+          <button
+            type="button"
             class:list={['milestone', { selected: i === 0 }]}
-            href={m.href}
             data-milestone={i}
-            aria-current={i === 0 ? 'true' : 'false'}
+            aria-pressed={i === 0 ? 'true' : 'false'}
           >
             <span class="m-year">{m.year}</span>
             <strong class="m-title">{m.title}</strong>
-          </a>
+          </button>
         ))}
       </div>
 
@@ -40,7 +40,7 @@ import roadmap from '../data/roadmap.json';
         <span id="space-year" class="space-year-badge">{milestones[0].year}</span>
         <h2 id="space-title" class="t-article-h2 space-title">{milestones[0].title}</h2>
         <p id="space-text" class="t-body space-text">{milestones[0].text}</p>
-        <a id="space-link" class="arrow-cta light" href={milestones[0].href}>
+        <a id="space-link" class="arrow-cta light is-internal" href={milestones[0].href}>
           <span>Explore this chapter</span>
           <span class="arrow-box" aria-hidden="true">→</span>
         </a>
@@ -71,14 +71,12 @@ import roadmap from '../data/roadmap.json';
 
   <script>
     import milestones from '../data/milestones.json';
-    const links = document.querySelectorAll('[data-milestone]');
-    links.forEach((link, i) =>
-      link.addEventListener('click', (event) => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        for (const a of links) {
-          a.classList.toggle('selected', a === link);
-          a.setAttribute('aria-current', String(a === link));
+    const buttons = document.querySelectorAll('[data-milestone]');
+    buttons.forEach((btn, i) =>
+      btn.addEventListener('click', () => {
+        for (const b of buttons) {
+          b.classList.toggle('selected', b === btn);
+          b.setAttribute('aria-pressed', String(b === btn));
         }
         const m = milestones[i];
         document.querySelector('#space-year').textContent = m.year;
@@ -97,7 +95,7 @@ import roadmap from '../data/roadmap.json';
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     gap: 36px;
-    align-items: start;
+    align-items: stretch;
   }
 
   .milestone-list {
@@ -106,6 +104,8 @@ import roadmap from '../data/roadmap.json';
   }
 
   .milestone {
+    width: 100%;
+    text-align: left;
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -125,7 +125,7 @@ import roadmap from '../data/roadmap.json';
 
   .m-year {
     font-size: 13px;
-    opacity: 0.65;
+    opacity: 0.75;
   }
 
   .m-title {
@@ -136,6 +136,7 @@ import roadmap from '../data/roadmap.json';
   .space-selection {
     position: sticky;
     top: 120px;
+    align-self: start;
     padding: 36px;
     display: flex;
     flex-direction: column;

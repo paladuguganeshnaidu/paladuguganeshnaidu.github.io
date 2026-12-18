@@ -29,7 +29,7 @@ import roadmap from '../../data/roadmap.json';
     <div class="container roadmap-list">
       {roadmap.phases.map((p, i) => (
         <details id={'phase-' + i} class:list={['phase', p.status]} open={p.status === 'current'}>
-          <summary>
+          <summary aria-expanded={p.status === 'current' ? 'true' : 'false'}>
             <span class="phase-number">{String(i).padStart(2, '0')}</span>
             <span>
               <h2>{p.title}</h2>
@@ -43,6 +43,16 @@ import roadmap from '../../data/roadmap.json';
       ))}
     </div>
   </section>
+
+  <script>
+    document.querySelectorAll('details.phase').forEach((details) => {
+      const summary = details.querySelector('summary');
+      if (!summary) return;
+      details.addEventListener('toggle', () => {
+        summary.setAttribute('aria-expanded', String(details.open));
+      });
+    });
+  </script>
 </Layout>
 
 <style>

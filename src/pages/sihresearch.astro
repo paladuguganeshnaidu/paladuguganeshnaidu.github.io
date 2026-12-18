@@ -4,14 +4,112 @@ import ArrowCta from '../components/ArrowCta.astro';
 import pages from '../data/pages.json';
 import { github } from '../data/profile';
 
-const rawHtml = pages.sihresearch.html;
-// Strip the top header/h1/lead inside pages.sihresearch.html? Wait - let's check:
-// sihresearch.html starts with `<article class="wrap research-paper"><div class="eyebrow">RESEARCH / BLUEPRINT</div><h1>3D ULPIN<br/><em>Mapping System.</em></h1><p class="lead">...</p><div class="author-block">...`
-// If we keep only 1 <h1> on the page (required by verify.mjs!), we can extract the body starting from `<div class="author-block">`!
 const splitMarker = '<div class="author-block">';
-const bodyContent = rawHtml.includes(splitMarker)
-  ? rawHtml.slice(rawHtml.indexOf(splitMarker)).replace(/<\/article>\s*$/, '')
-  : rawHtml;
+let bodyContent = pages.sihresearch.html.includes(splitMarker)
+  ? pages.sihresearch.html.slice(pages.sihresearch.html.indexOf(splitMarker)).replace(/<\/article>\s*$/, '')
+  : pages.sihresearch.html;
+
+const svgFig1 = `<div class="figure svg-figure" role="img" aria-label="Fig. 1 Conceptual hierarchy diagram from 2D ULPIN to 3D building, floors, units, underground infrastructure, and air-space">
+  <svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#111"/></marker></defs>
+    <path d="M210 135 C255 135, 255 48, 300 48" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a1)"/>
+    <path d="M210 135 L300 135" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a1)"/>
+    <path d="M210 135 C255 135, 255 222, 300 222" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a1)"/>
+    <path d="M475 48 L508 48" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a1)"/>
+    <path d="M600 48 L628 48" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a1)"/>
+    <rect x="16" y="108" width="194" height="54" rx="10" fill="#111"/><text x="113" y="139" text-anchor="middle" fill="#faf7f3" font-size="13" font-weight="600">Existing 2D Parcel (ULPIN)</text>
+    <rect x="302" y="21" width="173" height="54" rx="10" fill="#faf7f3" stroke="#111" stroke-width="1.5"/><text x="388" y="52" text-anchor="middle" fill="#111" font-size="13" font-weight="600">Building Volume</text>
+    <rect x="510" y="21" width="90" height="54" rx="10" fill="#faf7f3" stroke="#111" stroke-width="1.5"/><text x="555" y="52" text-anchor="middle" fill="#111" font-size="13" font-weight="600">Floor Level</text>
+    <rect x="630" y="21" width="114" height="54" rx="10" fill="#111"/><text x="687" y="52" text-anchor="middle" fill="#faf7f3" font-size="13" font-weight="600">Unit (VPRID)</text>
+    <rect x="302" y="108" width="210" height="54" rx="10" fill="#faf7f3" stroke="#111" stroke-width="1.5"/><text x="407" y="139" text-anchor="middle" fill="#111" font-size="13" font-weight="600">Underground Infrastructure</text>
+    <rect x="302" y="195" width="210" height="54" rx="10" fill="#faf7f3" stroke="#111" stroke-width="1.5"/><text x="407" y="226" text-anchor="middle" fill="#111" font-size="13" font-weight="600">Air-Space / Tower Rights</text>
+  </svg>
+</div>`;
+
+const svgFig2 = `<div class="figure svg-figure" role="img" aria-label="Fig. 2 Five-tier system architecture diagram">
+  <svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#111"/></marker></defs>
+    <rect x="16" y="14" width="728" height="54" rx="10" fill="#111"/>
+    <text x="32" y="36" fill="#faf7f3" font-size="11" font-weight="700">TIER 1 · PRESENTATION</text>
+    <text x="32" y="55" fill="#faf7f3" font-size="13">2D Map (MapLibre)  •  3D Viewer (CesiumJS / 3D Tiles)  •  Surveyor Validation Portal  •  Query Portal</text>
+    <path d="M380 68 L380 86" stroke="#111" stroke-width="1.6" marker-end="url(#a2)"/>
+    <rect x="16" y="88" width="728" height="52" rx="10" fill="#faf7f3" stroke="#111" stroke-width="1.5"/>
+    <text x="32" y="109" fill="#111" font-size="11" font-weight="700">TIER 2 · API &amp; GATEWAY</text>
+    <text x="32" y="128" fill="#111" font-size="13">FastAPI REST / gRPC  •  OAuth2 / JWT Auth  •  3D Asset Streaming  •  Async Job Dispatch</text>
+    <path d="M380 140 L380 158" stroke="#111" stroke-width="1.6" marker-end="url(#a2)"/>
+    <rect x="16" y="160" width="728" height="52" rx="10" fill="#faf7f3" stroke="#111" stroke-width="1.5"/>
+    <text x="32" y="181" fill="#111" font-size="11" font-weight="700">TIER 3 · ASYNC GPU WORKERS (REDIS / CELERY)</text>
+    <text x="32" y="200" fill="#111" font-size="13">GeoAlign  •  Segmentation &amp; Height ML  •  3D Mesh Builder  •  Topology Validator  •  Bylaw Checker</text>
+    <path d="M220 212 L220 230" stroke="#111" stroke-width="1.6" marker-end="url(#a2)"/>
+    <path d="M540 212 L540 230" stroke="#111" stroke-width="1.6" marker-end="url(#a2)"/>
+    <rect x="16" y="232" width="354" height="84" rx="10" fill="#111"/>
+    <text x="32" y="256" fill="#faf7f3" font-size="11" font-weight="700">TIER 4 · SPATIAL DATA STORAGE</text>
+    <text x="32" y="278" fill="#faf7f3" font-size="13">PostgreSQL + PostGIS 3D Extents (VPRID)</text>
+    <text x="32" y="298" fill="#faf7f3" font-size="13">MinIO S3 Point Clouds / 3D Tiles  •  pgvector</text>
+    <rect x="390" y="232" width="354" height="84" rx="10" fill="#faf7f3" stroke="#111" stroke-width="1.5"/>
+    <text x="406" y="256" fill="#111" font-size="11" font-weight="700">TIER 5 · GOVERNANCE &amp; ANALYTICS</text>
+    <text x="406" y="278" fill="#111" font-size="13">Building Bylaw &amp; Zoning Compliance</text>
+    <text x="406" y="298" fill="#111" font-size="13">Subsurface Clash Engine  •  Audit Log</text>
+  </svg>
+</div>`;
+
+const svgFig3 = `<div class="figure svg-figure" role="img" aria-label="Fig. 3 Multi-modal data fusion pipeline">
+  <svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#111"/></marker></defs>
+    <rect x="16" y="18" width="144" height="184" rx="10" fill="#111"/>
+    <text x="30" y="44" fill="#faf7f3" font-size="11" font-weight="700">RAW INPUTS</text>
+    <text x="30" y="72" fill="#faf7f3" font-size="12">• UAV Imagery</text>
+    <text x="30" y="98" fill="#faf7f3" font-size="12">• LiDAR Clouds</text>
+    <text x="30" y="124" fill="#faf7f3" font-size="12">• GNSS / CORS</text>
+    <text x="30" y="150" fill="#faf7f3" font-size="12">• CAD / BIM Plans</text>
+    <text x="30" y="176" fill="#faf7f3" font-size="12">• DEM / DSM</text>
+    <path d="M160 110 L186 110" stroke="#111" stroke-width="1.6" marker-end="url(#a3)"/>
+    <rect x="188" y="80" width="120" height="60" rx="10" fill="#faf7f3" stroke="#111" stroke-width="1.5"/>
+    <text x="248" y="106" text-anchor="middle" fill="#111" font-size="12" font-weight="600">Geo-Align</text>
+    <text x="248" y="124" text-anchor="middle" fill="#111" font-size="11">&amp; nDSM</text>
+    <path d="M308 110 C328 110, 328 60, 348 60" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a3)"/>
+    <path d="M308 110 C328 110, 328 160, 348 160" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a3)"/>
+    <rect x="350" y="32" width="132" height="54" rx="10" fill="#faf7f3" stroke="#111" stroke-width="1.5"/>
+    <text x="416" y="55" text-anchor="middle" fill="#111" font-size="12" font-weight="600">CNN Footprints</text>
+    <text x="416" y="72" text-anchor="middle" fill="#111" font-size="11">Segmentation</text>
+    <rect x="350" y="132" width="132" height="54" rx="10" fill="#faf7f3" stroke="#111" stroke-width="1.5"/>
+    <text x="416" y="155" text-anchor="middle" fill="#111" font-size="12" font-weight="600">LiDAR Classify</text>
+    <text x="416" y="172" text-anchor="middle" fill="#111" font-size="11">Height Estimate</text>
+    <path d="M482 60 C502 60, 502 110, 522 110" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a3)"/>
+    <path d="M482 160 C502 160, 502 110, 522 110" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a3)"/>
+    <rect x="524" y="78" width="104" height="64" rx="10" fill="#faf7f3" stroke="#111" stroke-width="1.5"/>
+    <text x="576" y="104" text-anchor="middle" fill="#111" font-size="12" font-weight="600">3D Fuse &amp;</text>
+    <text x="576" y="122" text-anchor="middle" fill="#111" font-size="12" font-weight="600">Topology</text>
+    <path d="M628 110 L650 110" stroke="#111" stroke-width="1.6" marker-end="url(#a3)"/>
+    <rect x="652" y="72" width="92" height="76" rx="10" fill="#111"/>
+    <text x="698" y="102" text-anchor="middle" fill="#faf7f3" font-size="12" font-weight="600">Surveyor</text>
+    <text x="698" y="120" text-anchor="middle" fill="#faf7f3" font-size="12" font-weight="600">Sign-Off</text>
+    <text x="698" y="136" text-anchor="middle" fill="#faf7f3" font-size="10">→ PostGIS</text>
+  </svg>
+</div>`;
+
+const svgFig4 = `<div class="figure svg-figure" role="img" aria-label="Fig. 4 AI-assisted 3D reconstruction and surveyor validation workflow">
+  <svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#111"/></marker></defs>
+    <rect x="16" y="24" width="170" height="58" rx="10" fill="#111"/><text x="101" y="57" text-anchor="middle" fill="#faf7f3" font-size="12" font-weight="600">1. Segmentation + LiDAR</text>
+    <path d="M186 53 L210 53" stroke="#111" stroke-width="1.6" marker-end="url(#a4)"/>
+    <rect x="212" y="24" width="160" height="58" rx="10" fill="#faf7f3" stroke="#111" stroke-width="1.5"/><text x="292" y="57" text-anchor="middle" fill="#111" font-size="12" font-weight="600">2. Height &amp; Extrude</text>
+    <path d="M372 53 L396 53" stroke="#111" stroke-width="1.6" marker-end="url(#a4)"/>
+    <rect x="398" y="24" width="164" height="58" rx="10" fill="#faf7f3" stroke="#111" stroke-width="1.5"/><text x="480" y="57" text-anchor="middle" fill="#111" font-size="12" font-weight="600">3. Change + Confidence</text>
+    <path d="M562 53 L586 53" stroke="#111" stroke-width="1.6" marker-end="url(#a4)"/>
+    <rect x="588" y="24" width="156" height="58" rx="10" fill="#faf7f3" stroke="#111" stroke-width="1.5"/><text x="666" y="57" text-anchor="middle" fill="#111" font-size="12" font-weight="600">4. Candidate 3D Solid</text>
+    <path d="M666 82 L666 106 L588 134" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a4)"/>
+    <rect x="16" y="108" width="330" height="58" rx="10" fill="#faf7f3" stroke="#111" stroke-width="1.5"/><text x="181" y="141" text-anchor="middle" fill="#111" font-size="12" font-weight="600">5. Licensed Surveyor Vertex Edit &amp; Topology Check</text>
+    <path d="M586 137 L348 137" stroke="#111" stroke-width="1.6" marker-end="url(#a4)"/>
+    <rect x="398" y="108" width="188" height="58" rx="10" fill="#111"/><text x="492" y="141" text-anchor="middle" fill="#faf7f3" font-size="12" font-weight="600">6. Official VPRID Record</text>
+  </svg>
+</div>`;
+
+bodyContent = bodyContent
+  .replace(/<div class="figure">\s*<img[^>]*conceptual-hierarchy\.png[^>]*>\s*<\/div>/, svgFig1)
+  .replace(/<div class="figure">\s*<img[^>]*system-architecture\.png[^>]*>\s*<\/div>/, svgFig2)
+  .replace(/<div class="figure">\s*<img[^>]*data-fusion-pipeline\.png[^>]*>\s*<\/div>/, svgFig3)
+  .replace(/<div class="figure">\s*<img[^>]*reconstruction-workflow\.png[^>]*>\s*<\/div>/, svgFig4);
 ---
 
 <Layout
@@ -29,7 +127,7 @@ const bodyContent = rawHtml.includes(splitMarker)
       </p>
       <div class="article-meta-bar">
         <span>NCET Bengaluru · Team Blueprint</span>
-        <span>4 Figures · LADM / CityGML 3.0</span>
+        <span>4 Architecture Figures · LADM / CityGML 3.0</span>
       </div>
     </div>
   </section>
@@ -46,9 +144,30 @@ const bodyContent = rawHtml.includes(splitMarker)
           </p>
           <div class="sidebar-links">
             <a href="/research/" class="sidebar-pill">Research overview →</a>
-            <a href={github + '/3dulpin'} class="sidebar-pill">3dulpin repository ↗</a>
-            <a href={github + '/3D-ULPIN-DEMO'} class="sidebar-pill">3D ULPIN demo ↗</a>
-            <a href={github + '/3dview'} class="sidebar-pill">3D viewer ↗</a>
+            <a
+              href={github + '/3dulpin'}
+              class="sidebar-pill"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              3dulpin repository ↗
+            </a>
+            <a
+              href={github + '/3D-ULPIN-DEMO'}
+              class="sidebar-pill"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              3D ULPIN demo ↗
+            </a>
+            <a
+              href={github + '/3dview'}
+              class="sidebar-pill"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              3D viewer ↗
+            </a>
           </div>
           <div class="sidebar-back">
             <ArrowCta href="/work/" label="All projects" light />
@@ -80,7 +199,20 @@ const bodyContent = rawHtml.includes(splitMarker)
     display: grid;
     grid-template-columns: minmax(0, 740px) minmax(0, 300px);
     gap: 40px;
-    align-items: start;
+    align-items: stretch;
+  }
+
+  .article-main,
+  .article-sidebar {
+    min-width: 0;
+  }
+
+  .article-sidebar {
+    align-self: stretch;
+  }
+
+  .prose-article {
+    overflow-wrap: anywhere;
   }
 
   .sidebar-card {
@@ -118,15 +250,6 @@ const bodyContent = rawHtml.includes(splitMarker)
 
   .sidebar-back {
     margin-top: 6px;
-  }
-
-  .article-main,
-  .article-sidebar {
-    min-width: 0;
-  }
-
-  .prose-article {
-    overflow-wrap: anywhere;
   }
 
   /* Editorial Article Content Styling */
@@ -190,10 +313,16 @@ const bodyContent = rawHtml.includes(splitMarker)
 
   .prose-article :global(.figure) {
     margin: 32px 0 12px;
-    padding: 16px;
+    padding: 18px;
     border-radius: 16px;
     border: 1px solid var(--line);
     background: #ffffff;
+  }
+
+  .prose-article :global(.svg-figure svg) {
+    width: 100%;
+    height: auto;
+    display: block;
   }
 
   .prose-article :global(table) {

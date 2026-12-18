@@ -13,6 +13,7 @@ import {
   thoughts,
   socials,
 } from '../data/portfolio';
+import { github, linkedin } from '../data/profile';
 
 const featuredProjects = featuredSlugs
   .map((slug) => projects.find((p) => p.slug === slug))
@@ -31,6 +32,10 @@ const statementWords =
   <!-- 1. HERO -->
   <section id="hero-section" class="hero-section">
     <div class="container hero-inner">
+      <div class="hero-identity" aria-label="Candidate overview">
+        PALADUGU GANESH NAIDU · AI SYSTEMS &amp; FULL-STACK ENGINEER · BENGALURU
+      </div>
+
       <div class="hero-title-wrap">
         <HeroArtifacts />
         <h1 class="t-hero-h1 hero-h1">
@@ -41,6 +46,13 @@ const statementWords =
 
       <div class="hero-portrait-wrap">
         <FlipPortrait variant="hero" priority />
+      </div>
+
+      <div class="hero-quick-bar" aria-label="Quick recruiter links">
+        <a href="/resume/" class="quick-pill solid">View Résumé →</a>
+        <a href="/work/" class="quick-pill">Projects →</a>
+        <a href={github} class="quick-pill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href={linkedin} class="quick-pill" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </div>
 
       <div class="hero-meta-row">
@@ -143,9 +155,13 @@ const statementWords =
 
       <div class="highlights-grid">
         {highlights.map((item) => (
-          <div class="flip-card" data-flip-card tabindex="0" role="group" aria-label={item.title}>
+          <div class="flip-card" data-flip-card tabindex="0" role="button" aria-pressed="false" aria-label={`${item.title}: tap or press Enter to flip for link`}>
             <div class="flip-inner">
               <div class="flip-face flip-front">
+                <div class="flip-top-row">
+                  <span class="flip-kicker">{item.eyebrow}</span>
+                  <span class="flip-hint" aria-hidden="true">Flip ↻</span>
+                </div>
                 <p class="t-small flip-quote">{item.quote}</p>
                 <div class="flip-author">
                   <img
@@ -154,6 +170,7 @@ const statementWords =
                     width="50"
                     height="50"
                     loading="lazy"
+                    decoding="async"
                     class:list={['flip-avatar', { 'flip-avatar-logo': !item.image.includes('portrait') }]}
                   />
                   <div>
@@ -163,15 +180,15 @@ const statementWords =
                 </div>
               </div>
 
-              <div class="flip-face flip-back">
+              <div class="flip-face flip-back" aria-hidden="true">
                 <span class="flip-emblem" aria-hidden="true">{item.badgeText}</span>
                 <span class="t-small flip-back-eyebrow">{item.eyebrow}</span>
                 <h3 class="t-card-h3 flip-back-title">{item.title}</h3>
-                <a href={item.href} class="arrow-cta light flip-back-link">
+                <a href={item.href} class="arrow-cta light is-internal flip-back-link" tabindex="-1">
                   <span>Explore</span>
                   <span class="arrow-box" aria-hidden="true">
-                    <Icon name="upRight" size={14} />
-                    <Icon name="upRight" size={14} />
+                    <Icon name="right" size={14} />
+                    <Icon name="right" size={14} />
                   </span>
                 </a>
               </div>
@@ -190,7 +207,7 @@ const statementWords =
       <div class="thoughts-grid">
         {thoughts.map((post) => (
           <a href={post.href} class="thought-card" data-reveal>
-            <img src={post.image} alt="" class="thought-bg" loading="lazy" />
+            <img src={post.image} alt="" class="thought-bg" loading="lazy" decoding="async" />
             <div class="thought-pattern" aria-hidden="true"></div>
             <div class="thought-fade" aria-hidden="true"></div>
             <div class="thought-content">
@@ -218,27 +235,28 @@ const statementWords =
       <div class="contact-left" data-reveal>
         <h2 class="t-section-h2">Let’s talk.</h2>
         <p class="t-body contact-sub">
-          Have a project, AI system, or engineering role in mind? Fill out the form, and I’ll get
-          back to you soon.
+          Have a project, AI system, or engineering role in mind? Fill out the form, or reach out
+          directly via email or socials.
         </p>
 
-        <div class="social-squares">
+        <div class="social-pills">
           {socials.map((s) => (
             <a
               href={s.href}
-              class="social-square"
+              class="social-pill"
               aria-label={s.label}
               target={s.href.startsWith('http') ? '_blank' : undefined}
               rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}
             >
-              <Icon name={s.icon} size={18} />
+              <Icon name={s.icon} size={17} />
+              <span>{s.label}</span>
             </a>
           ))}
         </div>
       </div>
 
       <div class="contact-card" data-reveal>
-        <form id="contact-form" class="contact-form">
+        <form id="contact-form" class="contact-form" novalidate>
           <div class="field">
             <label for="contact-name">Name</label>
             <input
@@ -260,16 +278,19 @@ const statementWords =
             />
           </div>
           <div class="field">
-            <label for="contact-message">Your Project</label>
+            <label for="contact-message">Your Project or Role</label>
             <textarea
               id="contact-message"
               name="message"
-              placeholder="Tell me about your project or idea"
+              placeholder="Tell me about the role, project, or collaboration"
               required
             ></textarea>
           </div>
-          <button type="submit" class="submit-btn">Submit</button>
-          <p id="contact-status" class="contact-status" role="status" hidden></p>
+          <div class="contact-form-actions">
+            <button type="submit" class="submit-btn">Send via Email</button>
+            <button type="button" id="copy-email-btn" class="copy-email-btn">Copy Email</button>
+          </div>
+          <p id="contact-status" class="contact-status" role="status" aria-live="polite" hidden></p>
         </form>
       </div>
     </div>
@@ -277,7 +298,7 @@ const statementWords =
 </Layout>
 
 <script>
-  // Scroll-scrubbed statement word reveal
+  // Scroll-scrubbed statement word reveal (readable baseline, smooth early contrast ramp)
   const statement = document.querySelector('[data-scroll-statement]');
   if (statement) {
     const words = [...statement.querySelectorAll('.scrub-word')];
@@ -290,12 +311,12 @@ const statementWords =
         return;
       }
       const rect = statement.getBoundingClientRect();
-      const start = window.innerHeight * 0.88;
-      const end = window.innerHeight * 0.25;
+      const start = window.innerHeight * 0.96;
+      const end = window.innerHeight * 0.45;
       const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
       const activeCount = Math.floor(progress * (words.length + 2));
       words.forEach((w, idx) => {
-        w.style.opacity = idx <= activeCount ? '1' : '0.16';
+        w.style.opacity = idx <= activeCount ? '1' : '0.38';
       });
     };
     updateWords();
@@ -303,24 +324,55 @@ const statementWords =
     window.addEventListener('resize', updateWords);
   }
 
-  // Click/tap to flip highlight cards on touch & keyboard
+  // Click/tap/hover sync for 3D flip highlight cards & accessible back link state
   document.querySelectorAll('[data-flip-card]').forEach((card) => {
+    const back = card.querySelector('.flip-back');
+    const backLink = card.querySelector('.flip-back-link');
+    const syncFlipA11y = (active) => {
+      card.setAttribute('aria-pressed', String(active));
+      if (back) back.setAttribute('aria-hidden', String(!active));
+      if (backLink) backLink.tabIndex = active ? 0 : -1;
+    };
+
+    card.addEventListener('mouseenter', () => syncFlipA11y(true));
+    card.addEventListener('mouseleave', () => {
+      if (!card.classList.contains('is-flipped')) syncFlipA11y(false);
+    });
     card.addEventListener('click', (e) => {
       if (e.target.closest('a')) return;
-      card.classList.toggle('is-flipped');
+      const next = !card.classList.contains('is-flipped');
+      card.classList.toggle('is-flipped', next);
+      syncFlipA11y(next);
     });
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         if (document.activeElement?.tagName === 'A') return;
         e.preventDefault();
-        card.classList.toggle('is-flipped');
+        const next = !card.classList.contains('is-flipped');
+        card.classList.toggle('is-flipped', next);
+        syncFlipA11y(next);
       }
     });
   });
 
-  // Static-safe mailto contact composer
+  // Contact form validation + mailto + clipboard copy
   const form = document.querySelector('#contact-form');
   const status = document.querySelector('#contact-status');
+  const copyBtn = document.querySelector('#copy-email-btn');
+
+  if (copyBtn && status) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('paladuguganeshnaidu@gmail.com');
+        status.textContent = 'Copied paladuguganeshnaidu@gmail.com to clipboard.';
+      } catch {
+        status.textContent = 'Email: paladuguganeshnaidu@gmail.com';
+      }
+      status.classList.remove('is-error');
+      status.hidden = false;
+    });
+  }
+
   if (form && status) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -328,9 +380,16 @@ const statementWords =
       const sender = String(data.get('name') || '').trim();
       const replyTo = String(data.get('email') || '').trim();
       const body = String(data.get('message') || '').trim();
-      const subject = encodeURIComponent(`Portfolio Inquiry from ${sender || 'Visitor'}`);
+      if (!sender || !replyTo || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(replyTo) || !body) {
+        status.textContent = 'Please enter your name, a valid email address, and a message.';
+        status.classList.add('is-error');
+        status.hidden = false;
+        return;
+      }
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${sender}`);
       const mailBody = encodeURIComponent(`Name: ${sender}\nEmail: ${replyTo}\n\n${body}`);
       window.location.href = `mailto:paladuguganeshnaidu@gmail.com?subject=${subject}&body=${mailBody}`;
+      status.classList.remove('is-error');
       status.textContent =
         'Opening your email client to send to paladuguganeshnaidu@gmail.com.';
       status.hidden = false;
@@ -341,8 +400,8 @@ const statementWords =
 <style>
   /* 1. HERO */
   .hero-section {
-    padding-top: 174px;
-    padding-bottom: 64px;
+    padding-top: 120px;
+    padding-bottom: 48px;
     min-height: 100svh;
     display: flex;
     flex-direction: column;
@@ -353,7 +412,16 @@ const statementWords =
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 54px;
+    gap: 32px;
+  }
+
+  .hero-identity {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--ink-50);
   }
 
   .hero-title-wrap {
@@ -375,30 +443,43 @@ const statementWords =
     display: block;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-h1 span {
-      animation: heroReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-    }
-    .hero-h1 span:nth-child(2) {
-      animation-delay: 110ms;
-    }
-    @keyframes heroReveal {
-      from {
-        opacity: 0;
-        filter: blur(8px);
-        transform: translateY(18px);
-      }
-      to {
-        opacity: 1;
-        filter: blur(0);
-        transform: translateY(0);
-      }
-    }
-  }
-
   .hero-portrait-wrap {
     display: flex;
     justify-content: center;
+  }
+
+  .hero-quick-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .quick-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--ink-15);
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .quick-pill.solid {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .quick-pill:hover {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+    transform: translateY(-2px);
   }
 
   .hero-meta-row {
@@ -407,7 +488,7 @@ const statementWords =
     align-items: flex-end;
     justify-content: space-between;
     gap: 24px;
-    margin-top: 16px;
+    margin-top: 4px;
   }
 
   .hero-since {
@@ -417,7 +498,7 @@ const statementWords =
 
   /* 2. BIO / ABOUT */
   .bio-section {
-    padding-block: 110px 100px;
+    padding-block: 104px 96px;
   }
 
   .bio-grid {
@@ -431,7 +512,7 @@ const statementWords =
   .bio-left {
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: 28px;
   }
 
   .bio-lead {
@@ -465,7 +546,7 @@ const statementWords =
 
   /* 3. SCROLL STATEMENT */
   .statement-section {
-    padding-block: 140px;
+    padding-block: 120px;
   }
 
   .statement-wrap {
@@ -474,7 +555,7 @@ const statementWords =
   }
 
   .scrub-word {
-    transition: opacity 0.28s ease;
+    transition: opacity 0.25s ease;
   }
 
   /* 4. SERVICES / CAPABILITIES */
@@ -496,7 +577,7 @@ const statementWords =
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    padding-block: 44px;
+    padding-block: 42px;
     border-bottom: 1px solid var(--line);
   }
 
@@ -507,7 +588,7 @@ const statementWords =
 
   /* 5. FEATURED PROJECTS */
   .projects-section {
-    padding-block: 110px 80px;
+    padding-block: 104px 80px;
   }
 
   .projects-head {
@@ -551,7 +632,7 @@ const statementWords =
   }
 
   .flip-card {
-    height: 340px;
+    height: 360px;
     perspective: 1200px;
     cursor: pointer;
   }
@@ -590,6 +671,30 @@ const statementWords =
     justify-content: center;
     text-align: center;
     gap: 14px;
+  }
+
+  .flip-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .flip-kicker {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--paper-50);
+  }
+
+  .flip-hint {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--paper-90);
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(250, 247, 243, 0.14);
   }
 
   .flip-quote {
@@ -704,7 +809,7 @@ const statementWords =
   .thought-fade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(17, 17, 17, 0.08) 15%, rgba(0, 0, 0, 0.92) 92%);
+    background: linear-gradient(180deg, rgba(17, 17, 17, 0.12) 15%, rgba(0, 0, 0, 0.94) 90%);
   }
 
   .thought-content {
@@ -729,7 +834,6 @@ const statementWords =
 
   .thought-excerpt {
     color: var(--paper-90);
-    opacity: 0.85;
   }
 
   .thought-cta-card {
@@ -746,7 +850,7 @@ const statementWords =
 
   /* 8. CONTACT */
   .contact-section {
-    padding-block: 110px 80px;
+    padding-block: 104px 80px;
   }
 
   .contact-grid {
@@ -762,24 +866,27 @@ const statementWords =
     max-width: 440px;
   }
 
-  .social-squares {
+  .social-pills {
     display: flex;
-    gap: 16px;
-    margin-top: 32px;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
   }
 
-  .social-square {
-    width: 40px;
-    height: 40px;
-    border-radius: var(--radius-pill);
+  .social-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 10px;
     background: var(--social-bg);
     color: var(--ink);
-    display: grid;
-    place-items: center;
+    font-size: 14px;
+    font-weight: 600;
     transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
   }
 
-  .social-square:hover {
+  .social-pill:hover {
     background: var(--ink);
     color: var(--paper);
     transform: translateY(-2px);
@@ -789,7 +896,7 @@ const statementWords =
     background: var(--ink);
     color: var(--paper);
     border-radius: var(--radius-card);
-    padding: 20px;
+    padding: 22px;
   }
 
   .contact-form {
@@ -813,7 +920,7 @@ const statementWords =
     width: 100%;
     border-radius: var(--radius-input);
     border: 1px solid var(--paper-30);
-    background: transparent;
+    background: rgba(255, 255, 255, 0.04);
     color: var(--paper);
     font-size: 16px;
     padding: 10px 14px;
@@ -825,7 +932,7 @@ const statementWords =
   }
 
   .field textarea {
-    min-height: 140px;
+    min-height: 132px;
     resize: vertical;
   }
 
@@ -840,21 +947,39 @@ const statementWords =
     border-color: var(--paper);
   }
 
+  .contact-form-actions {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
   .submit-btn {
-    width: 100%;
     height: 44px;
     border-radius: var(--radius-input);
     background: var(--paper);
     color: var(--ink);
     font-size: 16px;
-    font-weight: 500;
-    margin-top: 4px;
+    font-weight: 600;
+    padding-inline: 18px;
     transition: opacity 0.2s ease, transform 0.2s ease;
   }
 
-  .submit-btn:hover {
-    opacity: 0.92;
-    transform: translateY(-1px);
+  .copy-email-btn {
+    height: 44px;
+    border-radius: var(--radius-input);
+    border: 1px solid var(--paper-30);
+    color: var(--paper);
+    font-size: 14px;
+    font-weight: 500;
+    padding-inline: 14px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .submit-btn:hover,
+  .copy-email-btn:hover {
+    opacity: 0.9;
+    border-color: var(--paper);
   }
 
   .contact-status {
@@ -863,7 +988,11 @@ const statementWords =
     padding-top: 4px;
   }
 
-  /* RESPONSIVE BREAKPOINTS MATCHING MAJD */
+  .contact-status.is-error {
+    color: #fda4af;
+  }
+
+  /* RESPONSIVE BREAKPOINTS */
   @media (max-width: 1120px) {
     .bio-grid {
       grid-template-columns: 1fr;
@@ -882,12 +1011,16 @@ const statementWords =
 
   @media (max-width: 809px) {
     .hero-section {
-      padding-top: 148px;
-      padding-bottom: 48px;
+      padding-top: 96px;
+      padding-bottom: 40px;
       min-height: auto;
     }
     .hero-inner {
-      gap: 36px;
+      gap: 24px;
+    }
+    .hero-identity {
+      font-size: 11px;
+      letter-spacing: 0.06em;
     }
     .hero-year {
       display: none;
@@ -934,6 +1067,9 @@ const statementWords =
     .thought-card,
     .thought-cta-card {
       height: 420px;
+    }
+    .contact-form-actions {
+      grid-template-columns: 1fr;
     }
   }
 </style>

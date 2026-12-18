@@ -8,10 +8,12 @@ const canonical = new URL(route, Astro.site).href;
 
 const navLinks = [
   ['About Me', '/about/'],
-  ['Journey', '/journey/'],
   ['Projects', '/work/'],
   ['TuxNest', '/tuxnest/'],
+  ['Journey', '/journey/'],
+  ['Certifications', '/certifications/'],
   ['Research', '/research/'],
+  ['Résumé', '/resume/'],
   ['Contact', '/#contact'],
 ];
 
@@ -25,7 +27,7 @@ const footerLinks = [
   ['Roadmap', '/roadmap/'],
   ['Credentials', '/certifications/'],
   ['Lab', '/lab/'],
-  ['Resume', '/resume/'],
+  ['Résumé', '/resume/'],
 ];
 
 const url = Astro.site.href;
@@ -115,7 +117,7 @@ if (route !== '/' && !noindex)
     <header class="floating-nav-wrap">
       <div class="floating-nav" id="floating-nav">
         <div class="nav-bar">
-          <a href="/" class="brand" aria-label="Paladugu Ganesh Naidu home">Ganesh</a>
+          <a href="/" class="brand" aria-label="Paladugu Ganesh Naidu home">Ganesh Naidu</a>
           <button
             class="menu-toggle"
             type="button"
@@ -166,8 +168,8 @@ if (route !== '/' && !noindex)
           <h4 class="t-footer-h4 footer-label">/Contact</h4>
           <a href={email} class="footer-email">paladuguganeshnaidu@gmail.com</a>
           <div class="footer-meta-links">
-            <a href={github}>GitHub ↗</a>
-            <a href={linkedin}>LinkedIn ↗</a>
+            <a href={github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             <a href="/myworld/">Toolkit</a>
             <a href="/space/">Milestones</a>
           </div>
@@ -190,23 +192,28 @@ if (route !== '/' && !noindex)
 <style>
   .floating-nav-wrap {
     position: fixed;
-    top: 28px;
-    left: 50%;
-    transform: translateX(-50%);
+    top: 0;
+    left: 0;
+    right: 0;
+    padding-top: 24px;
+    padding-bottom: 18px;
+    display: flex;
+    justify-content: center;
     z-index: 120;
-    width: 320px;
-    max-width: calc(100vw - 40px);
     pointer-events: none;
+    background: linear-gradient(180deg, rgba(250, 247, 243, 0.94) 55%, rgba(250, 247, 243, 0) 100%);
   }
 
   .floating-nav {
     pointer-events: auto;
+    width: 340px;
+    max-width: calc(100vw - 32px);
     background: var(--ink);
     color: var(--paper);
     border-radius: 20px;
-    padding: 12px;
+    padding: 10px 12px;
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
-    border: 1px solid rgba(250, 247, 243, 0.08);
+    border: 1px solid rgba(250, 247, 243, 0.1);
     transition: box-shadow 0.25s ease;
   }
 
@@ -219,12 +226,13 @@ if (route !== '/' && !noindex)
   }
 
   .brand {
-    font-size: 22px;
+    font-size: 19px;
     font-weight: 600;
     line-height: 1;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.03em;
     color: var(--paper);
     padding-left: 8px;
+    white-space: nowrap;
   }
 
   .menu-toggle {
@@ -275,6 +283,7 @@ if (route !== '/' && !noindex)
 
   .nav-drawer {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
     margin-top: 12px;
   }
@@ -284,11 +293,11 @@ if (route !== '/' && !noindex)
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    padding: 9px 14px;
+    padding: 9px 12px;
     border-radius: 8px;
     background: var(--paper);
     color: var(--ink);
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 500;
     letter-spacing: -0.02em;
     transition: transform 0.18s ease, background-color 0.18s ease;
@@ -297,12 +306,12 @@ if (route !== '/' && !noindex)
   .nav-pill:hover,
   .nav-pill[aria-current='page'] {
     background: #ffffff;
-    transform: translateX(2px);
+    transform: translateY(-1px);
   }
 
   .nav-pill[aria-current='page']::after {
     content: '•';
-    font-size: 16px;
+    font-size: 15px;
   }
 
   /* Shared Full-Bleed Dark Footer */
@@ -414,7 +423,7 @@ if (route !== '/' && !noindex)
     line-height: 0.78;
     letter-spacing: -0.04em;
     text-align: center;
-    color: rgba(250, 247, 243, 0.07);
+    color: rgba(250, 247, 243, 0.075);
     user-select: none;
     pointer-events: none;
     margin-top: 56px;
@@ -434,8 +443,12 @@ if (route !== '/' && !noindex)
 
   @media (max-width: 809px) {
     .floating-nav-wrap {
-      top: 20px;
-      width: 335px;
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+    .floating-nav {
+      width: 342px;
+      padding: 8px 10px;
     }
     .site-footer {
       padding-top: 64px;

@@ -1,12 +1,22 @@
 ---
 import Icon from './Icon.astro';
-const { href, label, light = false, target, rel } = Astro.props;
+const { href, label, light = false, external } = Astro.props;
+const isExternal =
+  typeof external === 'boolean'
+    ? external
+    : href.startsWith('http') || href.startsWith('mailto:') || href.endsWith('.pdf');
+const iconName = isExternal ? 'upRight' : 'right';
 ---
 
-<a href={href} class:list={['arrow-cta', { light }]} target={target} rel={rel}>
+<a
+  href={href}
+  class:list={['arrow-cta', { light, 'is-internal': !isExternal }]}
+  target={href.startsWith('http') ? '_blank' : undefined}
+  rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+>
   <span>{label}</span>
   <span class="arrow-box" aria-hidden="true">
-    <Icon name="upRight" size={14} />
-    <Icon name="upRight" size={14} />
+    <Icon name={iconName} size={14} />
+    <Icon name={iconName} size={14} />
   </span>
 </a>

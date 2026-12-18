@@ -29,9 +29,14 @@ import Icon from './Icon.astro';
               <p class="t-body entry-copy">{copy}</p>
               <div class="entry-links">
                 {links.map(([text, url]) => (
-                  <a class="entry-link" href={url}>
+                  <a
+                    class="entry-link"
+                    href={url}
+                    target={url.startsWith('http') ? '_blank' : undefined}
+                    rel={url.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  >
                     {text}
-                    <Icon name="upRight" size={14} />
+                    <Icon name={url.startsWith('http') ? 'upRight' : 'right'} size={14} />
                   </a>
                 ))}
               </div>

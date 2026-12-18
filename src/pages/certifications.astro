@@ -16,8 +16,12 @@ import credentials from '../data/credentials.json';
         Certifications and<br />coursework
       </h1>
       <div class="subpage-actions">
-        <a href={linkedin} class="pill-btn solid">LinkedIn profile ↗</a>
-        <a href={github} class="pill-btn">GitHub profile ↗</a>
+        <a href={linkedin} class="pill-btn solid" target="_blank" rel="noopener noreferrer">
+          LinkedIn profile ↗
+        </a>
+        <a href={github} class="pill-btn" target="_blank" rel="noopener noreferrer">
+          GitHub profile ↗
+        </a>
       </div>
     </div>
   </section>
@@ -28,11 +32,11 @@ import credentials from '../data/credentials.json';
         <h2 class="t-article-h2 cert-group-title">{group}</h2>
         {items.map(({ issuer, title, date, image }) => (
           <article class="cert-row" data-reveal>
-            <div class="cert-seal">
+            <div class:list={['cert-seal', { 'is-monogram': !image }]}>
               {image ? (
-                <img src={image} alt="" loading="lazy" width="56" height="56" />
+                <img src={image} alt={`${issuer} badge`} width="56" height="56" decoding="async" />
               ) : (
-                <span>{issuer.slice(0, 1)}</span>
+                <span aria-hidden="true">{issuer.slice(0, 2).toUpperCase()}</span>
               )}
             </div>
             <div>
@@ -78,8 +82,15 @@ import credentials from '../data/credentials.json';
     display: grid;
     place-items: center;
     overflow: hidden;
-    font-size: 22px;
+    font-size: 16px;
     font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .cert-seal.is-monogram {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
   }
 
   .cert-seal img {

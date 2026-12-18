@@ -56,7 +56,7 @@ if (motion) {
   });
 }
 
-// Scroll reveal
+// Subtle scroll settle without hiding elements
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
   document.body.classList.add('js-motion');
   const reveal = new IntersectionObserver(
@@ -68,7 +68,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
         }
       }
     },
-    { threshold: 0.05 },
+    { threshold: 0.01, rootMargin: '140px 0px' },
   );
   for (const el of document.querySelectorAll('[data-reveal]')) {
     reveal.observe(el);

@@ -69,10 +69,15 @@ const filters = [
                     </a>
                   )}
                   <a href={project.href} class="work-link">
-                    Case study →
+                    {project.ctaLabel || 'Case study →'}
                   </a>
                   {project.repoUrl && (
-                    <a href={project.repoUrl} class="work-link">
+                    <a
+                      href={project.repoUrl}
+                      class="work-link"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       Source ↗
                     </a>
                   )}
@@ -148,7 +153,7 @@ const filters = [
     justify-content: space-between;
     gap: 12px;
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--ink-50);
@@ -175,7 +180,7 @@ const filters = [
     flex-wrap: wrap;
     gap: 14px;
     font-size: 15px;
-    font-weight: 500;
+    font-weight: 600;
   }
 
   .work-link:hover {

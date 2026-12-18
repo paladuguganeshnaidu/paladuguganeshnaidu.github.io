@@ -71,7 +71,7 @@ const roles = [
         </p>
         <div class="subpage-actions">
           <a class="pill-btn solid" href="/journey/">My journey →</a>
-          <a class="pill-btn" href="/resume/">View résumé ↗</a>
+          <a class="pill-btn" href="/resume/">View résumé →</a>
         </div>
       </div>
 
@@ -119,7 +119,13 @@ const roles = [
           <div class="t-small role-date">{date}</div>
           <div>
             <h3 class="t-card-h3">
-              <a href={link}>{title} ↗</a>
+              <a
+                href={link}
+                target={link.startsWith('http') ? '_blank' : undefined}
+                rel={link.startsWith('http') ? 'noopener noreferrer' : undefined}
+              >
+                {title} {link.startsWith('http') ? '↗' : '→'}
+              </a>
             </h3>
             <p class="t-body role-copy">{text}</p>
           </div>
