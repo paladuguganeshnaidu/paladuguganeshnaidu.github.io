@@ -178,6 +178,13 @@ import roadmap from '../data/roadmap.json';
     color: var(--ink-50);
   }
 
+  @media (max-width: 500px) {
+    .phase-link-card {
+      flex-direction: column;
+      padding: 20px;
+      overflow-wrap: anywhere;
+    }
+  }
   @media (max-width: 850px) {
     .record-grid,
     .space-roadmap {

@@ -1,353 +1,125 @@
 ---
 const { project } = Astro.props;
-const theme = project.theme || 'tuxnest';
+const theme = project.theme;
+const custom = ['tuxnest', 'gncore', 'ulpin', 'paper'].includes(theme);
 ---
 
-<div class:list={['showcase-frame', `theme-${theme}`]} aria-hidden="true">
-  <div class="showcase-window">
-    <div class="win-top">
-      <span class="win-brand">{project.name}</span>
-      <span class="win-pill">{project.year}</span>
+<div class:list={['cover', theme]} aria-hidden="true">
+  {theme === 'tuxnest' && (
+    <div class="art">
+      <svg viewBox="0 0 600 360" fill="#151412">
+        <circle cx="300" cy="195" r="130" fill="#ffe6a9" />
+        <path opacity=".24" d="M0 153l79 29 37 32 85 25 123 19 94-27 100-34 56-34 26-4v201H0Z"/>
+        <path opacity=".42" d="M0 212l48-16 58 41 59 4 107 53 134-44 70-6 58-34 66-16v166H0Z"/>
+        <path opacity=".7" d="M0 238l88 16 63 34 185 20 105-36 29 4 59-38 71-8v130H0Z"/>
+        <path d="M0 273l90 27 99 6 56-10 63-6 61 9 81-10 49-18 101-9v98H0Z"/>
+      </svg>
+      <img src="/images/tuxnest.webp" alt="" loading="lazy" width="300" height="300" />
     </div>
-
-    {theme === 'tuxnest' && (
-      <div class="win-body tux-ui">
-        <div class="ui-headline">
-          <img src="/images/tuxnest.webp" alt="" width="48" height="48" loading="lazy" />
-          <div>
-            <strong>Hybrid AI Coding Agent</strong>
-            <small>Local Ollama · Remote GPU via SSH</small>
-          </div>
-        </div>
-        <div class="ui-modes">
-          <span class="active">Ask</span>
-          <span>Plan</span>
-          <span>Agent</span>
-        </div>
-        <div class="ui-code">
-          <span>$ ssh gpu-node ollama run qwen2.5-coder</span>
-          <span>✓ Diff staged · awaiting approval</span>
-        </div>
-      </div>
-    )}
-
-    {theme === 'gncore' && (
-      <div class="win-body gncore-ui">
-        <div class="ui-kicker">PyPI · Python Package</div>
-        <div class="ui-big">pip install gncore</div>
-        <div class="ui-cards-row">
-          <div><b>Markdown</b><small>Reusable AI workflows</small></div>
-          <div><b>Systems</b><small>ML &amp; Engineering</small></div>
-          <div><b>Portable</b><small>Repo-native specs</small></div>
-        </div>
-      </div>
-    )}
-
-    {theme === 'ulpin' && (
-      <div class="win-body ulpin-ui">
-        <div class="ui-kicker">ISO 19152 LADM · CityGML 3.0</div>
-        <div class="ui-big">ULPIN / BLD-001 / F-03 / U-05</div>
-        <div class="ui-strata">
-          <span>Floor 03 · Residential Unit</span>
-          <span>Floor 02 · Shared Slab</span>
-          <span>Ground · 2D ULPIN Base</span>
-        </div>
-      </div>
-    )}
-
-    {theme === 'paper' && (
-      <div class="win-body paper-ui">
-        <div class="ui-kicker">Multi-Agent Pipeline</div>
-        <div class="ui-big">Notes → LaTeX Manuscript</div>
-        <div class="ui-flow">
-          <span>01 Outline</span>
-          <span>02 Draft</span>
-          <span>03 Verify</span>
-          <span>04 .tex</span>
-        </div>
-      </div>
-    )}
-
-    {!['tuxnest', 'gncore', 'ulpin', 'paper'].includes(theme) && (
-      <div class="win-body generic-ui">
-        <div class="ui-kicker">{project.category}</div>
-        <div class="ui-big">{project.name}</div>
-        <div class="ui-tags-inline">
-          {project.stack.split('·').map((s) => (
-            <span>{s.trim()}</span>
+  )}
+  {theme === 'gncore' && (
+    <svg class="art" viewBox="0 0 600 360" fill="none">
+      {Array.from({length: 12}, (_, i) => (
+        <ellipse cx="300" cy="225" rx={148 + i * 27} ry={61 + i * 13} stroke="#d9c6ff" opacity=".24" />
+      ))}
+      {[2, 1, 0].map((n) => (
+        <g transform={`translate(300 ${113 + n * 55})`} stroke="#e6dbff" stroke-linejoin="round">
+          <path d="M-147 0v13L0 89l147-76V0" fill="#5d2bc0"/>
+          <path d="M-147 0 0-76 147 0 0 76Z" fill={['#e6dbff','#ac83ff','#8f58fa'][n]} />
+        </g>
+      ))}
+      <path d="M279 98l-34 15 34 15m42-30 34 15-34 15m-8-41-26 52" stroke="#5125aa" stroke-width="8" />
+    </svg>
+  )}
+  {theme === 'ulpin' && (
+    <svg class="art" viewBox="0 0 600 360" fill="none" stroke="#123a31">
+      <g opacity=".23">
+        {Array.from({length: 20}, (_, i) => (
+          <path d={`M0 ${i*32-282}l600 300M0 ${i*32+18}l600 -300`} />
+        ))}
+      </g>
+      {[[188,196,3],[400,190,4],[287,245,7]].map(([x, y, floors]) => (
+        <g transform={`translate(${x} ${y})`} stroke-linejoin="round" stroke-width="1.6">
+          {Array.from({length: floors}, (_, i) => (
+            <g transform={`translate(0 ${-i*23})`}>
+              <path d="M-84 0v20L0 62V42Z" fill={i === 4 ? '#ff663c' : '#f1f6de'} />
+              <path d="M84 0v20L0 62V42Z" fill={i === 4 ? '#fc4816' : '#6cb897'} />
+              <path d="M0-42 84 0 0 42-84 0Z" fill={i === 4 ? '#ff8850' : '#c9f6d7'} />
+              <path d="M-56 14v20m28-6v20m56-20v20m28-34v20" />
+            </g>
           ))}
-        </div>
-      </div>
-    )}
-  </div>
+        </g>
+      ))}
+    </svg>
+  )}
+  {theme === 'paper' && (
+    <svg class="art" viewBox="0 0 600 360" fill="#fef9ec" stroke="#23202d">
+      {[-23, -7, 10].map((angle) => (
+        <g transform={`rotate(${angle} 300 232)`}>
+          <rect x="195" y="48" width="208" height="249" rx="3" stroke-width="2" />
+          <path d="M219 84h105m-105 16h158" stroke-width="8" />
+          {Array.from({length: 12}, (_,i) => (
+            <path d={`M219 ${129+i*12}h72` + (i > 6 ? 'm14 0h72' : '')} stroke-width="2" />
+          ))}
+          <path d="M306 121v72h71" fill="none" />
+          <path d="M308 183q16-66 36-41t31-21" fill="none" stroke="#e45331" stroke-width="5" />
+        </g>
+      ))}
+    </svg>
+  )}
+  {!custom && (
+    <div class="graphic">
+      <span>{project.category}</span>
+      <strong>{project.name}</strong>
+      <small>{project.stack}</small>
+    </div>
+  )}
 </div>
 
 <style>
-  .showcase-frame {
-    aspect-ratio: 582 / 401.38;
+  .cover {
+    container-type: inline-size;
     width: 100%;
-    border-radius: 16px;
-    padding: 8% 7% 0;
-    overflow: hidden;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
+    aspect-ratio: 5 / 3;
     position: relative;
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow: hidden;
+    border-radius: var(--radius-media);
+    background: #222238;
   }
-
-  .theme-tuxnest {
-    background: linear-gradient(125deg, #c2410c 0%, #ea580c 22%, #1e293b 64%, #0f172a 100%);
-  }
-  .theme-gncore {
-    background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 48%, #4c1d95 100%);
-  }
-  .theme-ulpin {
-    background: linear-gradient(135deg, #fb7185 0%, #f43f5e 45%, #f97316 100%);
-  }
-  .theme-paper {
-    background: linear-gradient(135deg, #71717a 0%, #a1a1aa 48%, #3f3f46 100%);
-  }
-  .theme-lumidesk {
-    background: linear-gradient(135deg, #0f766e 0%, #14b8a6 55%, #0d9488 100%);
-  }
-  .theme-learnapi {
-    background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 52%, #1e3a8a 100%);
-  }
-  .theme-rag {
-    background: linear-gradient(135deg, #18181b 0%, #3f3f46 50%, #27272a 100%);
-  }
-  .theme-cloudcost {
-    background: linear-gradient(135deg, #b45309 0%, #f59e0b 52%, #78350f 100%);
-  }
-  .theme-nmap,
-  .theme-reconx,
-  .theme-redteam {
-    background: linear-gradient(135deg, #09090b 0%, #27272a 55%, #991b1b 100%);
-  }
-  .theme-loan,
-  .theme-roadmap,
-  .theme-future {
-    background: linear-gradient(135deg, #334155 0%, #475569 52%, #0f172a 100%);
-  }
-
-  .showcase-window {
+  .art, .art svg {
+    display: block;
     width: 100%;
     height: 100%;
-    border-radius: 14px 14px 0 0;
-    background: #141416;
-    color: #faf7f3;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-bottom: 0;
-    padding: 20px 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
-    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
-
-  .theme-ulpin .showcase-window,
-  .theme-paper .showcase-window {
-    background: #faf7f3;
-    color: #111111;
-    border-color: rgba(17, 17, 17, 0.12);
+  .art, .graphic { transition: transform .45s ease; }
+  :global(a:hover) .art, :global(a:hover) .graphic { transform: scale(1.04); }
+  .tuxnest { background: linear-gradient(#ef4921, #ffac5a 74%); }
+  .tuxnest img {
+    position: absolute;
+    width: 31%;
+    top: 35%;
+    left: 34.5%;
+    filter: contrast(1.15);
   }
-
-  :global(a:hover) .showcase-window {
-    transform: translateY(-6px);
-  }
-
-  .win-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 13px;
-    font-weight: 600;
-  }
-
-  .theme-ulpin .win-top,
-  .theme-paper .win-top {
-    border-bottom-color: rgba(17, 17, 17, 0.1);
-  }
-
-  .win-pill {
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.1);
-    font-size: 12px;
-    font-weight: 500;
-  }
-
-  .theme-ulpin .win-pill,
-  .theme-paper .win-pill {
-    background: rgba(17, 17, 17, 0.08);
-  }
-
-  .win-body {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    flex: 1;
-  }
-
-  .ui-headline {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .ui-headline img {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    background: #faf7f3;
-    padding: 4px;
-    object-fit: contain;
-  }
-
-  .ui-headline strong {
-    display: block;
-    font-size: 18px;
-    letter-spacing: -0.02em;
-  }
-
-  .ui-headline small {
-    font-size: 13px;
-    opacity: 0.65;
-  }
-
-  .ui-modes {
-    display: inline-flex;
-    gap: 6px;
-  }
-
-  .ui-modes span {
-    padding: 5px 12px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 600;
-    background: rgba(255, 255, 255, 0.08);
-  }
-
-  .ui-modes span.active {
-    background: #faf7f3;
-    color: #111111;
-  }
-
-  .ui-code {
-    margin-top: auto;
-    padding: 12px 14px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+  .gncore { background: radial-gradient(ellipse at top, #9560f2, #432290 63%, #25194e); }
+  .ulpin { background: #a3dec7; }
+  .paper { background: #efba4b; }
+  .lumidesk { background: #116360; }
+  .sites, .learnapi { background: #194caf; }
+  .cloudcost, .loan { background: #733510; }
+  .nmap, .reconx, .redteam { background: #642330; }
+  .graphic {
+    height: 100%;
     display: grid;
-    gap: 4px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 12px;
-    opacity: 0.85;
+    align-content: space-between;
+    padding: 7cqw;
+    background: radial-gradient(circle at bottom right, #ffffff39, transparent 70%),
+      repeating-radial-gradient(circle at 110% 115%, transparent 0 2.5cqw, #ffffff14 2.5cqw 2.75cqw);
+    color: white;
+    font-size: 3.2cqw;
+    font-weight: 530;
   }
-
-  .ui-kicker {
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    opacity: 0.6;
-  }
-
-  .ui-big {
-    font-size: clamp(18px, 1.8vw, 24px);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-  }
-
-  .ui-cards-row {
-    margin-top: auto;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-  }
-
-  .ui-cards-row div {
-    padding: 10px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
-  .ui-cards-row b {
-    display: block;
-    font-size: 13px;
-    margin-bottom: 2px;
-  }
-
-  .ui-cards-row small {
-    font-size: 11px;
-    opacity: 0.65;
-  }
-
-  .ui-strata {
-    margin-top: auto;
-    display: grid;
-    gap: 6px;
-  }
-
-  .ui-strata span {
-    padding: 8px 12px;
-    border-radius: 8px;
-    background: #111111;
-    color: #faf7f3;
-    font-size: 12px;
-    font-weight: 500;
-  }
-
-  .ui-strata span:nth-child(2) {
-    opacity: 0.82;
-  }
-
-  .ui-strata span:nth-child(3) {
-    opacity: 0.65;
-  }
-
-  .ui-flow {
-    margin-top: auto;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .ui-flow span,
-  .ui-tags-inline span {
-    padding: 6px 10px;
-    border-radius: 8px;
-    background: rgba(17, 17, 17, 0.08);
-    font-size: 12px;
-    font-weight: 600;
-  }
-
-  .generic-ui .ui-tags-inline {
-    margin-top: auto;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .generic-ui .ui-tags-inline span {
-    background: rgba(255, 255, 255, 0.1);
-    color: #faf7f3;
-  }
-
-  @media (max-width: 600px) {
-    .showcase-window {
-      padding: 14px 16px;
-      gap: 10px;
-    }
-    .ui-cards-row {
-      grid-template-columns: 1fr;
-    }
-  }
+  .graphic span { text-transform: uppercase; letter-spacing: .08em; }
+  .graphic strong { font-size: 7cqw; letter-spacing: -.05em; line-height: 1; text-wrap: balance; }
+  .graphic small { font-size: 3.4cqw; }
 </style>

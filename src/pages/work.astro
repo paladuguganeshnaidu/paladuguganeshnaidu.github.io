@@ -22,18 +22,18 @@ const filters = [
     <div class="container">
       <div class="subpage-kicker">Portfolio / Work</div>
       <h1 class="t-sub-h1">
-        My Brightest<br />Creations
+        Projects &amp; research
       </h1>
       <p class="subpage-lead">
-        A showcase of my AI systems, developer tools, applied ML, and security engineering—plus{' '}
-        <a href="#repositories" class="inline-anchor">all public GitHub repositories ↓</a>
+        Explore my developer tools, applied machine learning and research. Filter by project status or
+        <a href="#repositories" class="inline-anchor">search my public repositories ↓</a>.
       </p>
     </div>
   </section>
 
   <section class="work-catalog">
     <div class="container">
-      <div class="filters" role="group" aria-label="Filter projects by category">
+      <div class="filters" hidden role="group" aria-label="Filter projects by category">
         {filters.map(([key, label], i) => (
           <button
             type="button"
@@ -48,7 +48,7 @@ const filters = [
       <div class="work-grid">
         {projects.map((project) => (
           <article class="work-card project" data-type={project.type} data-reveal>
-            <a href={project.href} class="work-thumb-link">
+            <a href={project.href} class="work-thumb-link" aria-label={project.name}>
               <ShowcaseThumb project={project} />
             </a>
             <div class="work-card-body">
@@ -78,7 +78,7 @@ const filters = [
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Source ↗
+                      {project.repoLabel || 'Source'} ↗
                     </a>
                   )}
                 </div>

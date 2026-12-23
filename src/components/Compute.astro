@@ -18,6 +18,7 @@ import ArrowCta from './ArrowCta.astro';
         <button
           type="button"
           role="tab"
+          id="mode-local"
           data-mode="local"
           aria-controls="local"
           aria-selected="true"
@@ -27,6 +28,7 @@ import ArrowCta from './ArrowCta.astro';
         <button
           type="button"
           role="tab"
+          id="mode-remote"
           data-mode="remote"
           aria-controls="remote"
           aria-selected="false"
@@ -35,16 +37,16 @@ import ArrowCta from './ArrowCta.astro';
         </button>
       </div>
 
-      <div id="local" role="tabpanel" class="t-body mode-desc">
+      <div id="local" role="tabpanel" aria-labelledby="mode-local" tabindex="0" class="t-body mode-desc">
         Run Ollama on your computer. Your prompts and project context stay on the machine for
         inference.
       </div>
-      <div id="remote" role="tabpanel" class="t-body mode-desc" hidden>
+      <div id="remote" role="tabpanel" aria-labelledby="mode-remote" tabindex="0" class="t-body mode-desc" hidden>
         Connect over SSH to a GPU host you control. Prompts and selected context go to that host
         for inference.
       </div>
 
-      <ArrowCta href="/tuxnest/" label="Explore TuxNest" />
+      <ArrowCta href="/work/tuxnest/" label="Read the case study" />
     </div>
 
     <div class="compute-diagram" aria-hidden="true">
@@ -70,6 +72,7 @@ import ArrowCta from './ArrowCta.astro';
       for (const tab of tabs) {
         const active = tab.dataset.mode === mode;
         tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
         const target = compute.querySelector('#' + tab.dataset.mode);
         if (target) target.hidden = !active;
       }
@@ -79,6 +82,14 @@ import ArrowCta from './ArrowCta.astro';
     }
     for (const tab of tabs) {
       tab.addEventListener('click', () => selectMode(tab.dataset.mode));
+      tab.addEventListener('keydown', (event) => {
+        if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        const next = event.key === 'Home' ? tabs[0] : event.key === 'End' ? tabs[1]
+          : tab === tabs[0] ? tabs[1] : tabs[0];
+        selectMode(next.dataset.mode);
+        next.focus();
+      });
     }
     selectMode(location.hash === '#remote' ? 'remote' : 'local');
   }

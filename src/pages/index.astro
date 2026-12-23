@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import ArrowCta from '../components/ArrowCta.astro';
+import Repositories from '../components/Repositories.astro';
 import HeroArtifacts from '../components/HeroArtifacts.astro';
 import FlipPortrait from '../components/FlipPortrait.astro';
 import ShowcaseThumb from '../components/ShowcaseThumb.astro';
@@ -19,119 +20,43 @@ const featuredProjects = featuredSlugs
   .map((slug) => projects.find((p) => p.slug === slug))
   .filter(Boolean);
 
-const statementWords =
-  'From local inference to production AI. Clean, scalable software built to move fast, respect privacy, and perform in real-world use, driven by clarity, security awareness, and intentional engineering.'.split(
-    ' ',
-  );
 ---
 
 <Layout
   title="Paladugu Ganesh Naidu | AI Systems & Software Engineer — Founder of TuxNest"
-  description="Paladugu Ganesh Naidu on building TuxNest, “India’s first plug and play hybrid AI agent with remote GPU.” Explore his B.Tech journey, research and work."
+  description="Bengaluru software engineer Paladugu Ganesh Naidu builds TuxNest, “India’s first plug and play hybrid AI agent with remote GPU.” Explore projects and research."
 >
-  <!-- 1. HERO -->
-  <section id="hero-section" class="hero-section">
-    <div class="container hero-inner">
-      <div class="hero-identity" aria-label="Candidate overview">
-        PALADUGU GANESH NAIDU · AI SYSTEMS &amp; FULL-STACK ENGINEER · BENGALURU
-      </div>
-
-      <div class="hero-title-wrap">
-        <HeroArtifacts />
-        <h1 class="t-hero-h1 hero-h1">
-          <span>SOFTWARE</span>
-          <span>ENGINEER</span>
-        </h1>
-      </div>
-
-      <div class="hero-portrait-wrap">
-        <FlipPortrait variant="hero" priority />
-      </div>
-
-      <div class="hero-quick-bar" aria-label="Quick recruiter links">
-        <a href="/resume/" class="quick-pill solid">View Résumé →</a>
-        <a href="/work/" class="quick-pill">Projects →</a>
-        <a href={github} class="quick-pill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href={linkedin} class="quick-pill" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-      </div>
-
-      <div class="hero-meta-row">
-        <span class="t-display-h2 hero-year">©2026</span>
-        <span class="t-body hero-since">/BUILDING SINCE 2024</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. BIO / ABOUT -->
-  <section id="bio-section" class="bio-section">
-    <div class="container bio-grid">
-      <div class="bio-left" data-reveal>
-        <h2 class="t-section-h2">Hey!</h2>
-        <p class="t-lead bio-lead">
-          I’m Paladugu Ganesh Naidu, a builder based in Bengaluru, India, currently building{' '}
-          <a href="/tuxnest/" class="bio-inline-link">TuxNest</a> — India’s first plug and play hybrid
-          AI agent with remote GPU.
-        </p>
-      </div>
-
-      <div class="bio-center">
-        <FlipPortrait variant="bio" />
-      </div>
-
-      <div class="bio-right" data-reveal>
-        <p class="t-body">
-          I’m an AI Systems &amp; Full-Stack Engineer at ClinchWorks and a Computer Science
-          undergraduate at NCET (2024–2028), focused on local-first AI developer tooling, RAG
-          pipelines, and security-aware systems.
-        </p>
-        <p class="t-body">
-          From publishing GNCore on PyPI and leading workshops as a Google &amp; Red Hat Student
-          Ambassador to 3D ULPIN geospatial research, I build tools that turn models into reliable
-          software.
-        </p>
-        <div class="bio-cta">
-          <ArrowCta href="/about/" label="Get Started" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. SCROLL-SCRUBBED STATEMENT -->
-  <section class="statement-section" id="statement">
-    <div class="statement-wrap">
-      <p class="t-statement statement-text" data-scroll-statement>
-        {statementWords.map((word) => (
-          <>
-            <span class="scrub-word">{word}</span>{' '}
-          </>
-        ))}
+  <section id="hero-section" class="container hero-section">
+    <div class="intro" id="bio-section">
+      <p class="specialty">AI systems &amp; full-stack engineer</p>
+      <h1>Paladugu <br />Ganesh Naidu<span>.</span></h1>
+      <p class="bio-lead">
+        I’m a software engineer at <a href="/about/">ClinchWorks</a> and the founder of
+        <a href="/tuxnest/">TuxNest</a>. I build tools that let developers run AI models on their own hardware.
       </p>
-    </div>
-  </section>
-
-  <!-- 4. CAPABILITIES / SERVICES -->
-  <section id="services" class="services-section">
-    <div class="container">
-      <h2 class="t-section-h2 section-title" data-reveal>Capabilities</h2>
-      <div class="services-list">
-        {capabilities.map((cap) => (
-          <div class="service-row" data-reveal>
-            <h3 class="t-card-h3">{cap.title}</h3>
-            <p class="t-body service-tags">{cap.tags.join('  •  ')}</p>
-          </div>
-        ))}
+      <div class="hero-actions">
+        <a href="#featured-projects" class="primary">View projects <Icon name="down" size={18} /></a>
+        <a href="/resume/">Résumé <Icon name="right" size={18} /></a>
+      </div>
+      <div class="hero-links">
+        <span><Icon name="pin" size={17} /> Bengaluru, India</span>
+        <a href={github}><Icon name="github" size={18} /> GitHub</a>
+        <a href={linkedin}><Icon name="linkedin" size={17} /> LinkedIn</a>
       </div>
     </div>
+    <div class="portrait-art">
+      <HeroArtifacts />
+      <FlipPortrait variant="hero" priority />
+    </div>
   </section>
 
-  <!-- 5. FEATURED PROJECTS -->
   <section id="featured-projects" class="projects-section">
     <div class="container">
       <div class="projects-head">
         <h2 class="t-section-h2 featured-heading" data-reveal>
-          Featured<br />Projects
+          Selected work
         </h2>
-        <ArrowCta href="/work/" label="View All Work" />
+        <ArrowCta href="/work/" label="All projects" />
       </div>
 
       <div class="featured-grid">
@@ -139,7 +64,7 @@ const statementWords =
           <a href={project.href} class="featured-card" data-reveal>
             <ShowcaseThumb project={project} />
             <div class="featured-meta">
-              <h3 class="t-card-h3">{project.name}</h3>
+              <h3 class="t-card-h3">{project.name} <Icon name="upRight" size={24} /></h3>
               <p class="t-small featured-sub">{project.shortSubtitle}</p>
             </div>
           </a>
@@ -148,61 +73,38 @@ const statementWords =
     </div>
   </section>
 
-  <!-- 6. HIGHLIGHTS (4-CARD 3D FLIP GRID) -->
-  <section id="highlights" class="highlights-section">
+  <section id="highlights" class="hairline-section">
     <div class="container">
-      <h2 class="t-section-h2 section-title" data-reveal>Highlights</h2>
-
+      <h2 class="t-section-h2 section-title">Experience &amp; recognition</h2>
       <div class="highlights-grid">
         {highlights.map((item) => (
-          <div class="flip-card" data-flip-card tabindex="0" role="button" aria-pressed="false" aria-label={`${item.title}: tap or press Enter to flip for link`}>
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                <div class="flip-top-row">
-                  <span class="flip-kicker">{item.eyebrow}</span>
-                  <span class="flip-hint" aria-hidden="true">Flip ↻</span>
-                </div>
-                <p class="t-small flip-quote">{item.quote}</p>
-                <div class="flip-author">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    width="50"
-                    height="50"
-                    loading="lazy"
-                    decoding="async"
-                    class:list={['flip-avatar', { 'flip-avatar-logo': !item.image.includes('portrait') }]}
-                  />
-                  <div>
-                    <strong class="t-small">{item.title}</strong>
-                    <span class="t-small flip-role">{item.subtitle}</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="flip-face flip-back" aria-hidden="true">
-                <span class="flip-emblem" aria-hidden="true">{item.badgeText}</span>
-                <span class="t-small flip-back-eyebrow">{item.eyebrow}</span>
-                <h3 class="t-card-h3 flip-back-title">{item.title}</h3>
-                <a href={item.href} class="arrow-cta light is-internal flip-back-link" tabindex="-1">
-                  <span>Explore</span>
-                  <span class="arrow-box" aria-hidden="true">
-                    <Icon name="right" size={14} />
-                    <Icon name="right" size={14} />
-                  </span>
-                </a>
-              </div>
-            </div>
-          </div>
+          <a class="highlight" href={item.href}>
+            <span class="eyebrow">{item.eyebrow} <Icon name="upRight" size={20} /></span>
+            <h3 class="t-card-h3">{item.title}</h3>
+            <p class="t-small">{item.quote}</p>
+          </a>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- 7. DEEP DIVES / THOUGHTS (3-COLUMN EDITORIAL CARDS) -->
+  <section id="services" class="hairline-section">
+    <div class="container">
+      <h2 class="t-section-h2 section-title">Skills &amp; tools</h2>
+      {capabilities.map((cap) => (
+        <div class="service-row" data-reveal>
+          <h3 class="t-card-h3">{cap.title}</h3>
+          <p class="t-body service-tags">{cap.tags.join('  ·  ')}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <Repositories latest />
+
   <section id="thoughts" class="thoughts-section">
     <div class="container">
-      <h2 class="t-section-h2 section-title" data-reveal>Deep Dives</h2>
+      <h2 class="t-section-h2 section-title" data-reveal>Research &amp; learning</h2>
 
       <div class="thoughts-grid">
         {thoughts.map((post) => (
@@ -220,23 +122,20 @@ const statementWords =
 
         <div class="thought-cta-card" data-reveal>
           <p class="t-card-h3 thought-cta-statement">
-            Follow my B.Tech engineering journey, live AI lab, and technical toolkit—from NCET to
-            TuxNest
+            I started studying computer science at NCET in 2024. Here’s how my work grew from web security to local AI.
           </p>
-          <ArrowCta href="/journey/" label="Explore Journey" light />
+          <ArrowCta href="/journey/" label="My B.Tech journey" light />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 8. CONTACT -->
   <section id="contact" class="contact-section">
     <div class="container contact-grid">
       <div class="contact-left" data-reveal>
         <h2 class="t-section-h2">Let’s talk.</h2>
         <p class="t-body contact-sub">
-          Have a project, AI system, or engineering role in mind? Fill out the form, or reach out
-          directly via email or socials.
+          Have a project or role in mind? This form opens a draft in your email app. You can also copy my address below.
         </p>
 
         <div class="social-pills">
@@ -256,7 +155,7 @@ const statementWords =
       </div>
 
       <div class="contact-card" data-reveal>
-        <form id="contact-form" class="contact-form" novalidate>
+        <form action="mailto:paladuguganeshnaidu@gmail.com" method="post" enctype="text/plain" id="contact-form" class="contact-form" novalidate>
           <div class="field">
             <label for="contact-name">Name</label>
             <input
@@ -287,8 +186,8 @@ const statementWords =
             ></textarea>
           </div>
           <div class="contact-form-actions">
-            <button type="submit" class="submit-btn">Send via Email</button>
-            <button type="button" id="copy-email-btn" class="copy-email-btn">Copy Email</button>
+            <button type="submit" class="submit-btn">Open email draft</button>
+            <button type="button" hidden id="copy-email-btn" class="copy-email-btn">Copy Email</button>
           </div>
           <p id="contact-status" class="contact-status" role="status" aria-live="polite" hidden></p>
         </form>
@@ -298,69 +197,13 @@ const statementWords =
 </Layout>
 
 <script>
-  // Scroll-scrubbed statement word reveal (readable baseline, smooth early contrast ramp)
-  const statement = document.querySelector('[data-scroll-statement]');
-  if (statement) {
-    const words = [...statement.querySelectorAll('.scrub-word')];
-    const updateWords = () => {
-      if (
-        document.body.classList.contains('motion-paused') ||
-        matchMedia('(prefers-reduced-motion: reduce)').matches
-      ) {
-        words.forEach((w) => (w.style.opacity = '1'));
-        return;
-      }
-      const rect = statement.getBoundingClientRect();
-      const start = window.innerHeight * 0.96;
-      const end = window.innerHeight * 0.45;
-      const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
-      const activeCount = Math.floor(progress * (words.length + 2));
-      words.forEach((w, idx) => {
-        w.style.opacity = idx <= activeCount ? '1' : '0.38';
-      });
-    };
-    updateWords();
-    window.addEventListener('scroll', () => requestAnimationFrame(updateWords), { passive: true });
-    window.addEventListener('resize', updateWords);
-  }
-
-  // Click/tap/hover sync for 3D flip highlight cards & accessible back link state
-  document.querySelectorAll('[data-flip-card]').forEach((card) => {
-    const back = card.querySelector('.flip-back');
-    const backLink = card.querySelector('.flip-back-link');
-    const syncFlipA11y = (active) => {
-      card.setAttribute('aria-pressed', String(active));
-      if (back) back.setAttribute('aria-hidden', String(!active));
-      if (backLink) backLink.tabIndex = active ? 0 : -1;
-    };
-
-    card.addEventListener('mouseenter', () => syncFlipA11y(true));
-    card.addEventListener('mouseleave', () => {
-      if (!card.classList.contains('is-flipped')) syncFlipA11y(false);
-    });
-    card.addEventListener('click', (e) => {
-      if (e.target.closest('a')) return;
-      const next = !card.classList.contains('is-flipped');
-      card.classList.toggle('is-flipped', next);
-      syncFlipA11y(next);
-    });
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        if (document.activeElement?.tagName === 'A') return;
-        e.preventDefault();
-        const next = !card.classList.contains('is-flipped');
-        card.classList.toggle('is-flipped', next);
-        syncFlipA11y(next);
-      }
-    });
-  });
-
   // Contact form validation + mailto + clipboard copy
   const form = document.querySelector('#contact-form');
   const status = document.querySelector('#contact-status');
   const copyBtn = document.querySelector('#copy-email-btn');
 
   if (copyBtn && status) {
+    copyBtn.hidden = false;
     copyBtn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText('paladuguganeshnaidu@gmail.com');
@@ -398,178 +241,82 @@ const statementWords =
 </script>
 
 <style>
-  /* 1. HERO */
   .hero-section {
-    padding-top: 120px;
-    padding-bottom: 48px;
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .hero-inner {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 32px;
-  }
-
-  .hero-identity {
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-align: center;
-    color: var(--ink-50);
-  }
-
-  .hero-title-wrap {
-    position: relative;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-  }
-
-  .hero-h1 {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-    z-index: 2;
-  }
-
-  .hero-h1 span {
-    display: block;
-  }
-
-  .hero-portrait-wrap {
-    display: flex;
-    justify-content: center;
-  }
-
-  .hero-quick-bar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-  }
-
-  .quick-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 8px 14px;
-    border-radius: 10px;
-    border: 1px solid var(--ink-15);
-    background: #ffffff;
-    color: var(--ink);
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-  }
-
-  .quick-pill.solid {
-    background: var(--ink);
-    color: var(--paper);
-    border-color: var(--ink);
-  }
-
-  .quick-pill:hover {
-    background: var(--ink);
-    color: var(--paper);
-    border-color: var(--ink);
-    transform: translateY(-2px);
-  }
-
-  .hero-meta-row {
-    width: 100%;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px;
-    margin-top: 4px;
-  }
-
-  .hero-since {
-    letter-spacing: -0.04em;
-    color: var(--ink);
-  }
-
-  /* 2. BIO / ABOUT */
-  .bio-section {
-    padding-block: 104px 96px;
-  }
-
-  .bio-grid {
+    padding-block: clamp(128px, 10vw, 172px) 58px;
     display: grid;
-    grid-template-columns: minmax(0, 300px) minmax(0, 400px) minmax(0, 360px);
-    justify-content: space-between;
+    grid-template-columns: 56fr 44fr;
     align-items: center;
-    gap: 40px;
   }
 
-  .bio-left {
+  .specialty, .eyebrow {
     display: flex;
-    flex-direction: column;
-    gap: 28px;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 650;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--crimson);
   }
-
+  .specialty::before {
+    content: '';
+    width: 32px;
+    height: 2px;
+    background: var(--vermillion);
+  }
+  h1 {
+    margin: 26px 0 24px -0.045em;
+    font-size: min(8vw, 97px);
+    line-height: .98;
+    letter-spacing: -.062em;
+    word-spacing: .035em;
+    font-weight: 720;
+  }
+  h1 span { color: var(--vermillion); }
   .bio-lead {
-    color: var(--ink);
-  }
-
-  .bio-inline-link {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    text-decoration-thickness: 1.5px;
-  }
-
-  .bio-center {
-    display: flex;
-    justify-content: center;
-  }
-
-  .bio-right {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .bio-right p {
     color: var(--ink-72);
+    font-size: clamp(18px, 1.65vw, 22px);
+    line-height: 1.48;
+    max-width: 44ch;
+    text-wrap: pretty;
   }
-
-  .bio-cta {
-    margin-top: 8px;
+  .bio-lead a { color: var(--ink); font-weight: 620; }
+  .bio-lead a:hover { text-decoration: underline; }
+  .hero-actions, .hero-actions a, .hero-links, .hero-links > * {
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
-
-  /* 3. SCROLL STATEMENT */
-  .statement-section {
-    padding-block: 120px;
+  .hero-actions { margin-block: 30px; }
+  .hero-actions a {
+    font-size: 16px;
+    font-weight: 580;
+    padding: 14px 22px;
+    border-radius: 50px;
+    border: 1px solid var(--ink-15);
+    transition: background .2s, color .2s;
   }
-
-  .statement-wrap {
-    width: min(840px, calc(100% - 40px));
-    margin-inline: auto;
+  .hero-actions .primary { background: var(--ink); color: var(--paper); }
+  .hero-actions a:hover { background: var(--crimson); color: white; }
+  .hero-links {
+    color: var(--ink-72);
+    font-size: 15px;
+    gap: 20px;
+    flex-wrap: wrap;
   }
-
-  .scrub-word {
-    transition: opacity 0.25s ease;
-  }
-
-  /* 4. SERVICES / CAPABILITIES */
-  .services-section {
-    padding-block: 80px;
+  .hero-links > * { gap: 7px; }
+  .hero-links span { padding-right: 20px; border-right: 1px solid var(--ink-15); }
+  .hero-links a:hover { color: var(--crimson); }
+  .portrait-art { position: relative; aspect-ratio: 1; }
+  .portrait-art :global(.portrait-hero) {
+    width: 100%;
+    height: 100%;
+    clip-path: circle(43.4%);
   }
 
   .section-title {
     margin-bottom: 56px;
-  }
-
-  .services-list {
-    display: flex;
-    flex-direction: column;
   }
 
   .service-row {
@@ -586,9 +333,9 @@ const statementWords =
     text-align: right;
   }
 
-  /* 5. FEATURED PROJECTS */
   .projects-section {
-    padding-block: 104px 80px;
+    padding-block: 56px 80px;
+    border-top: 1px solid var(--line);
   }
 
   .projects-head {
@@ -596,13 +343,13 @@ const statementWords =
     align-items: flex-end;
     justify-content: space-between;
     gap: 24px;
-    margin-bottom: 48px;
+    margin-bottom: 32px;
   }
 
   .featured-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 16px;
+    gap: 42px 24px;
   }
 
   .featured-card {
@@ -620,147 +367,27 @@ const statementWords =
     margin-top: 4px;
   }
 
-  /* 6. HIGHLIGHTS (4-CARD 3D FLIP) */
-  .highlights-section {
-    padding-block: 96px;
+  .featured-meta h3, .eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
-
+  .featured-card:hover h3 { color: var(--crimson); }
   .highlights-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
   }
-
-  .flip-card {
-    height: 360px;
-    perspective: 1200px;
-    cursor: pointer;
+  .highlight {
+    padding: 28px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-media);
   }
+  .highlight:hover { border-color: var(--ink); }
+  .highlight h3 { margin: 24px 0 10px; }
+  .highlight p { color: var(--ink-72); max-width: 56ch; }
 
-  .flip-inner {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transform-style: preserve-3d;
-    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .flip-card:hover .flip-inner,
-  .flip-card.is-flipped .flip-inner {
-    transform: rotateY(180deg);
-  }
-
-  .flip-face {
-    position: absolute;
-    inset: 0;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    background: var(--ink);
-    color: var(--paper);
-    border-radius: var(--radius-card);
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    overflow: hidden;
-  }
-
-  .flip-back {
-    transform: rotateY(180deg);
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 14px;
-  }
-
-  .flip-top-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .flip-kicker {
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--paper-50);
-  }
-
-  .flip-hint {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--paper-90);
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: rgba(250, 247, 243, 0.14);
-  }
-
-  .flip-quote {
-    color: var(--paper-90);
-    line-height: 1.45;
-  }
-
-  .flip-author {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .flip-avatar {
-    width: 50px;
-    height: 50px;
-    border-radius: 999px;
-    object-fit: cover;
-    background: #222;
-    flex-shrink: 0;
-  }
-
-  .flip-avatar-logo {
-    object-fit: contain;
-    background: var(--paper);
-    padding: 6px;
-  }
-
-  .flip-author strong {
-    display: block;
-    font-weight: 600;
-    color: var(--paper);
-  }
-
-  .flip-role {
-    display: block;
-    color: var(--paper-50);
-    font-size: 14px;
-  }
-
-  .flip-emblem {
-    width: 60px;
-    height: 60px;
-    border-radius: 16px;
-    background: var(--paper);
-    color: var(--ink);
-    display: grid;
-    place-items: center;
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: -0.04em;
-  }
-
-  .flip-back-eyebrow {
-    color: var(--paper-50);
-  }
-
-  .flip-back-title {
-    color: var(--paper);
-  }
-
-  .flip-back-link {
-    margin-top: 6px;
-  }
-
-  /* 7. DEEP DIVES / THOUGHTS */
   .thoughts-section {
     padding-block: 96px;
   }
@@ -848,9 +475,10 @@ const statementWords =
     line-height: 1.18;
   }
 
-  /* 8. CONTACT */
+  /* Contact */
   .contact-section {
-    padding-block: 104px 80px;
+    padding-block: 56px 80px;
+    border-top: 1px solid var(--line);
   }
 
   .contact-grid {
@@ -994,13 +622,6 @@ const statementWords =
 
   /* RESPONSIVE BREAKPOINTS */
   @media (max-width: 1120px) {
-    .bio-grid {
-      grid-template-columns: 1fr;
-      gap: 40px;
-    }
-    .highlights-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
     .thoughts-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1011,33 +632,19 @@ const statementWords =
 
   @media (max-width: 809px) {
     .hero-section {
-      padding-top: 96px;
-      padding-bottom: 40px;
-      min-height: auto;
-    }
-    .hero-inner {
+      grid-template-columns: 1fr;
+      padding-block: 106px 34px;
       gap: 24px;
     }
-    .hero-identity {
-      font-size: 11px;
-      letter-spacing: 0.06em;
-    }
-    .hero-year {
-      display: none;
-    }
-    .hero-meta-row {
-      justify-content: center;
-      margin-top: 0;
-    }
-    .bio-section {
-      padding-block: 64px;
-    }
-    .statement-section {
-      padding-block: 72px;
-    }
-    .services-section,
+    .portrait-art { width: min(76vw, 350px); margin: auto; }
+    h1 { font-size: min(13.6vw, 84px); margin-block: 18px; }
+    .specialty, .eyebrow { font-size: 11px; letter-spacing: .06em; }
+    .specialty::before { width: 20px; }
+    .hero-actions { margin-block: 22px; gap: 8px; }
+    .hero-actions a { font-size: 15px; padding: 12px 15px; gap: 7px; }
+    .hero-links { font-size: 14px; gap: 13px; }
+    .hero-links span { padding-right: 12px; }
     .projects-section,
-    .highlights-section,
     .thoughts-section,
     .contact-section {
       padding-block: 56px;
@@ -1055,8 +662,8 @@ const statementWords =
       text-align: left;
     }
     .projects-head {
-      flex-direction: column;
-      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
       margin-bottom: 32px;
     }
     .featured-grid,
@@ -1071,5 +678,11 @@ const statementWords =
     .contact-form-actions {
       grid-template-columns: 1fr;
     }
+  }
+  @media (max-width: 350px) {
+    .specialty { font-size: 10px; gap: 7px; }
+    .hero-links { font-size: 13px; gap: 9px; }
+    .hero-links > * { gap: 4px; }
+    .hero-links span { padding-right: 8px; }
   }
 </style>

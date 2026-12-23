@@ -77,6 +77,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 
 // Project filters on /work/
 const filters = document.querySelectorAll('[data-filter]');
+if (filters.length) filters[0].closest('.filters').hidden = false;
 for (const button of filters) {
   button.setAttribute('aria-pressed', String(button.classList.contains('active')));
   button.addEventListener('click', () => {

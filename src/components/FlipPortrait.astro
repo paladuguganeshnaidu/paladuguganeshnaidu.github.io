@@ -65,25 +65,11 @@ const clipId = `portrait-cut-${variant}`;
     top: 2%;
   }
 
-  /* Hero compact B&W moody portrait (200x228) */
-  .portrait-hero {
-    width: 200px;
-    height: 228px;
-    border-radius: 16px;
-    background: radial-gradient(circle at 50% 34%, #2f2f31, #0c0c0d 82%);
-    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.16);
-  }
-
-  .portrait-hero .portrait-stage::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 50% 30%, transparent 32%, rgba(0, 0, 0, 0.56) 100%);
-    pointer-events: none;
-  }
-
   .portrait-hero img {
-    filter: grayscale(1) contrast(1.24) brightness(0.92);
+    width: 84%;
+    margin-inline: auto;
+    top: -1%;
+    filter: grayscale(1) contrast(1.1);
   }
 
   /* Bio crimson red-lit studio portrait (400x456) */
@@ -111,30 +97,7 @@ const clipId = `portrait-cut-${variant}`;
     filter: contrast(1.18) saturate(0.9) brightness(0.92);
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .js-motion .portrait-bio {
-      transform: perspective(1200px) rotateY(-18deg) scale(0.92);
-      opacity: 0.35;
-      transition:
-        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.7s ease;
-    }
-
-    .js-motion .portrait-bio.visible {
-      transform: perspective(1200px) rotateY(0deg) scale(1);
-      opacity: 1;
-    }
-  }
-
   @media (max-width: 809px) {
-    .portrait-hero {
-      width: 220px;
-      height: 252px;
-      background: radial-gradient(circle at 50% 36%, #e31922 0%, #a50810 58%, #4d0307 100%);
-    }
-    .portrait-hero img {
-      filter: contrast(1.18) saturate(0.9) brightness(0.92);
-    }
     .portrait-bio {
       width: 100%;
       max-width: 350px;
