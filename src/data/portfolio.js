@@ -21,48 +21,28 @@ export const capabilities = [
 
 export const highlights = [
   {
-    id: 'tuxnest',
-    eyebrow: 'Founder · Lead Developer',
+    eyebrow: 'Founder & lead developer',
     title: 'TuxNest',
-    subtitle: 'Hybrid AI Coding Agent',
-    quote:
-      'I built India’s first plug and play hybrid AI agent with remote GPU—letting developers switch cleanly between local Ollama and SSH remote compute in VS Code and Desktop.',
+    quote: 'I built TuxNest to give developers control over where their models run and which code changes they accept. I describe it as “India’s first plug and play hybrid AI agent with remote GPU.”',
     href: '/tuxnest/',
-    badgeText: 'TN',
-    image: '/images/tuxnest.webp',
   },
   {
-    id: 'clinchworks',
-    eyebrow: 'April 2026 – Present',
+    eyebrow: 'April 2026 – present',
     title: 'ClinchWorks',
-    subtitle: 'AI Systems & Full-Stack Engineer',
-    quote:
-      'Building interfaces, backend APIs, authentication, databases, AI integrations, and cloud deployments across ClinchWorks, VoiceOMagic, and Samartha Gamana Infra.',
+    quote: 'As an AI systems and full-stack engineer, I build interfaces, APIs and AI integrations for ClinchWorks, VoiceOMagic and Samartha Gamana Infra.',
     href: '/about/',
-    badgeText: 'CW',
-    image: '/images/profile/portrait.webp',
   },
   {
-    id: 'ambassador',
-    eyebrow: 'Campus Leadership',
+    eyebrow: 'Campus leadership',
     title: 'Google & Red Hat',
-    subtitle: 'Top 46 of 4,000+ GSAs',
-    quote:
-      'Organized campus workshops around Google technologies as a Google Student Ambassador (May–July 2026) and serve as a Red Hat Student Ambassador alongside Linux & Python studies.',
+    quote: 'I organized workshops as a Google Student Ambassador and ranked in the top 46 of 4,000+ ambassadors. I now serve as a Red Hat Student Ambassador.',
     href: '/journey/#second-year',
-    badgeText: 'SA',
-    image: '/logos/certifications/redhat-getting-started-linux.png',
   },
   {
-    id: 'credentials',
-    eyebrow: 'Verified Credentials',
-    title: '18+ Certifications',
-    subtitle: 'Copilot · Cisco · SQL · ISC2',
-    quote:
-      'GitHub Copilot Certified, Gemini Certified University Student, all three HackerRank SQL credentials, Cisco Ethical Hacker, IBM Cybersecurity, and Top 7% TryHackMe learner.',
+    eyebrow: 'Certifications & coursework',
+    title: 'AI, databases & security',
+    quote: 'My training includes GitHub Copilot, Google Gemini, all three HackerRank SQL credentials and Cisco Ethical Hacker.',
     href: '/certifications/',
-    badgeText: 'CR',
-    image: '/logos/copilot.png',
   },
 ];
 
@@ -74,7 +54,7 @@ export const projects = [
     name: 'TuxNest',
     shortSubtitle: 'Hybrid AI Coding Agent · VS Code & Desktop',
     category: 'AI developer tools',
-    badge: 'Created & actively developed · Local-first AI',
+    badge: 'Active · Developer tools',
     type: 'active',
     year: '2026',
     role: 'Founder, Creator & Lead Developer',
@@ -87,22 +67,22 @@ export const projects = [
     secondaryLabel: 'Product overview',
     theme: 'tuxnest',
     summary:
-      'A local-first AI engineering environment for VS Code and Windows Desktop, created, owned and developed by Paladugu Ganesh Naidu. Ask, Plan and Agent modes connect repository context, reviewed edits, approved commands, local Ollama and user-managed remote GPU inference.',
+      'TuxNest lets developers work with a model on their laptop or connect to a GPU they control over SSH. They can review a proposed change before it reaches the codebase.',
     overview:
-      'TuxNest delivers one consistent developer-in-the-loop coding workflow across local laptop Ollama instances and user-managed remote GPU servers connected over an encrypted SSH tunnel—with zero hosted telemetry or vendor lock-in.',
+      'I wanted to keep the review process the same whether a model runs locally or on a separate machine. TuxNest brings questions, plans and file changes into one workflow in VS Code. TuxNest Desktop offers a standalone workspace on Windows.',
     highlights: [
-      'Three explicit interaction modes: Ask (read-only repo exploration), Plan (scoped verification plan), and Agent (tiered edit & command approval).',
-      'Windows x64 Desktop candidate featuring native Windows LPAC AppContainer sandboxing (TuxNest.SandboxHost.exe) with zero Docker or WSL requirements.',
-      'Turn-based file checkpoints enabling one-click rollback, batched frame-aligned Markdown streaming, and explicit command cancellation locking.',
+      'Ask explores code, Plan outlines the work and Agent proposes changes for review.',
+      'Checkpoints let developers roll back edits from a single turn.',
+      'The VS Code extension is on Visual Studio Marketplace and TuxNest Desktop is on the Microsoft Store.',
     ],
     sections: [
       {
-        heading: 'Sandboxing, Approvals & Checkpoint Architecture',
-        body: 'Built with security-first controls so AI suggestions never execute silently. Tiered approval gates prompt before file mutations or shell runs, retaining full stdout/stderr diagnostics on failure. On Windows Desktop, TuxNest.SandboxHost.exe isolates untrusted execution in a native Low Privilege Application Container (LPAC), while turn-level checkpoints let developers revert any change cleanly.',
+        heading: 'What leaves the laptop?',
+        body: 'With local Ollama inference, prompts and project context stay on the developer’s machine. For larger models, the extension can reach a remote Ollama server through SSH. The remote host receives the prompt and selected context, so its access and retention policies matter.',
       },
       {
-        heading: 'Hybrid Local & Remote GPU Compute',
-        body: 'Developers choose per session whether inference runs locally via Ollama or over an SSH tunnel to their own remote GPU machine.Prompts and included workspace context travel directly between the editor and the configured host without third-party relay servers.',
+        heading: 'Reviewing a change',
+        body: 'A developer can inspect the proposed diff, approve a command and read its output. If a test fails, the command output stays available for diagnosis. A checkpoint gives the developer a way back to the files from before that turn.',
       },
     ],
   },
@@ -120,9 +100,10 @@ export const projects = [
     ctaLabel: 'Case study →',
     liveUrl: 'https://pypi.org/project/gncore/',
     repoUrl: github + '/gncoresite',
+    repoLabel: 'Website source',
     theme: 'gncore',
     summary:
-      'A Markdown-driven AI workflow framework published on PyPI for reusing structured AI workflows across software, machine learning and systems engineering projects.',
+      'A Python package for storing reusable AI workflows in Markdown. Teams can review a workflow in Git alongside the code that uses it.',
     overview:
       'Released on PyPI in August 2026, GNCore packages repeatable AI engineering routines into readable, version-controlled Markdown workflow specs executable across Python repositories.',
     highlights: [
@@ -159,7 +140,7 @@ export const projects = [
     secondaryLabel: 'Research overview',
     theme: 'ulpin',
     summary:
-      'Research blueprint and demonstration stack for a backward-compatible volumetric extension of India’s ULPIN framework combining GIS, LiDAR, AI reconstruction and open spatial standards.',
+      'Our NCET team proposed a way to register individual floors, apartments and underground spaces while keeping India’s existing land parcel IDs. We tested the idea with synthetic parcels in CesiumJS.',
     overview:
       'Developed for SIH 2026 Problem 26011 alongside our NCET team under Dr. Bhargava R, 3D ULPIN preserves India’s existing 14-character ground parcel identifier (ULPIN) while attaching hierarchical Volumetric Property Reference IDs (VPRIDs) for multi-storey units, basements, utilities, and air-rights.',
     highlights: [
@@ -194,7 +175,7 @@ export const projects = [
     repoUrl: github + '/paper-orchestra',
     theme: 'paper',
     summary:
-      'A multi-agent framework for automated AI research paper writing—turning unconstrained pre-writing ideas and experimental logs into submission-ready LaTeX manuscripts.',
+      'PaperOrchestra turns experiment notes into a LaTeX draft. Separate agents outline the paper, collect literature, draft sections and generate figures for researcher review.',
     overview:
       'PaperOrchestra coordinates specialized authoring agents for outline design, literature synthesis, section drafting, content refinement, and automated plot/diagram generation while preserving full researcher oversight.',
     highlights: [
@@ -229,7 +210,7 @@ export const projects = [
     repoUrl: github + '/lumidesk-ai',
     theme: 'lumidesk',
     summary:
-      'A student-first AI workspace combining a Visual Learning Assistant and an AI Report Studio that preserves PDF template geometry.',
+      'Students can explore a concept through diagrams and short quizzes, then draft a report using the layout of an authorized PDF template.',
     overview:
       'Built in Python 3.11+, LumiDesk AI pairs NVIDIA Nemotron-backed concept breakdowns (examples, step-by-step explanations, Mermaid diagrams, and knowledge checks) with a structured PDF Report Studio and Google OpenID Connect authentication.',
     highlights: [
@@ -241,6 +222,42 @@ export const projects = [
       {
         heading: 'Geometry-Preserving Report Studio & Learning Flow',
         body: 'Instead of forcing students into plain text exports, the AI Report Studio inspects authorized template PDFs to retain original layout geometry and non-text artwork while populating structured project prose. Paired with visual Mermaid concept walkthroughs, students move smoothly from understanding to submission.',
+      },
+    ],
+  },
+  {
+    slug: 'tuxnest-websites',
+    name: 'TuxNest product sites',
+    shortSubtitle: 'Product documentation & deployment',
+    category: 'Web engineering',
+    badge: 'Built · Product websites',
+    type: 'built',
+    year: '2026',
+    role: 'Developer & maintainer',
+    stack: 'HTML · CSS · Python · Cloudflare Pages',
+    href: '/work/tuxnest-websites/',
+    liveUrl: product,
+    repoUrl: github + '/tuxnest-websites',
+    secondaryUrl: '/tuxnest/',
+    secondaryLabel: 'Product overview',
+    theme: 'sites',
+    summary:
+      'The TuxNest websites help developers compare the Windows app, VS Code extension and remote GPU options. Each site has its own guides and deployment.',
+    overview:
+      'A developer looking for a VS Code extension needs a different starting point from someone sizing a GPU. I split the documentation into product sites and kept a common entry point for comparing them.',
+    highlights: [
+      'The main site links to dedicated Desktop, VS Code and SSH guides.',
+      'Static HTML keeps installation links and setup guidance readable without a client-side app.',
+      'Python validation and GitHub Actions check the sites before deployment to Cloudflare Pages.',
+    ],
+    sections: [
+      {
+        heading: 'From hardware to installation',
+        body: 'The SSH site organizes GPU guidance by model size. The Desktop and VS Code sites then point visitors to the relevant store and explain the workflow in that environment.',
+      },
+      {
+        heading: 'Publishing several sites together',
+        body: 'Each product directory includes its own assets, redirects and metadata. Keeping them in one repository lets me review cross-site navigation in one pull request and verify the live responses after publishing.',
       },
     ],
   },

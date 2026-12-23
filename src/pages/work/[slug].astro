@@ -55,7 +55,9 @@ const moreProjects = projects
             <div class="case-live-cta">
               <ArrowCta
                 href={project.liveUrl}
-                label={project.liveUrl.startsWith('http') ? 'Live Link' : 'Open Overview'}
+                label={project.liveUrl === project.repoUrl ? 'View on GitHub'
+                  : project.slug === 'gncore' ? 'View on PyPI'
+                  : project.liveUrl.startsWith('http') ? 'Visit site' : 'Open overview'}
               />
             </div>
           )}
@@ -107,7 +109,7 @@ const moreProjects = projects
             target="_blank"
             rel="noopener noreferrer"
           >
-            Source on GitHub ↗
+            {project.repoLabel || 'Source on GitHub'} ↗
           </a>
         )}
         {project.secondaryUrl && (
@@ -183,7 +185,7 @@ const moreProjects = projects
 
   .prose-narrow {
     max-width: 820px;
-    margin-inline: 0;
+    margin-inline: auto;
   }
 
   .case-block {

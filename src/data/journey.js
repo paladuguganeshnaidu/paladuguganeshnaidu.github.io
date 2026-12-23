@@ -111,7 +111,7 @@ export const years = [
       [
         'November 2026',
         'TuxNest Desktop and LumiDesk AI',
-        'I extended the work to a standalone Windows desktop candidate. For students, LumiDesk AI combines visual explanations and knowledge checks with a report studio.',
+        'I published a Windows preview of TuxNest Desktop. For students, LumiDesk AI combines visual explanations and knowledge checks with a report studio.',
         ['Desktop releases', repo('tuxnestdesktop-releases')],
         ['LumiDesk AI', repo('lumidesk-ai')],
       ],
@@ -120,6 +120,13 @@ export const years = [
         'AI-assisted research writing',
         'My public research projects include PaperOrchestra, a multi-agent framework for turning notes and experimental logs into structured LaTeX manuscripts.',
         ['PaperOrchestra', repo('paper-orchestra')],
+      ],
+      [
+        'December 2026',
+        'Publishing the TuxNest product sites',
+        'I brought the TuxNest websites into one repository, with separate guides for Desktop, VS Code and SSH. The sites use GitHub Actions for validation and Cloudflare Pages for hosting.',
+        ['Web engineering case study', '/work/tuxnest-websites/'],
+        ['Desktop demo site', repo('demotuxnest')],
       ],
       [
         'Current',

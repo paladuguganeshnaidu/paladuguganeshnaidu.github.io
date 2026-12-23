@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Icon from '../components/Icon.astro';
 import archivoNormal from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url';
 import { name, email, github, linkedin, product } from '../data/profile';
 
@@ -21,7 +22,7 @@ const footerLinks = [
   ['Home', '/'],
   ['About Me', '/about/'],
   ['Journey', '/journey/'],
-  ['Works', '/work/'],
+  ['Projects', '/work/'],
   ['TuxNest', '/tuxnest/'],
   ['Research', '/research/'],
   ['Roadmap', '/roadmap/'],
@@ -117,7 +118,16 @@ if (route !== '/' && !noindex)
     <header class="floating-nav-wrap">
       <div class="floating-nav" id="floating-nav">
         <div class="nav-bar">
-          <a href="/" class="brand" aria-label="Paladugu Ganesh Naidu home">Ganesh Naidu</a>
+          <a href="/" class="brand" aria-label="Paladugu Ganesh Naidu home">
+            <img src="/favicon.svg" alt="" width="34" height="34" />
+            Ganesh Naidu
+          </a>
+          <nav class="nav-primary" aria-label="Featured pages">
+            {navLinks.filter(([, href]) => ['/work/', '/about/', '/research/', '/journey/', '/resume/'].includes(href)).map(([label, href]) => (
+              <a href={href} aria-current={route === href ? 'page' : undefined}>{label}</a>
+            ))}
+          </nav>
+          <a class="nav-contact" href="/#contact">Get in touch <Icon name="upRight" size={18} /></a>
           <button
             class="menu-toggle"
             type="button"
@@ -149,12 +159,12 @@ if (route !== '/' && !noindex)
       <div class="container footer-grid">
         <div class="footer-col-title">
           <h2 class="t-display-h2 footer-heading">
-            Building AI<br />Systems<br />that Ship.
+            Ganesh Naidu<br />Bengaluru, India
           </h2>
         </div>
 
         <div class="footer-col">
-          <h4 class="t-footer-h4 footer-label">/Quick links</h4>
+          <h4 class="t-footer-h4 footer-label">Quick links</h4>
           <div class="footer-pills">
             {footerLinks.map(([label, href]) => (
               <a href={href} class="footer-pill" aria-current={route === href ? 'page' : undefined}>
@@ -165,7 +175,7 @@ if (route !== '/' && !noindex)
         </div>
 
         <div class="footer-col">
-          <h4 class="t-footer-h4 footer-label">/Contact</h4>
+          <h4 class="t-footer-h4 footer-label">Contact</h4>
           <a href={email} class="footer-email">paladuguganeshnaidu@gmail.com</a>
           <div class="footer-meta-links">
             <a href={github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -192,52 +202,50 @@ if (route !== '/' && !noindex)
 <style>
   .floating-nav-wrap {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    padding-top: 24px;
-    padding-bottom: 18px;
-    display: flex;
-    justify-content: center;
+    inset: 0 0 auto;
     z-index: 120;
-    pointer-events: none;
-    background: linear-gradient(180deg, rgba(250, 247, 243, 0.94) 55%, rgba(250, 247, 243, 0) 100%);
+    background: var(--paper-90);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
   }
 
   .floating-nav {
-    pointer-events: auto;
-    width: 340px;
-    max-width: calc(100vw - 32px);
-    background: var(--ink);
-    color: var(--paper);
-    border-radius: 20px;
-    padding: 10px 12px;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
-    border: 1px solid rgba(250, 247, 243, 0.1);
-    transition: box-shadow 0.25s ease;
+    position: relative;
+    width: min(var(--container), calc(100% - 40px));
+    margin: auto;
   }
 
-  .nav-bar {
+  .nav-bar, .brand, .nav-primary, .nav-contact {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 12px;
-    min-height: 36px;
   }
 
+  .nav-bar { min-height: 82px; }
   .brand {
-    font-size: 19px;
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.03em;
-    color: var(--paper);
-    padding-left: 8px;
-    white-space: nowrap;
+    font-size: 21px;
+    font-weight: 720;
+    letter-spacing: -0.05em;
+    margin-right: auto;
   }
+  .nav-primary {
+    gap: clamp(18px, 2.5vw, 42px);
+    margin-right: auto;
+    font-size: 16px;
+    font-weight: 520;
+  }
+  .nav-contact {
+    font-weight: 620;
+    font-size: 16px;
+    gap: 6px;
+  }
+  .nav-contact svg { color: var(--crimson); }
+  .nav-bar a:hover, .nav-primary [aria-current] { color: var(--crimson); }
 
   .menu-toggle {
-    width: 44px;
-    height: 36px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--ink-15);
     border-radius: 8px;
     background: var(--paper);
     color: var(--ink);
@@ -282,6 +290,15 @@ if (route !== '/' && !noindex)
   }
 
   .nav-drawer {
+    position: absolute;
+    right: 0;
+    width: min(360px, 100%);
+    padding: 12px;
+    background: var(--ink);
+    border-radius: 16px;
+    box-shadow: 0 12px 36px #1112;
+    max-height: calc(100dvh - 100px);
+    overflow: auto;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
@@ -441,15 +458,19 @@ if (route !== '/' && !noindex)
     }
   }
 
+  @media (max-width: 920px) {
+    .nav-primary { display: none; }
+    .nav-bar { min-height: 68px; }
+    .brand { font-size: 18px; gap: 8px; }
+    .brand img { width: 28px; }
+    .nav-contact { font-size: 14px; }
+  }
+
+  @media (max-width: 370px) {
+    .nav-contact { display: none; }
+  }
+
   @media (max-width: 809px) {
-    .floating-nav-wrap {
-      padding-top: 14px;
-      padding-bottom: 14px;
-    }
-    .floating-nav {
-      width: 342px;
-      padding: 8px 10px;
-    }
     .site-footer {
       padding-top: 64px;
     }
@@ -459,7 +480,10 @@ if (route !== '/' && !noindex)
     .menu-toggle {
       display: none;
     }
+    .floating-nav-wrap { position: static; }
     .nav-drawer {
+      position: static;
+      width: 100%;
       display: grid !important;
     }
   }

@@ -59,9 +59,12 @@ try {
   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), 'light');
   assert.equal(await page.locator('.service-row').count(), 4);
   assert.equal(await page.locator('.featured-card').count(), 4);
-  assert.equal(await page.locator('.flip-card').count(), 4);
+  assert.equal(await page.locator('.highlight').count(), 4);
   assert.equal(await page.locator('.thought-card').count(), 2);
   assert(await page.locator('.bio-lead').isVisible());
+  assert.equal(await page.locator('.hero-actions a[href="/resume/"]').count(), 1);
+  assert.equal(await page.locator('.hero-links a').count(), 2);
+  assert.equal(await page.locator('.repo-list a').count(), 5);
   assert(await page.evaluate(() => document.fonts.check('48px "Archivo Variable"')));
   assert.equal(await page.locator('canvas').count(), 0);
 
@@ -80,6 +83,13 @@ try {
       .evaluate((img) => img.naturalWidth > 0 && img.naturalHeight > 0),
     'Hero portrait did not load',
   );
+  await page.locator('.hero-actions a[href="#featured-projects"]').click();
+  await page.waitForURL('**/#featured-projects');
+  await page.locator('#contact-form button[type="submit"]').click();
+  assert.match(await page.locator('#contact-status').innerText(), /valid email/);
+  await page.locator('#copy-email-btn').click();
+  await page.locator('#contact-status').filter({hasText: 'paladuguganeshnaidu@gmail.com'}).waitFor();
+  await page.goto('http://127.0.0.1:4321/about/');
   assert(
     await page
       .locator('.portrait-bio img')
@@ -87,6 +97,7 @@ try {
     'Bio portrait did not load',
   );
 
+  await page.goto('http://127.0.0.1:4321/');
   // Floating navbar open/close
   await page.getByRole('button', { name: 'Open navigation' }).click();
   assert.equal(
@@ -197,6 +208,7 @@ try {
     'about',
     'work',
     'work/tuxnest',
+    'work/tuxnest-websites',
     'lab',
     'journey',
     'research',
@@ -232,9 +244,15 @@ try {
 
   // TuxNest page + compute switcher
   await page.goto('http://127.0.0.1:4321/tuxnest/');
-  assert(await page.getByRole('heading', { name: /TuxNest/ }).isVisible());
+  assert(await page.getByRole('heading', { name: /TuxNest/, level: 1 }).isVisible());
   assert(await page.getByText('Creator · Owner · Lead Developer', { exact: true }).isVisible());
   assert.equal(await page.getByRole('link', { name: 'View source repository ↗' }).count(), 1);
+  assert.equal(await page.locator('a[href*="apps.microsoft.com/detail/"]').count(), 1);
+  assert.equal(await page.locator('a[href*="marketplace.visualstudio.com/items"]').count(), 1);
+  await page.locator('[data-mode="local"]').press('ArrowRight');
+  assert(await page.locator('#remote').isVisible());
+  await page.keyboard.press('Home');
+  assert(await page.locator('#local').isVisible());
   await page.locator('[data-mode="remote"]').click();
   assert(await page.locator('#remote').isVisible());
   assert(await page.locator('#local').isHidden());
@@ -246,7 +264,7 @@ try {
 
   assert.deepEqual(errors, []);
   console.log(
-    'Desktop/mobile, Archivo font, Majd layout, journey navigation, motion pause, pill menu, filters, case studies, roadmap, TuxNest compute toggle, reduced motion and no-JS roadmap passed.',
+    'Desktop/mobile, Archivo font, contact controls, journey navigation, motion pause, navigation menu, filters, case studies, roadmap, TuxNest compute toggle, reduced motion and no-JS roadmap passed.',
   );
 } finally {
   await browser?.close();

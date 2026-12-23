@@ -31,7 +31,8 @@
   --paper-50: rgba(250, 247, 243, 0.74);
   --paper-30: rgba(250, 247, 243, 0.45);
   --accent: #eb4d6d;
-  --crimson: #b80c16;
+  --crimson: #b03116;
+  --vermillion: #f34e28;
   --font-sans: 'Archivo Variable', 'Archivo', 'Inter', system-ui, -apple-system, sans-serif;
   --container: 1180px;
   --container-narrow: 1080px;
@@ -132,7 +133,7 @@ svg {
 }
 
 .site-footer :focus-visible,
-.floating-nav :focus-visible,
+
 .dark-surface :focus-visible,
 .dark-card :focus-visible {
   outline-color: var(--paper);
@@ -171,18 +172,10 @@ svg {
 }
 
 /* Typography Presets */
-.t-hero-h1 {
-  font-size: clamp(68px, 12vw, 174px);
-  font-weight: 800;
-  line-height: 0.9em;
-  letter-spacing: -0.02em;
-  text-align: center;
-  text-transform: uppercase;
-  color: var(--ink);
-}
 
 .t-sub-h1 {
   font-size: 72px;
+  overflow-wrap: anywhere;
   font-weight: 700;
   line-height: 1em;
   letter-spacing: -0.02em;
@@ -190,10 +183,10 @@ svg {
 }
 
 .t-section-h2 {
-  font-size: 76px;
-  font-weight: 600;
+  font-size: 62px;
+  font-weight: 650;
   line-height: 1em;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.055em;
   color: var(--ink);
 }
 
@@ -212,13 +205,6 @@ svg {
   color: var(--ink);
 }
 
-.t-statement {
-  font-size: 44px;
-  font-weight: 400;
-  line-height: 1.2em;
-  letter-spacing: -0.02em;
-  font-feature-settings: 'blwf' on, 'cv09' on, 'cv03' on, 'cv04' on, 'cv11' on;
-}
 
 .t-card-h3 {
   font-size: 32px;
@@ -256,9 +242,6 @@ svg {
 }
 
 @media (max-width: 1279px) {
-  .t-hero-h1 {
-    font-size: clamp(68px, 11.5vw, 120px);
-  }
   .t-sub-h1 {
     font-size: 62px;
   }
@@ -271,9 +254,6 @@ svg {
   .t-article-h2 {
     font-size: 42px;
   }
-  .t-statement {
-    font-size: 40px;
-  }
   .t-card-h3 {
     font-size: 30px;
   }
@@ -283,9 +263,6 @@ svg {
 }
 
 @media (max-width: 809px) {
-  .t-hero-h1 {
-    font-size: clamp(40px, 11.8vw, 54px);
-  }
   .t-sub-h1 {
     font-size: 48px;
   }
@@ -297,9 +274,6 @@ svg {
   }
   .t-article-h2 {
     font-size: 30px;
-  }
-  .t-statement {
-    font-size: 32px;
   }
   .t-card-h3 {
     font-size: 26px;

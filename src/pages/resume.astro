@@ -91,15 +91,21 @@ import { github, linkedin, email } from '../data/profile';
         <div class="r-block">
           <h3>Summary</h3>
           <p>
-            AI systems and full-stack engineer focused on taking ideas from prototype to deployed
-            product. Building across generative AI, applied machine learning, APIs, and web
-            applications with security and reliability built in. Selected work includes{' '}
-            <strong>TuxNest</strong> (local-first hybrid AI coding agent with remote GPU),{' '}
-            <strong>GNCore</strong> (Markdown-driven AI workflow framework on PyPI),{' '}
-            <strong>Hybrid RAG API</strong> (FastAPI + Ollama), <strong>CloudCostAI</strong>,{' '}
-            <strong>LoanApprovalAI</strong>, security tooling (<strong>NmapAnalyzer</strong> &amp;{' '}
-            <strong>ReconX</strong>), and <strong>3D ULPIN</strong> cadastre research.
+            I build AI developer tools and web applications in Bengaluru. At ClinchWorks, I work on
+            product interfaces, APIs and deployment. I founded TuxNest so developers can choose where
+            their models run and review changes before applying them.
           </p>
+        </div>
+
+        <div class="r-block">
+          <h3>Selected projects</h3>
+          <ul class="resume-projects">
+            <li><a href="/work/gncore/">GNCore</a> · Published a Python package for reusable Markdown workflows on PyPI.</li>
+            <li><a href="/work/lumidesk-ai/">LumiDesk AI</a> · Built a visual learning assistant and PDF report studio with FastAPI and NVIDIA Nemotron.</li>
+            <li><a href="/work/3d-ulpin/">3D ULPIN</a> · Co-designed a prototype for registering individual units within a land parcel at NCET.</li>
+            <li><a href="/work/hybrid-rag-api/">Hybrid RAG API</a> · Connected document retrieval to local inference with FastAPI and Ollama.</li>
+            <li><a href="/work/">More projects</a> · CloudCostAI, LoanApprovalAI, NmapAnalyzer and ReconX.</li>
+          </ul>
         </div>
 
         <div class="r-block">
@@ -111,8 +117,9 @@ import { github, linkedin, email } from '../data/profile';
               <span>2026 – Present</span>
             </div>
             <p>
-              Built India’s first plug and play hybrid AI coding agent across VS Code and Windows
-              Desktop supporting local Ollama models and user-managed remote GPU inference via SSH.
+              Built <a href="/tuxnest/"><u>TuxNest</u></a> for VS Code and Windows Desktop with local
+              Ollama models and remote GPU inference over SSH. Published the
+              <a href="/work/tuxnest-websites/"><u>product sites</u></a> through Cloudflare Pages.
             </p>
           </div>
 
@@ -196,6 +203,7 @@ import { github, linkedin, email } from '../data/profile';
 </Layout>
 
 <style>
+  .resume-projects a { text-decoration: underline; font-weight: 600; }
   .resume-sheet-wrap {
     padding-bottom: 84px;
   }
@@ -232,6 +240,8 @@ import { github, linkedin, email } from '../data/profile';
     font-size: 15px;
     color: var(--paper-90);
   }
+
+  .r-side-list a { overflow-wrap: anywhere; }
 
   .r-side-list a:hover {
     text-decoration: underline;

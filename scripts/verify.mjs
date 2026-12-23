@@ -71,11 +71,16 @@ for (const f of [...htmls, '404.html']) {
 }
 assert.deepEqual(listed.sort(), indexable.sort());
 const home = load(await fs.readFile(path.join(root, 'index.html'), 'utf8'));
-assert.match(home('h1').text(), /SOFTWARE\s+ENGINEER/i);
+assert.match(home('h1').text(), /Paladugu\s+Ganesh Naidu/);
+assert.match(home('.bio-lead').text(), /software engineer/i);
 assert(home('main').text().includes('Paladugu Ganesh Naidu'), 'Home main missing Paladugu Ganesh Naidu');
 const work = load(await fs.readFile(path.join(root, 'work/index.html'), 'utf8'));
 const repos = JSON.parse(await fs.readFile('src/data/repos.json', 'utf8'));
 assert(repos.length);
+assert.deepEqual(
+  home('.repo-list a').map((i, a) => home(a).attr('href')).get(),
+  repos.slice(0, 5).map((r) => 'https://github.com/paladuguganeshnaidu/' + r.name),
+);
 assert.deepEqual(
   work('.repo-list a')
     .map((i, a) => work(a).attr('href'))
@@ -122,7 +127,8 @@ for (const f of ['index.html', 'tuxnest/index.html']) {
 }
 const journey = load(await fs.readFile(path.join(root, 'journey/index.html'), 'utf8'));
 assert.equal(journey('.chapter').length, 3);
-assert.equal(journey('.chapter article').length, 17);
+assert.equal(journey('.chapter article').length, 18);
+assert.equal(journey('#third-year a[href="/work/tuxnest-websites/"]').length, 1);
 assert(journey('#first-year').text().includes('September 2024'));
 assert(journey('#second-year').text().includes('ClinchWorks'));
 assert(journey('#third-year').text().includes('TuxNest'));

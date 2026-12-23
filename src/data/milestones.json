@@ -48,6 +48,12 @@
     "href": "/research/"
   },
   {
+    "year": "November–December 2026",
+    "title": "Desktop and product sites",
+    "text": "I published a TuxNest Desktop preview for Windows and built product sites to guide developers through installation and model selection.",
+    "href": "/work/tuxnest-websites/"
+  },
+  {
     "year": "2026 → 2027 · Planned",
     "title": "Toward production AI",
     "text": "A 28-phase roadmap covering neural networks, PyTorch, transformers, RAG, agents, MCP, fine-tuning, serving, evaluation and a flagship production system.",

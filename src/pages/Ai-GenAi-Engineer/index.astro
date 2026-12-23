@@ -78,4 +78,15 @@ import roadmap from '../../data/roadmap.json';
     padding: 20px 28px;
     border-top: 1px solid var(--line);
   }
+  @media (max-width: 720px) {
+    .phase summary {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      padding: 20px;
+      overflow-wrap: anywhere;
+    }
+    .phase summary > span:nth-child(2) { grid-column: 1 / -1; }
+    .chevron { grid-area: 1 / 2; }
+    .phase-body { overflow-wrap: anywhere; }
+  }
 </style>

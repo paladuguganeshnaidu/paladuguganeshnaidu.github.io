@@ -6,7 +6,7 @@ import { product, github } from '../data/profile';
 
 const person = { '@id': Astro.site.href + '#ganesh' };
 const description =
-  '“I am proud to build India’s first plug and play hybrid AI agent with remote GPU.” Explore TuxNest by Paladugu Ganesh Naidu, from VS Code to Windows Desktop.';
+  '“I created India’s first plug and play hybrid AI agent with remote GPU.” Explore TuxNest by Paladugu Ganesh Naidu, from VS Code to Windows Desktop.';
 
 const features = [
   ['Ask', 'Explore a repository and understand how files connect before changing them.'],
@@ -42,7 +42,7 @@ const features = [
         <div class="subpage-kicker">Founder &amp; maintainer</div>
         <h1 class="t-sub-h1">TuxNest.</h1>
         <p class="t-lead tux-statement">
-          I am proud to build <em>India’s first plug and play hybrid AI agent</em> with{' '}
+          I created <em>India’s first plug and play hybrid AI agent</em> with{' '}
           <em>remote GPU</em>.
         </p>
         <p class="subpage-lead">
@@ -57,7 +57,7 @@ const features = [
 
       <div class="tux-mark-card dark-card">
         <img src="/images/tuxnest.webp" alt="TuxNest emblem" width="220" height="220" />
-        <span class="t-small tux-mark-caption">VS Code Extension &amp; Desktop Workspace</span>
+        <span class="t-small tux-mark-caption">VS Code · Windows Desktop · SSH · Linux</span>
       </div>
     </div>
   </section>
@@ -66,33 +66,48 @@ const features = [
     <div class="container">
       <div class="tux-cards-grid">
         <article class="editorial-card" data-reveal>
-          <div class="subpage-kicker">Available</div>
+          <div class="subpage-kicker">Visual Studio Marketplace</div>
           <h2 class="t-card-h3">VS Code extension</h2>
           <p class="t-small tux-card-copy">
-            Connect to Ollama locally or on a remote GPU host through SSH. Use your editor to ask
-            questions, review proposals and inspect the results.
+            Ask questions about a repository, plan a change and review the diff in your editor.
+            Use local Ollama or connect to a remote GPU over SSH.
           </p>
-          <ArrowCta href={product + 'vscode/'} label="Explore the extension" />
+          <a class="guide" href="https://tuxnestforvscode.pages.dev/">Extension guide ↗</a>
+          <ArrowCta href="https://marketplace.visualstudio.com/items?itemName=tuxnest.tuxnest-vscode" label="View on Marketplace" />
         </article>
 
         <article class="editorial-card" data-reveal>
-          <div class="subpage-kicker">Development candidate</div>
+          <div class="subpage-kicker">Microsoft Store</div>
           <h2 class="t-card-h3">Windows Desktop</h2>
           <p class="t-small tux-card-copy">
-            A standalone workspace for chat, local models, project files and reviewed changes. Check
-            the release notes for the current build.
+            Work with local models, project files and proposed edits in a standalone Windows app.
+            The separate <a class="guide" href={github + '/tuxnestdesktop-releases'}>GitHub preview</a>
+            is an unsigned test build.
           </p>
-          <ArrowCta href={github + '/tuxnestdesktop-releases/releases'} label="Desktop releases" />
+          <a class="guide" href="https://tuxnestdesktop.pages.dev/">Desktop guide ↗</a>
+          <ArrowCta href="https://apps.microsoft.com/detail/9mwj3jmm9nhb?hl=en-US&gl=IN" label="View on Microsoft Store" />
         </article>
 
         <article class="editorial-card" data-reveal>
-          <div class="subpage-kicker">Planned</div>
-          <h2 class="t-card-h3">Guided SSH setup</h2>
+          <div class="subpage-kicker">Remote compute</div>
+          <h2 class="t-card-h3">TuxNest SSH</h2>
           <p class="t-small tux-card-copy">
-            I’m working on a guided way to connect remote hardware. The extension already supports
-            manually configured remote inference.
+            Compare model sizes and GPU memory requirements before choosing a host. The SSH
+            guide covers workflows for Linux, Windows and macOS.
           </p>
-          <ArrowCta href={product + 'remote-gpu/'} label="Remote GPU roadmap" />
+          <a class="guide" href="https://tuxnestssh.pages.dev/">SSH overview ↗</a>
+          <ArrowCta href="https://tuxnestssh.pages.dev/gpu-sizing/" label="Compare GPU options" />
+        </article>
+
+        <article class="editorial-card" data-reveal>
+          <div class="subpage-kicker">Roadmap</div>
+          <h2 class="t-card-h3">TuxNest Linux</h2>
+          <p class="t-small tux-card-copy">
+            Explore the Linux workflow for local models, terminal tools and code review.
+            The roadmap covers hardware support and planned development.
+          </p>
+          <a class="guide" href="https://tuxnestlinux.pages.dev/">Linux overview ↗</a>
+          <ArrowCta href="https://tuxnestlinux.pages.dev/roadmap/" label="Read the Linux roadmap" />
         </article>
       </div>
     </div>
@@ -182,9 +197,11 @@ const features = [
 
   .tux-cards-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
   }
+
+  .guide { text-decoration: underline; text-underline-offset: 3px; }
 
   .tux-card-copy {
     color: var(--ink-72);
